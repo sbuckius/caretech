@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAREtech · Care Inventor Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d2606;--muted:#3a4a36;--blush:#fbe6ec;--shell:#fff0f4;--peony:#f6c3d3;--rosepink:#f3a9c4;--rose:#e0578a;--hot:#c93f74;--berry:#8c1b4c;
+  --pale:#e4efdc;--leaf:#67a554;--deep:#2c671a;--sky:#c9dbf2;--ice:#e3ecf8;--cobalt:#2f5aa8;--navy:#14284b;--marigold:#e8a317;--orange:#c05839;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 T90 12 T120 12' fill='none' stroke='%230d2606' stroke-width='3'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--blush);min-height:100%;font-weight:500;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(circle,#f3a9c4 1.6px,transparent 1.8px) 0 0/22px 22px,var(--blush)}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+
+/* top band */
+.topband{background:var(--navy);color:var(--shell);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,28px);border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.topband .brand{font-weight:900;letter-spacing:-.01em;font-size:17px;text-decoration:none;color:var(--shell)}
+.topband .brand span{color:var(--marigold)}
+.topband .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.wid-pill{display:inline-flex;align-items:center;gap:8px;background:var(--marigold);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px;box-shadow:0 3px 0 var(--ink)}
+.wid-pill small{font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.wave{height:24px;background:var(--wave) repeat-x;opacity:.9}
+
+.wrap{max-width:1080px;margin:0 auto;padding:18px clamp(14px,3vw,28px) 70px}
+
+/* progress */
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 18px}
+.step-dot{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:12px}
+.step-dot b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:var(--shell);font-size:12px}
+.step-dot.on{background:var(--marigold);box-shadow:0 3px 0 var(--ink)}
+.step-dot.done b{background:var(--leaf);color:#fff}
+@media(max-width:640px){.step-dot span{display:none}.step-dot{padding:4px}}
+
+/* robot guide */
+.guide{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.bot{flex-shrink:0;width:86px;height:96px}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 var(--ink);flex:1}
+.bubble::before{content:'';position:absolute;left:-14px;bottom:18px;width:22px;height:22px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.bubble h1{font-size:clamp(22px,3.6vw,34px);font-weight:900;letter-spacing:-.025em;line-height:1.08}
+.bubble p{margin-top:6px;font-size:15px;color:var(--muted);line-height:1.5}
+.bot .antenna{animation:bob 2.4s ease-in-out infinite;transform-origin:43px 30px}
+@keyframes bob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* buttons */
+.btn{appearance:none;border:2.5px solid var(--ink);border-radius:14px;padding:12px 20px;font-weight:900;font-size:15px;background:var(--marigold);color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn.pink{background:var(--rosepink)}
+.btn.blue{background:var(--sky)}
+.btn.green{background:var(--pale)}
+.btn.big{font-size:18px;padding:15px 28px;border-radius:18px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.navrow{position:sticky;bottom:12px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 12px;box-shadow:0 6px 0 var(--ink)}
+.navrow .hint{font-weight:700;font-size:13px;color:var(--muted)}
+
+/* screens */
+.screen{display:none}
+.screen.on{display:block;animation:pop .35s cubic-bezier(.34,1.4,.64,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* welcome */
+.welcome-card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:clamp(20px,4vw,36px);text-align:center}
+.recipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.recipe div{border:2.5px solid var(--ink);border-radius:18px;padding:14px 10px;font-weight:800;font-size:14px;box-shadow:0 4px 0 var(--ink)}
+.recipe div i{display:block;font-style:normal;font-size:30px;font-weight:900;margin-bottom:4px}
+.recipe .plus{display:none}
+@media(max-width:640px){.recipe{grid-template-columns:1fr 1fr}}
+.c-sc{background:var(--peony)}.c-na{background:var(--pale)}.c-ca{background:var(--sky)}.c-sk{background:#fbe0a6}
+
+/* filter chips */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.fchip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px}
+.fchip.on{background:var(--ink);color:var(--shell)}
+
+/* patent cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pcard{position:relative;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.pcard .ptop{padding:10px 14px;border-bottom:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pcard .pbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard h3{font-size:17px;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+.pcard .who{font-size:13px;font-weight:700;color:var(--berry)}
+.pcard .blurb{font-size:13px;line-height:1.45;color:var(--muted)}
+.pcard .pick{margin-top:auto;align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:900;font-size:12px;background:var(--shell)}
+.pcard.sel{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink);outline:4px solid var(--marigold);outline-offset:3px}
+.pcard.sel .pick{background:var(--marigold)}
+.pcard.sel .pick::before{content:'✓ '}
+.pcard .plink{font-size:11px;font-weight:700;color:var(--cobalt);text-decoration:underline}
+
+/* sketch */
+.sketch-wrap{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
+@media(max-width:760px){.sketch-wrap{grid-template-columns:1fr}}
+.pad{position:relative;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;touch-action:none}
+.pad canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.pad .fig{position:absolute;left:12px;top:10px;font-weight:900;font-size:12px;letter-spacing:.12em;color:var(--muted);pointer-events:none}
+.pad .empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#b9a8ae;font-weight:800;font-size:18px;text-align:center;padding:20px}
+.tools{background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:12px}
+.tools h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink)}
+.sw.on{outline:3px solid var(--marigold);outline-offset:2px}
+.sizes{display:flex;gap:8px}
+.sz{width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center}
+.sz i{display:block;border-radius:50%;background:var(--ink)}
+.sz.on{background:var(--marigold)}
+.tools .btn{justify-content:center;font-size:13px;padding:9px 12px}
+
+/* 3D tray */
+.tray{position:fixed;right:18px;bottom:104px;z-index:40;width:290px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:10px}
+.tray .tray-text{margin-top:8px}
+.tray p{display:none}
+@media(max-width:700px){.tray{width:170px;right:10px;bottom:96px;padding:6px}.tray .tray-text{display:none}}
+.wrap{padding-bottom:120px}
+@media(min-width:701px){.screen[data-s='1'],.screen[data-s='2'],.screen[data-s='3']{padding-right:310px}}
+.tray-host{border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--shell);min-height:120px}
+.stage3d{display:block;touch-action:none;cursor:grab}
+.tray h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--cobalt);margin-bottom:8px}
+.tray ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.tray li{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;line-height:1.25}
+.tray li span span{display:none}
+.tray li b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-size:12px}
+.tray li.off{opacity:.45}
+.pcard .adds{font-size:12px;font-weight:800;background:#fbe0a6;border:2px solid var(--ink);border-radius:10px;padding:3px 8px;align-self:flex-start}
+.big-host{border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--shell);position:relative}
+.big-host .thumb{position:absolute;right:10px;bottom:10px;width:120px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);pointer-events:none}
+.drag-hint{position:absolute;left:10px;top:10px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;pointer-events:none}
+/* result */
+.hero3d{max-width:820px;margin:0 auto 22px;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:12px}
+.big-host .thumb{width:150px}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media(max-width:820px){.result{grid-template-columns:1fr}}
+.sheet{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);overflow:hidden}
+.sheet-head{background:var(--navy);color:var(--shell);padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid var(--ink)}
+.sheet-body{padding:18px}
+.sheet img{width:100%;display:block;border:2.5px solid var(--ink);border-radius:14px;background:#fff}
+.figcap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.inv-name{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.05;outline:none;border-radius:8px;padding:2px 4px;margin:-2px -4px}
+.inv-name:focus{background:var(--shell);box-shadow:0 0 0 2.5px var(--ink)}
+.edit-hint{font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ichip{border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.sheet h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;margin:14px 0 6px;color:var(--cobalt)}
+.sheet ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sheet li{font-size:15px;line-height:1.45;padding-left:20px;position:relative}
+.sheet li::before{content:'✦';position:absolute;left:0;color:var(--hot);font-size:13px;top:2px}
+.sheet li.care::before{content:'♡';color:var(--rose)}
+.sheet li.new{animation:glow 1.2s ease}
+@keyframes glow{from{background:#fbe0a6}to{background:transparent}}
+.carebox{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:18px}
+.carebox h3{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.carebox p.sub{font-size:14px;color:var(--muted);margin:4px 0 12px;line-height:1.45}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;background:var(--shell);box-shadow:0 3px 0 var(--ink);transition:transform .1s}
+.word:hover{transform:translateY(-2px)}
+.word.on{background:var(--rose);color:#fff}
+.word.for.on{background:var(--leaf);color:#fff}
+.custom{display:flex;gap:8px;margin-top:12px}
+.custom input{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:14px;background:#fff;color:var(--ink)}
+.custom .btn{padding:9px 14px;font-size:13px}
+.divider{height:24px;background:var(--wave) repeat-x;opacity:.35;margin:14px 0}
+
+/* inventor cards */
+.albtn{appearance:none;border:2.5px solid var(--ink);border-radius:999px;background:var(--rosepink);color:var(--ink);font-weight:900;font-size:13px;padding:5px 12px;box-shadow:0 3px 0 var(--ink)}
+.cbadges{display:flex;gap:5px;flex-wrap:wrap}
+.cbadge{font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;background:#fff}
+.cbadge.new{background:var(--marigold)}
+.cbadge.own{background:var(--pale)}
+.cbadge.rare{background:var(--rose);color:#fff}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.icard{position:relative;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.icard .ic-top{display:flex;justify-content:space-between;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-bottom:2.5px solid var(--ink)}
+.icard.sc .ic-top{background:var(--peony)}.icard.nature .ic-top{background:var(--pale)}.icard.carry .ic-top{background:var(--sky)}
+.icard .ic-pic{aspect-ratio:1;display:grid;place-items:center;border-bottom:2.5px solid var(--ink);font-size:46px;font-weight:900;color:var(--ink)}
+.icard.sc .ic-pic{background:var(--peony)}.icard.nature .ic-pic{background:var(--pale)}.icard.carry .ic-pic{background:var(--sky)}
+.icard .ic-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.icard .ic-body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px}
+.icard .ic-name{font-size:14px;font-weight:900;line-height:1.2}
+.icard .ic-title{font-size:12px;font-weight:700;color:var(--berry);line-height:1.25}
+.icard .ic-cue{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:4px;padding-top:6px;border-top:2px dashed #d9c3ca}
+.icard .ic-cue b{color:var(--cobalt);font-size:10px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.icard.locked{background:#f4eef0}
+.icard.locked .ic-pic{filter:grayscale(.7);opacity:.6}
+.icard.locked .ic-body{opacity:.6}
+.icard .ic-new{position:absolute;top:34px;right:-6px;background:var(--marigold);border:2.5px solid var(--ink);border-radius:10px;padding:3px 10px;font-weight:900;font-size:13px;transform:rotate(8deg);box-shadow:0 3px 0 var(--ink)}
+.icard.flip{animation:flip .7s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.reveal{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:760px;margin:0 auto 22px;text-align:center}
+.reveal h2{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.03em}
+.reveal .icards{grid-template-columns:repeat(3,1fr);margin:16px 0;text-align:left}
+@media(max-width:560px){.reveal .icards{grid-template-columns:1fr 1fr}}
+.progress{height:18px;border:2.5px solid var(--ink);border-radius:999px;background:var(--shell);overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--marigold);border-right:2.5px solid var(--ink);transition:width .8s}
+.album{position:fixed;inset:0;z-index:90;background:rgba(20,40,75,.9);display:none;overflow:auto;padding:24px 14px}
+.album.on{display:block}
+.album-in{max-width:1080px;margin:0 auto;background:var(--blush);border:3px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 var(--ink);overflow:hidden}
+.album-head{background:var(--navy);color:var(--shell);padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--ink)}
+.album-head h2{font-size:22px;font-weight:900;letter-spacing:-.02em;flex:1}
+.album-body{padding:18px}
+.album-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.set-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;font-weight:900;font-size:15px}
+.set-head .done{background:var(--marigold);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px}
+/* care word groups */
+.cgroup{border:2.5px solid var(--ink);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.cg-tender{background:#fff0f4}.cg-firm{background:#e3ecf8}.cg-attentive{background:#fbf3df}.cg-connective{background:#eef5e8}
+.cgh{display:flex;gap:8px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+.cgh b{font-size:14px;font-weight:900}.cgh span{font-size:12px;font-weight:600;color:var(--muted)}
+.cgw{display:flex;flex-wrap:wrap;gap:7px}
+.cg-firm .word.on{background:var(--cobalt)}.cg-attentive .word.on{background:var(--marigold);color:var(--ink)}.cg-connective .word.on{background:var(--deep)}
+/* obj export */
+.objrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:600;color:var(--muted)}
+.objbtn{appearance:none;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:900;font-size:12px;padding:6px 12px;box-shadow:0 2px 0 var(--ink)}
+/* reward */
+.reward{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:clamp(22px,4vw,40px);text-align:center;max-width:620px;margin:0 auto}
+.coin{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;background:var(--marigold);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;font-size:40px;font-weight:900;animation:spin 3s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+.reward h2{font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.03em}
+.reward p{font-size:16px;color:var(--muted);line-height:1.55;margin-top:8px}
+.saved-note{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:14px;color:var(--deep)}
+.reflect{margin-top:18px;text-align:left}
+.reflect .words{justify-content:center}
+.foot{text-align:center;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:34px}
+</style>
+</head>
+<body>
+
+<header class="topband">
+  <a class="brand" href="https://care-tech.org" target="_blank" rel="noopener">CARE<span>tech</span></a>
+  <div class="tag">Game 01 · Care Inventor · a CAREtech HIT</div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="albtn" onclick="openAlbum()">📇 My inventor cards <span id="albCount">0/61</span></button><div class="wid-pill"><small>Worker ID</small><span id="widTop">…</span></div></div>
+</header>
+<div class="wave"></div>
+
+<main class="wrap">
+  <div class="steps" id="steps"></div>
+
+  <div class="guide">
+    <svg class="bot" viewBox="0 0 86 96" aria-hidden="true">
+      <g class="antenna"><line x1="43" y1="30" x2="43" y2="10" stroke="#0d2606" stroke-width="3"/><circle cx="43" cy="9" r="6" fill="#e8a317" stroke="#0d2606" stroke-width="2.5"/></g>
+      <rect x="20" y="76" width="12" height="16" rx="3" fill="#2f5aa8" stroke="#0d2606" stroke-width="2.5"/>
+      <rect x="54" y="76" width="12" height="16" rx="3" fill="#2f5aa8" stroke="#0d2606" stroke-width="2.5"/>
+      <circle cx="43" cy="55" r="27" fill="#fff" stroke="#0d2606" stroke-width="3"/>
+      <circle cx="34" cy="51" r="4" fill="#0d2606"/><circle cx="52" cy="51" r="4" fill="#0d2606"/>
+      <circle cx="35.3" cy="49.6" r="1.3" fill="#fff"/><circle cx="53.3" cy="49.6" r="1.3" fill="#fff"/>
+      <ellipse cx="28" cy="60" rx="5" ry="3" fill="#f3a9c4"/><ellipse cx="58" cy="60" rx="5" ry="3" fill="#f3a9c4"/>
+      <path d="M36 62 Q43 69 50 62" fill="none" stroke="#0d2606" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div class="bubble"><h1 id="gTitle">Hello!</h1><p id="gText"></p></div>
+  </div>
+
+  <div class="tray" id="tray" style="display:none">
+    <div class="tray-host" id="trayHost"></div>
+    <div class="tray-text">
+      <h4>Your invention so far</h4>
+      <ul id="trayList"></ul>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;font-weight:600">Each patent you pick adds a 3D part based on its drawing. Drag the picture to turn it.</p>
+    </div>
+  </div>
+
+  <!-- 0 WELCOME -->
+  <section class="screen" data-s="0">
+    <div class="welcome-card">
+      <div style="font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)">Your recipe for one new invention</div>
+      <div class="recipe">
+        <div class="c-sc"><i>1</i>A patent by a woman from Santa Cruz</div>
+        <div class="c-na"><i>2</i>A patent by a woman about nature</div>
+        <div class="c-ca"><i>3</i>A patent by a woman for carrying things</div>
+        <div class="c-sk"><i>4</i>Your own drawing</div>
+      </div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.55;max-width:560px;margin:0 auto 20px">Each pick adds a 3D part from that patent’s drawing, and your drawing turns 3D too. Then you add caring words to change how it works. About five minutes. No wrong answers.</p>
+      <div style="background:var(--shell);border:2.5px solid var(--ink);border-radius:16px;padding:12px 16px;max-width:600px;margin:0 auto 20px;font-size:15px;line-height:1.5;text-align:left"><b>✦ Collect the inventors.</b> Every woman whose patent you use becomes a card in your album. There are 61 to find. Each card is also a cue for the performers on stage, so what you collect changes the show.</div>
+      <button class="btn big" onclick="go(1)">Start inventing →</button>
+    </div>
+  </section>
+
+  <!-- 1-3 PATENT PICKS -->
+  <section class="screen" data-s="1"><div class="filters" id="f-sc"></div><div class="grid" id="g-sc"></div></section>
+  <section class="screen" data-s="2"><div class="filters" id="f-nature"></div><div class="grid" id="g-nature"></div></section>
+  <section class="screen" data-s="3"><div class="filters" id="f-carry"></div><div class="grid" id="g-carry"></div></section>
+
+  <!-- 4 SKETCH -->
+  <section class="screen" data-s="4">
+    <div class="sketch-wrap">
+      <div class="pad" id="pad">
+        <div class="fig">FIG. 1</div>
+        <div class="empty" id="padEmpty">Draw here with your finger or mouse</div>
+        <canvas id="cv" width="900" height="600"></canvas>
+      </div>
+      <div class="tools">
+        <div id="padPreviewWrap" style="display:none"><h4 style="margin-bottom:6px">Live 3D</h4><div class="tray-host" id="padPreview"></div></div>
+        <h4>Color</h4>
+        <div class="swatches" id="swatches"></div>
+        <h4>Line</h4>
+        <div class="sizes" id="sizes"></div>
+        <button class="btn ghost" onclick="undo()">↶ Undo</button>
+        <button class="btn pink" onclick="clearPad()">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 RESULT + CARE WORDS -->
+  <section class="screen" data-s="5">
+    <div class="hero3d">
+      <div class="big-host" id="bigHost"><span class="drag-hint">Drag to turn</span><img class="thumb" id="sketchImg" alt="Your drawing"></div>
+      <div class="figcap" style="text-align:center">Fig. 1 · three patents by women plus a drawing by worker <span class="widTxt"></span></div>
+      <div class="objrow" id="objRow"><button class="objbtn" onclick="downloadOBJ()">⬇ Download this object (.obj)</button><span>Extra: all the pieces fused into one solid 3D file, ready for Blender or a 3D printer.</span></div>
+    </div>
+    <div class="result">
+      <div class="sheet">
+        <div class="sheet-head"><span>Patent of care · draft</span><span id="sheetNo"></span></div>
+        <div class="sheet-body">
+          <div class="inv-name" id="invName" contenteditable="true" spellcheck="false"></div>
+          <div class="edit-hint">Tap the name to rename it.</div>
+          <div class="chips-row" id="srcChips"></div>
+          <h5>How it works</h5>
+          <ul id="howList"></ul>
+          <h5 id="careHead" style="display:none">How it cares</h5>
+          <ul id="careList"></ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="carebox">
+          <h3>Add caring words</h3>
+          <p class="sub">Care is tender, and it is also firm, watchful and skilled. Tap any word to change your invention. Tap it again to take it away.</p>
+          <div class="words" id="careWords"></div>
+          <div class="custom"><input id="customWord" maxlength="24" placeholder="Your own caring word"><button class="btn" onclick="addCustom()">Add</button></div>
+        </div>
+        <div class="carebox">
+          <h3>Who does it care for?</h3>
+          <p class="sub">Pick as many as you like.</p>
+          <div class="words" id="forWords"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn blue" onclick="speakInvention()">🔊 Read it aloud</button>
+          <button class="btn big" id="submitBtn" onclick="submitInvention()">Submit my invention ✦</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 REWARD -->
+  <section class="screen" data-s="6">
+    <div class="reveal" id="reveal"></div>
+    <div class="reward">
+      <div class="coin">1¢</div>
+      <h2>You earned $0.01</h2>
+      <p>Thank you, worker <b class="widTxt"></b>. Your invention <b id="doneName"></b> is now on the CAREtech board for everyone to see.</p>
+      <div class="saved-note" id="savedNote"></div>
+      <div class="reflect">
+        <p style="text-align:center;font-weight:800;color:var(--ink);margin:18px 0 10px">One last tap: how does one cent feel for an invention?</p>
+        <div class="words" id="feelWords"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+        <button class="btn ghost big" id="objBtn2" onclick="downloadOBJ()">⬇ Download .obj</button>
+        <button class="btn pink big" onclick="openAlbum()">📇 Open my album</button>
+        <button class="btn big" onclick="restart()">Invent another ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="navrow" id="navrow" style="display:none">
+    <button class="btn ghost" onclick="back()">← Back</button>
+    <span class="hint" id="navHint"></span>
+    <button class="btn big" id="nextBtn" onclick="next()">Next →</button>
+  </div>
+
+  <div class="album" id="album" onclick="if(event.target===this)closeAlbum()">
+    <div class="album-in">
+      <div class="album-head"><h2>📇 My inventor cards</h2><span id="albProg" style="font-weight:900"></span><button class="btn pink" onclick="closeAlbum()">✕ Close</button></div>
+      <div class="album-body"><div class="progress"><i id="albBar" style="width:0"></i></div><div class="album-tabs" id="albTabs"></div><div id="albBody"></div></div>
+    </div>
+  </div>
+
+  <div class="foot">✦ CAREtech · care inventor · patents by women of Santa Cruz, nature and carrying ✦</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script>
+/* ════ SETTINGS ════
+   Same Firebase project as the other carebots. Results land in /careInventions
+   and the CAREtech game board (caretech-game-board.html) reads them. */
+const FB_CONFIG={apiKey:"AIzaSyCZFDU-WlSmHqjXTs1Ox0nf9xeJU_xbaX0",authDomain:"collaborativemashup.firebaseapp.com",databaseURL:"https://collaborativemashup-default-rtdb.firebaseio.com",projectId:"collaborativemashup",storageBucket:"collaborativemashup.firebasestorage.app",messagingSenderId:"562437984610",appId:"1:562437984610:web:9f3711c26e097bc8ef9c3b"};
+const DB_PATH='careInventions';
+const GAME_ID='care-inventor';
+let db=null;
+try{ if(window.firebase){firebase.initializeApp(FB_CONFIG);db=firebase.database();} }catch(e){db=null;}
+
+const PATENTS={"sc": [{"id": "USD36527S", "title": "Design for a Pipe-Rack", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "A rack that keeps small things in their place.", "url": "https://patents.google.com/patent/USD36527S", "short": "Rack", "idea": "a rack that keeps small things in their place", "kind": "rack", "cue": "hang the towels over the rolling desk, one by one"}, {"id": "USD36528S", "title": "Design for a Holder for Smokers' Articles", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "Little cups that keep small things safe.", "url": "https://patents.google.com/patent/USD36528S", "short": "Keeper", "idea": "little cups that keep small things safe", "kind": "cups", "cue": "set three small things on the rolling desk in a neat row"}, {"id": "US981388A", "title": "Hot-Water Holder", "who": "Bertha A. Deans & Martha J. Songer", "year": 1911, "group": "Santa Cruz County", "blurb": "A holder that keeps water hot.", "url": "https://patents.google.com/patent/US981388A", "short": "Warmer", "idea": "a holder that keeps water hot", "kind": "bottle", "cue": "hold a towel to your chest like a hot water bottle"}, {"id": "US1174590A", "title": "Steam-Cooker", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "Gentle cooking with steam.", "url": "https://patents.google.com/patent/US1174590A", "short": "Steamer", "idea": "gentle cooking with steam", "kind": "pot", "cue": "stir the air above the money box like a steaming pot"}, {"id": "", "title": "Process of Manufacturing Bread from Whole Grain", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "The steam-cooker patent cites an earlier whole-grain food application filed January 2, 1915.", "url": "", "short": "Bread", "idea": "bread baked from whole grain", "kind": "loaf", "cue": "knead a towel like bread dough on the ironing board"}, {"id": "USD51054S", "title": "Design for an Emblem", "who": "Harriet E. Blanks", "year": 1917, "group": "Santa Cruz County", "blurb": "An emblem people wear to show they belong.", "url": "https://patents.google.com/patent/USD51054S", "short": "Badge", "idea": "an emblem people wear to show they belong", "kind": "badge", "cue": "pin the sunglasses to your shirt like a badge and stand proud"}, {"id": "", "title": "Process of Treating Grain for Beverages", "who": "Bertha Leibbrandt", "year": 1918, "group": "Santa Cruz County", "blurb": "A warm drink made from grain.", "url": "", "short": "Brew", "idea": "a warm drink made from grain", "kind": "mug", "cue": "offer a warm drink you cannot see to someone in the audience"}, {"id": "US1290257A", "title": "Stocking-Drying Device", "who": "Elizabeth M. Limerick", "year": 1918, "group": "Santa Cruz County", "blurb": "A rack that dries stockings.", "url": "https://patents.google.com/patent/US1290257A", "short": "Dryer", "idea": "a rack that dries stockings", "kind": "dryrack", "cue": "drape the towels over the ironing board to dry"}, {"id": "", "title": "Doll's Eyes", "who": "Mabel P. Smith", "year": 1919, "group": "Santa Cruz County", "blurb": "Doll eyes that open and close.", "url": "", "short": "Eyes", "idea": "doll eyes that open and close", "kind": "eyes", "cue": "put on the sunglasses, take them off, and blink slowly at the audience"}, {"id": "US1359430A", "title": "Bed Attachment", "who": "Mary E. Richards", "year": 1920, "group": "Santa Cruz County", "blurb": "An add-on that makes a bed work better.", "url": "https://patents.google.com/patent/US1359430A", "short": "Bed", "idea": "an add-on that makes a bed work better", "kind": "bed", "cue": "lie down next to the ironing board for three breaths"}, {"id": "", "title": "Artificial Flower", "who": "Jennie E. Stevens", "year": 1922, "group": "Santa Cruz County", "blurb": "A flower that never wilts.", "url": "", "short": "Bloom", "idea": "a flower that never wilts", "kind": "flower", "cue": "hold the broom upright like a flower that never wilts"}, {"id": "US1521723A", "title": "Faucet", "who": "Mary Tytler", "year": 1923, "group": "Santa Cruz County", "blurb": "A faucet that lets water flow when you need it.", "url": "https://patents.google.com/patent/US1521723A", "short": "Faucet", "idea": "a faucet that lets water flow when you need it", "kind": "faucet", "cue": "tip watering can 1 slowly: drip, drip, drip"}, {"id": "", "title": "False-Tooth Holder", "who": "Jennie E. Stevens", "year": 1923, "group": "Santa Cruz County", "blurb": "A safe place to keep false teeth.", "url": "", "short": "Smile", "idea": "a safe place to keep false teeth", "kind": "teeth", "cue": "smile wide at the audience and hold it"}, {"id": "US1606662A", "title": "Transferring Composition", "who": "Emily C. Pawla & Edith W. Pawla", "year": 1925, "group": "Santa Cruz County", "blurb": "A mixture that moves a picture from one surface to another.", "url": "https://patents.google.com/patent/US1606662A", "short": "Transfer", "idea": "a mixture that moves a picture from one surface to another", "kind": "transfer", "cue": "press a towel onto the rolling desk and peel it off slowly"}, {"id": "", "title": "Holder for Thread, Cord, Tape, Etc.", "who": "Mildred N. Anderson", "year": 1926, "group": "Santa Cruz County", "blurb": "A holder that keeps thread, cord and tape untangled.", "url": "", "short": "Spool", "idea": "a holder that keeps thread, cord and tape untangled", "kind": "spool", "cue": "wind the vacuum cord around your arm"}, {"id": "USD75922S", "title": "Design for a Cover for Toilets", "who": "Alice Little", "year": 1928, "group": "Santa Cruz County", "blurb": "A cover that keeps a toilet tidy.", "url": "https://patents.google.com/patent/USD75922S", "short": "Cover", "idea": "a cover that keeps a toilet tidy", "kind": "lid", "cue": "open and close the typewriter cover like a lid"}, {"id": "US2092987A", "title": "Tooth Cleanser", "who": "Kate M. Remington", "year": 1937, "group": "Santa Cruz County", "blurb": "A cleanser for teeth.", "url": "https://patents.google.com/patent/US2092987A", "short": "Brush", "idea": "a cleanser for teeth", "kind": "brush", "cue": "scrub the typewriter keys with the broom"}, {"id": "US2456847A", "title": "Saw Stabilizer for Saw Filing Machines", "who": "Lulu Mae Underwood", "year": 1948, "group": "Santa Cruz County", "blurb": "A spring pawl holds the saw still while each tooth is filed, then lets it advance.", "url": "https://patents.google.com/patent/US2456847A", "short": "Steady", "idea": "a brace that holds a saw steady while it is sharpened", "kind": "saw", "cue": "hold the broom steady with both hands while someone else pushes on it"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Santa Cruz County", "blurb": "A ceiling rig of spring cord reels that holds a dog steady on the grooming table and lets go if it jumps.", "url": "https://patents.google.com/patent/US3580222A", "short": "Calm", "idea": "spring cords from the ceiling that hold a pet still and calm", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US774466A", "title": "Acetylene-Gas Machine", "who": "Eliza P. Clough", "year": 1904, "group": "Nearby: San José", "blurb": "A machine that makes gas for light.", "url": "https://patents.google.com/patent/US774466A", "short": "Lamp", "idea": "a machine that makes gas for light", "kind": "lamp", "cue": "hold watering can 2 up high like a lamp that lights the room"}, {"id": "US855722A", "title": "Hat-Fastener", "who": "Bertha Mulcahy", "year": 1906, "group": "Nearby: San José", "blurb": "A fastener that keeps a hat on in the wind.", "url": "https://patents.google.com/patent/US855722A", "short": "Pin", "idea": "a fastener that keeps a hat on in the wind", "kind": "hatpin", "cue": "put on the wig and hold it on in a strong wind"}, {"id": "USD54766S", "title": "Design for a Doll", "who": "Daisy Ostenberg", "year": 1920, "group": "Nearby: San José", "blurb": "A doll to hold and love.", "url": "https://patents.google.com/patent/USD54766S", "short": "Doll", "idea": "a doll to hold and love", "kind": "doll", "cue": "cradle the wig like a doll"}], "nature": [{"id": "US743801A", "title": "Window-Cleaning Device", "who": "Mary Anderson", "year": 1903, "group": "Clouds, Rain & Weather", "blurb": "The first windshield wiper: a lever inside the streetcar swings a rubber blade across the glass to clear snow, ice and sleet.", "url": "https://patents.google.com/patent/US743801A", "short": "Wiper", "idea": "a blade that clears snow, ice and sleet from glass", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Clouds, Rain & Weather", "blurb": "A rainproof cover that fits over a hat and its trimmings, then turns inside out and cinches into a handbag big enough for overshoes.", "url": "https://patents.google.com/patent/US919984A", "short": "Rain", "idea": "a rain cover that turns into a bag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "", "title": "Electric Storm Windshield Cleaner", "who": "Charlotte Bridgwood", "year": 1917, "group": "Clouds, Rain & Weather", "blurb": "The first automatic wiper, driven by electric rollers rather than a hand lever, made for driving through rain.", "url": "", "short": "Storm", "idea": "wipers that clear the rain on their own", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US971503", "title": "Sunshade", "who": "Cora I. Howard", "year": 1910, "group": "Solar & Sun", "blurb": "A shade against direct sun.", "url": "https://patents.google.com/patent/US971503A", "short": "Shade", "idea": "a shade against the hot sun", "kind": "umbrella", "cue": "hold the broom over someone’s head like a sunshade"}, {"id": "US1239910", "title": "Head-Covering (Sun Visor)", "who": "Margaret M. Sutton", "year": 1917, "group": "Solar & Sun", "blurb": "A visor worn on the head to keep sun off the face and eyes.", "url": "https://patents.google.com/patent/US1239910A", "short": "Visor", "idea": "a visor that keeps the sun off your face", "kind": "visor", "cue": "shade your eyes with one hand and look far away"}, {"id": "US1962818", "title": "Sun Shield for the Nose", "who": "Ethel H. Hoffman", "year": 1934, "group": "Solar & Sun", "blurb": "A small shield that keeps the sun off the nose.", "url": "https://patents.google.com/patent/US1962818A", "short": "Sunny", "idea": "a tiny shield that keeps sun off your nose", "kind": "nose", "cue": "cover your nose with the sunglasses"}, {"id": "US3986969A", "title": "Thermal Energy Storage", "who": "Mária Telkes", "year": 1976, "group": "Solar & Sun", "blurb": "Sodium sulfate decahydrate, Glauber's salt, melts as it soaks up the day's heat and gives it back as it sets again at night.", "url": "https://patents.google.com/patent/US3986969A", "short": "Warmth", "idea": "salt that saves the sun's warmth for later", "kind": "crystals", "cue": "gather sunlight in your hands and save it in the money box"}, {"id": "US4011190A", "title": "Selective Black Particles for Solar Receivers", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Dark particles made to drink in sunlight and hold on to it.", "url": "https://patents.google.com/patent/US4011190A", "short": "Solar", "idea": "dark particles that drink in sunlight", "kind": "particles", "cue": "scatter dark seeds nobody can see across the stage"}, {"id": "US4034736A", "title": "Solar Air Heater", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Upright slats arranged like a venetian blind catch the sun and warm the air moving between them.", "url": "https://patents.google.com/patent/US4034736A", "short": "Sunbeam", "idea": "slats that catch sunlight to warm the air", "kind": "slats", "cue": "open and close your hands like blinds catching the sun"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Animals", "blurb": "Spring cord reels hung from the ceiling hold a dog on the grooming table, and release if the animal tries to jump, so it is held without being hurt.", "url": "https://patents.google.com/patent/US3580222A", "short": "Pet", "idea": "spring cords that keep a dog calm while it is groomed", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US1617773A", "title": "Educational Card Game", "who": "Ruth F. Sergel & Linda H. Meyers", "year": 1927, "group": "Plants", "blurb": "A deck whose suits are plant families (willow, oak, maple, magnolia, olive, walnut, birch, rose, mulberry, elm), each card showing a leaf, because the leaf is the surest…", "url": "https://patents.google.com/patent/US1617773A", "short": "Leaf", "idea": "a card game that teaches the families of plants", "kind": "cards", "cue": "deal plant cards nobody can see to the audience"}, {"id": "US1260050", "title": "Method of Ornamenting", "who": "Anne Reiff", "year": 1918, "group": "Plants", "blurb": "A new way of decorating things.", "url": "https://patents.google.com/patent/US1260050A", "short": "Ornament", "idea": "a new way of decorating things", "kind": "ornament", "cue": "trace a big loop in the air with the broom"}, {"id": "US927245", "title": "Self-watering Flower-Vase", "who": "Carrie D. Jackson", "year": 1909, "group": "Flowers", "blurb": "A vase that waters the stems on its own.", "url": "https://patents.google.com/patent/US927245A", "short": "Vase", "idea": "a vase that waters flowers on its own", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US706258", "title": "Flower Support or Holder", "who": "Bertha D. Sanders", "year": 1902, "group": "Flowers", "blurb": "A holder that keeps flowers standing tall.", "url": "https://patents.google.com/patent/US706258A", "short": "Stem", "idea": "a holder that keeps flowers standing tall", "kind": "stems", "cue": "stand in a circle and hold each other up like flower stems"}, {"id": "US1032184", "title": "Flower-Holder", "who": "Mary Bugla", "year": 1912, "group": "Flowers", "blurb": "A holder for fresh flowers.", "url": "https://patents.google.com/patent/US1032184A", "short": "Flower", "idea": "a holder for fresh flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1490026", "title": "Vase", "who": "Alice Mary Richards", "year": 1924, "group": "Flowers", "blurb": "A vase for flowers.", "url": "https://patents.google.com/patent/US1490026A", "short": "Bouquet", "idea": "a vase for flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1271405", "title": "Watering-Pot", "who": "Alice Emily Wilt", "year": 1918, "group": "Water & Watering", "blurb": "A pot for watering plants.", "url": "https://patents.google.com/patent/US1271405A", "short": "Watering", "idea": "a pot for watering plants", "kind": "wateringcan", "cue": "pretend to water the audience’s feet with watering can 2"}], "carry": [{"id": "US109224", "title": "Improvement in Paper-Feeding Machines", "who": "Margaret E. Knight", "year": 1870, "group": "Bags & Carriers", "blurb": "Margaret Knight's machinery for feeding paper, the year before her flat-bottomed bag machine.", "url": "https://patents.google.com/patent/US109224A", "short": "Feeder", "idea": "a machine that feeds paper along", "kind": "paperstack", "cue": "feed paper into the typewriter, one sheet at a time"}, {"id": "US116842A", "title": "Improvement in Paper-Bag Machines", "who": "Margaret E. Knight", "year": 1871, "group": "Bags & Carriers", "blurb": "Her flat-bottomed paper bag machine. A man named Charles Annan copied it and filed first; she won the patent by showing her drawings and models.", "url": "https://patents.google.com/patent/US116842A", "short": "Bag", "idea": "a machine that folds flat-bottomed paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "USRE9202", "title": "Paper-Bag Machine (Reissue)", "who": "Margaret E. Knight", "year": 1880, "group": "Bags & Carriers", "blurb": "A machine that makes paper bags.", "url": "https://patents.google.com/patent/USRE9202E", "short": "Bag", "idea": "a machine that makes paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "US757661", "title": "Lady's Toilet-Table and Traveling-Trunk Combined", "who": "Anna Louisa Jacob", "year": 1904, "group": "Bags & Carriers", "blurb": "A dressing table that folds into a travel trunk.", "url": "https://patents.google.com/patent/US757661A", "short": "Trunk", "idea": "a dressing table that folds into a travel trunk", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Bags & Carriers", "blurb": "A rain cover that turns into a handbag.", "url": "https://patents.google.com/patent/US919984A", "short": "Handbag", "idea": "a rain cover that turns into a handbag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "US1143474", "title": "Trunk or Receptacle", "who": "Margaret Elizabeth Beedle Williams", "year": 1915, "group": "Bags & Carriers", "blurb": "A trunk that holds what you need.", "url": "https://patents.google.com/patent/US1143474A", "short": "Trunk", "idea": "a trunk that holds what you need", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US1184485", "title": "Dust-Collecting Bag for Vacuum-Cleaners", "who": "Alice N. Mummert", "year": 1916, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1184485A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1285731", "title": "Laundry Bag", "who": "Margaret Kelley", "year": 1918, "group": "Bags & Carriers", "blurb": "A bag for laundry.", "url": "https://patents.google.com/patent/US1285731A", "short": "Laundry Bag", "idea": "a bag for laundry", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1403112", "title": "Dustproof Vacuum-Cleaner Bag", "who": "Harriet L. Ford", "year": 1922, "group": "Bags & Carriers", "blurb": "A bag that keeps dust inside.", "url": "https://patents.google.com/patent/US1403112A", "short": "Dust Bag", "idea": "a bag that keeps dust inside", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1530793", "title": "Laundry Bag", "who": "Elizabeth M. Stephens", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag for laundry.", "url": "https://patents.google.com/patent/US1530793A", "short": "Laundry Bag", "idea": "a bag for laundry", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1561928", "title": "Dust Bag for Vacuum Cleaners", "who": "Clara M. Jaquith", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1561928A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1692704", "title": "Clothes Basket Carrier and Rack", "who": "Clara E. Rohrig", "year": 1928, "group": "Bags & Carriers", "blurb": "A carrier and rack for clothes baskets.", "url": "https://patents.google.com/patent/US1692704A", "short": "Basket", "idea": "a carrier and rack for clothes baskets", "kind": "basket", "cue": "carry laundry basket 2 across the stage on your hip"}, {"id": "US1965040A", "title": "Cinder Bag and Protecting Cover", "who": "Margaret Jane Kelly", "year": 1934, "group": "Bags & Carriers", "blurb": "Catches cinders sifted from the ashes, drops the fine dust into its own compartment, and keeps it from spreading.", "url": "https://patents.google.com/patent/US1965040A", "short": "Cinder Bag", "idea": "a bag that catches cinders", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1964271", "title": "Sleeping Bag", "who": "Helen H. O'Dwyer", "year": 1934, "group": "Bags & Carriers", "blurb": "A bag to sleep in.", "url": "https://patents.google.com/patent/US1964271A", "short": "Sleeping Bag", "idea": "a bag to sleep in", "kind": "sleepbag", "cue": "wrap yourself in the towels and rest"}, {"id": "USD128260", "title": "Pocket Attachment for Ladies Handbags", "who": "Sarah P. Hennings", "year": 1941, "group": "Bags & Carriers", "blurb": "An extra pocket inside a handbag.", "url": "https://patents.google.com/patent/USD128260S", "short": "Pocket", "idea": "an extra pocket inside a handbag", "kind": "purse", "cue": "try to fit the money box in your pocket"}, {"id": "US2835899", "title": "Combination Hood and Carrier Pocket", "who": "Pearl Elizabeth Lackey", "year": 1958, "group": "Bags & Carriers", "blurb": "A hood with a carrying pocket.", "url": "https://patents.google.com/patent/US2835899A", "short": "Hood", "idea": "a hood with a carrying pocket", "kind": "hood", "cue": "pull a towel over your head like a hood"}, {"id": "US982376A", "title": "Child-Carrier", "who": "Mary E. Macfarlane", "year": 1911, "group": "Carrying Children", "blurb": "A fabric pouch hung from a strap around the neck, so a child rides hands-free, with one end that folds up to hold…", "url": "https://patents.google.com/patent/US982376A", "short": "Child-Carrier", "idea": "a pouch that carries a child hands-free", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1039009A", "title": "Baby-Carrier", "who": "Carrie Brownell Averill", "year": 1912, "group": "Carrying Children", "blurb": "A soft, bag-like carrier worn from the shoulders, with a divided leg strap and a waistband that hold the child upright and leave the wearer's…", "url": "https://patents.google.com/patent/US1039009A", "short": "Baby-Carrier", "idea": "a soft carrier that holds a baby close", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1463459A", "title": "Portable Crib", "who": "Dorothy Dewey Comstock", "year": 1923, "group": "Carrying Children", "blurb": "A folding frame that clips onto an ordinary bed to make it a crib, then packs down into a case to carry as luggage.", "url": "https://patents.google.com/patent/US1463459A", "short": "Crib", "idea": "a crib you can fold and take with you", "kind": "crib", "cue": "rock laundry basket 4 gently like a crib"}, {"id": "US1498593A", "title": "Child's Carrier", "who": "Margaret Waiss", "year": 1924, "group": "Carrying Children", "blurb": "A canvas or leather sling with rings at each end so two people can carry a child between them;", "url": "https://patents.google.com/patent/US1498593A", "short": "Carrier", "idea": "a carrier for a child", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1523217A", "title": "Baby Carrier", "who": "Bertha Juerges", "year": 1925, "group": "Carrying Children", "blurb": "A seat with sides and a back, held by waist and crotch straps so the child stays upright, that folds into a compact bundle.", "url": "https://patents.google.com/patent/US1523217A", "short": "Baby Seat", "idea": "a seat that carries a baby", "kind": "seat", "cue": "sit on the rolling desk and let someone roll you"}, {"id": "US1707186A", "title": "Double Baby Carriage", "who": "Ruth Hall Chatfield", "year": 1929, "group": "Carrying Children", "blurb": "A baby carriage with a go-cart riding alongside; the axles and handle pull in when the go-cart comes off.", "url": "https://patents.google.com/patent/US1707186A", "short": "Carriage", "idea": "a carriage for two babies", "kind": "pram", "cue": "push the rolling desk and the vacuum side by side like a double pram"}]};
+if(window.THREE){try{
+/* ════ CAREtech 3D kit: patent parts, drawing to 3D, care charms ════ */
+window.Kit=(function(){
+const T=THREE;
+const INK=0x0d2606;
+// 3-step toon shading
+const gd=new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]);
+const GRAD=new T.DataTexture(gd,3,1,T.RGBAFormat);GRAD.minFilter=GRAD.magFilter=T.NearestFilter;GRAD.needsUpdate=true;
+const OL=new T.ShaderMaterial({uniforms:{w:{value:.028}},side:T.BackSide,
+  vertexShader:'uniform float w;void main(){vec3 p=position+normal*w;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+  fragmentShader:'void main(){gl_FragColor=vec4(0.051,0.149,0.024,1.0);}'});
+const mats={};
+function mat(c){if(!mats[c])mats[c]=new T.MeshToonMaterial({color:c,gradientMap:GRAD});return mats[c];}
+function M(geo,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,ol=true){
+  const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.rotation.set(rx,ry,rz);
+  if(ol){const o=new T.Mesh(geo,OL);o.userData.outline=true;m.add(o);}return m;}
+const box=(w,h,d)=>new T.BoxGeometry(w,h,d,1,1,1);
+const cyl=(a,b,h,s=24)=>new T.CylinderGeometry(a,b,h,s);
+const sph=(r)=>new T.SphereGeometry(r,24,16);
+const tor=(r,t,arc=Math.PI*2)=>new T.TorusGeometry(r,t,12,40,arc);
+const cone=(r,h,s=24)=>new T.ConeGeometry(r,h,s);
+const tube=(pts,r,closed=false)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),closed),Math.max(16,pts.length*12),r,8,closed);
+const lathe=(pts,s=32)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),s);
+const helix=(r,h,turns,y0=0)=>{const a=[];for(let i=0;i<=turns*12;i++){const t=i/12*Math.PI*2;a.push([Math.cos(t)*r,y0-i/(turns*12)*h,Math.sin(t)*r]);}return a;};
+function G(...ms){const g=new T.Group();ms.forEach(m=>g.add(m));return g;}
+
+/* palettes per category: [main, second, accent] */
+const PAL={sc:[0xf3a9c4,0xe0578a,0xe8a317],nature:[0x67a554,0xe4efdc,0xe8a317],carry:[0x9dbbe6,0x2f5aa8,0xf6c3d3]};
+const W=0xffffff,CREAM=0xfff0f4,MARI=0xe8a317,ROSE=0xe0578a,LEAF=0x67a554,DEEP=0x2c671a,COB=0x2f5aa8,SKY=0xc9dbf2,BERRY=0x8c1b4c,ORANGE=0xc05839,DARK=0x273e22;
+
+function sun(x,y,z){const g=G(M(sph(.22),MARI,0,0,0));for(let i=0;i<8;i++){const a=i/8*Math.PI*2;g.add(M(cone(.06,.18,8),MARI,Math.cos(a)*.36,Math.sin(a)*.36,0,0,0,a-Math.PI/2));}g.position.set(x,y,z);return g;}
+function drop(x,y,z,c=COB){const g=G(M(sph(.1),c,0,0,0),M(cone(.1,.18,16),c,0,.13,0));g.position.set(x,y,z);return g;}
+function flowerHead(x,y,z,c){const g=G(M(sph(.1),MARI,0,0,0));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;g.add(M(sph(.09),c,Math.cos(a)*.15,Math.sin(a)*.15,0));}g.position.set(x,y,z);return g;}
+function sackShape(c,h=1.3){return M(lathe([[0,-.7],[.45,-.66],[.62,-.4],[.66,0],[.55,.4],[.32,.6],[.28,.66],[.36,.72],[0,.72]].map(p=>[p[0],p[1]*h/1.3])),c);}
+
+/* ════ PART BUILDERS (one per kind of patent drawing) ════ */
+const B={
+ rack:(p)=>{const g=G(M(box(1.6,.14,.5),p[0],0,-.5,0));[-.55,0,.55].forEach((x,i)=>{g.add(M(cyl(.05,.05,.9),p[1],x,0,0));g.add(M(tor(.12,.04),p[2],x,.25-i*.08,0,Math.PI/2));});return g;},
+ cups:(p)=>{const g=G(M(cyl(.85,.85,.1,32),p[0],0,-.4,0));[-.45,0,.45].forEach((x,i)=>g.add(M(cyl(.18,.13,.4),i==1?p[2]:p[1],x,-.15,i==1?.2:-.15)));return g;},
+ bottle:(p)=>G(M(lathe([[0,-.7],[.5,-.65],[.62,-.2],[.55,.3],[.3,.55],[.18,.6],[.18,.78],[0,.78]]),p[1]),M(cyl(.22,.22,.14),p[2],0,.82,0),M(tor(.42,.04),p[0],0,-.1,.0,Math.PI/2)),
+ pot:(p)=>{const g=G(M(cyl(.6,.55,.8),p[1],0,-.3,0),M(cyl(.66,.66,.08),p[0],0,.14,0),M(sph(.1),p[2],0,.24,0),M(tor(.12,.04,Math.PI),DARK,-.68,-.15,0,0,0,Math.PI/2),M(tor(.12,.04,Math.PI),DARK,.68,-.15,0,0,0,-Math.PI/2));[[-.2,.5],[.15,.7],[-.05,.95]].forEach(([x,y],i)=>g.add(M(sph(.13+i*.03),W,x,y,0)));return g;},
+ loaf:(p)=>{const m=M(sph(.7),ORANGE,0,0,0);m.scale.set(1.3,.6,.8);const g=G(m);[-.4,0,.4].forEach(x=>g.add(M(box(.06,.05,.5),0xfbe0a6,x,.4,0,0,.4,0)));return g;},
+ badge:(p)=>G(M(cyl(.55,.55,.12,6),p[2],0,.2,0,Math.PI/2),M(cyl(.36,.36,.16,32),p[1],0,.2,.03,Math.PI/2),M(box(.18,.6,.05),p[0],-.18,-.45,0,0,0,.25),M(box(.18,.6,.05),p[0],.18,-.45,0,0,0,-.25)),
+ mug:(p)=>G(M(cyl(.42,.38,.8),p[1],0,-.1,0),M(tor(.22,.06,Math.PI),p[1],.44,-.1,0,0,0,-Math.PI/2),M(cyl(.38,.38,.04),0x8a4b2a,0,.29,0),M(sph(.1),W,-.1,.55,0),M(sph(.13),W,.08,.75,0)),
+ dryrack:(p)=>{const g=G(M(cyl(.04,.04,1.6),DARK,0,.6,0,0,0,Math.PI/2),M(cyl(.04,.04,1.2),DARK,-.75,0,0),M(cyl(.04,.04,1.2),DARK,.75,0,0));[-.4,0,.4].forEach((x,i)=>g.add(M(tube([[x,.6,0],[x,.1,0],[x+.02,-.25,0],[x+.2,-.35,0]],.08),[p[0],p[1],p[2]][i])));return g;},
+ eyes:(p)=>{const g=new T.Group();[-.42,.42].forEach(x=>{g.add(M(sph(.36),W,x,0,0));g.add(M(sph(.17),COB,x,0,.24));g.add(M(sph(.08),INK,x,0,.36,0,0,0,false));const lid=M(new T.SphereGeometry(.38,24,12,0,Math.PI*2,0,Math.PI/2.3),p[0],x,0,0,-.5,0,0);g.add(lid);});return g;},
+ bed:(p)=>G(M(box(1.6,.25,.9),p[1],0,-.35,0),M(box(1.5,.18,.85),W,0,-.14,0),M(box(.12,.9,.9),p[0],-.8,.0,0),M(box(.45,.12,.5),p[2],-.45,0,0),M(box(.06,.5,.06),DARK,.7,-.6,.35),M(box(.06,.5,.06),DARK,.7,-.6,-.35)),
+ flower:(p)=>G(M(tube([[0,-.8,0],[.05,-.2,0],[-.05,.3,0]],.04),DEEP),M(sph(.18),LEAF,.18,-.3,0).translateX(0),flowerHead(-.05,.45,0,p[1]),flowerHead(.35,.05,0,p[0])),
+ faucet:(p)=>G(M(cyl(.12,.14,.7),0xc0c8d0,0,-.4,0),M(tube([[0,0,0],[0,.35,0],[.3,.45,0],[.55,.3,0]],.09),0xc0c8d0),M(cyl(.2,.2,.08,6),p[1],0,.2,0),drop(.56,-.05,0),drop(.56,-.45,0)),
+ teeth:(p)=>{const g=G(M(cyl(.8,.6,.12,32),p[0],0,-.45,0),M(tor(.45,.12,Math.PI),ROSE,0,-.25,0,-Math.PI/2.2,0,0));for(let i=0;i<7;i++){const a=Math.PI*(i+.5)/7;g.add(M(box(.11,.16,.1),W,Math.cos(a)*.45,-.12,-Math.sin(a)*.45+.0));}return g;},
+ transfer:(p)=>{const g=G(M(box(1.2,.04,.9),W,0,-.3,0),M(box(1.2,.04,.9),p[0],.1,.05,.1,0,0,-.35));[-.3,0,.3].forEach((x,i)=>g.add(M(sph(.1),[p[1],p[2],COB][i],x,-.25,i*.15-.15)));return g;},
+ spool:(p)=>G(M(cyl(.18,.18,1),0xd9a066,0,0,0),M(cyl(.45,.45,.1),0xd9a066,0,.5,0),M(cyl(.45,.45,.1),0xd9a066,0,-.5,0),M(cyl(.33,.33,.8),p[1],0,0,0),M(tube([[.33,.1,0],[.6,-.1,.2],[.8,-.5,0]],.03),p[1])),
+ lid:(p)=>{const a=M(cyl(.6,.6,.08,32),p[0],0,.1,-.3,-1.1,0,0);a.scale.set(1,1,1.25);const b=M(tor(.5,.1),W,0,-.4,.1,Math.PI/2);b.scale.set(1,1.25,1);return G(a,b,M(cyl(.08,.08,.4),DARK,0,-.38,-.55,0,0,Math.PI/2));},
+ brush:(p)=>{const g=G(M(box(1.6,.12,.18),p[1],-.1,0,0,0,0,.15));for(let i=0;i<5;i++)g.add(M(box(.08,.22,.14),W,.45+i*.09,.18+i*.013,0,0,0,.15));return g;},
+ saw:(p)=>{const g=G(M(box(1.6,.36,.05),0xc0c8d0,0,.1,0),M(box(.5,.5,.3),p[1],-.6,-.2,0),M(cyl(.08,.08,.5),p[2],-.6,-.55,0));for(let i=0;i<10;i++)g.add(M(cone(.06,.12,4),0xc0c8d0,-.7+i*.16,-.14,0,Math.PI,0,0,false));return g;},
+ springs:(p)=>{const g=G(M(box(1.7,.1,.3),DARK,0,.8,0));[-.5,.5].forEach(x=>{const s=M(tube(helix(.1,1,5,0),.025),p[2]);s.position.set(x,.75,0);g.add(s);});const dog=M(sph(.35),0xd9a066,0,-.45,0);dog.scale.set(1.5,1,1);g.add(dog);g.add(M(sph(.2),0xd9a066,.55,-.25,0));g.add(M(sph(.05),INK,.68,-.2,.12,0,0,0,false));return g;},
+ lamp:(p)=>G(M(cyl(.4,.45,.9),p[1],0,-.35,0),M(cyl(.12,.12,.3),0xc0c8d0,0,.25,0),M(cone(.16,.4),MARI,0,.6,0),M(cone(.08,.25),W,0,.57,0)),
+ hatpin:(p)=>G(M(cyl(.85,.85,.08,32),p[0],0,-.2,0),M(cyl(.45,.5,.5,32),p[1],0,.08,0),M(cyl(.025,.025,1.5),0xc0c8d0,0,.25,0,0,0,1.2),M(sph(.1),p[2],-.68,.55,0)),
+ doll:(p)=>G(M(cone(.45,1),p[1],0,-.3,0),M(sph(.28),0xf6d7c3,0,.42,0),M(sph(.29),0x8a4b2a,0,.5,-.05),M(cyl(.07,.07,.55),0xf6d7c3,-.32,-.05,0,0,0,.6),M(cyl(.07,.07,.55),0xf6d7c3,.32,-.05,0,0,0,-.6),M(sph(.04),INK,-.09,.44,.25,0,0,0,false),M(sph(.04),INK,.09,.44,.25,0,0,0,false)),
+ wiper:(p)=>G(M(box(1.5,1,.05),SKY,0,0,-.1),M(cyl(.05,.05,1.1),DARK,-.1,-.1,.02,0,0,.9),M(box(.07,.9,.09),INK,.32,.2,.04,0,0,.9),drop(-.4,.25,.05),drop(.35,-.25,.05),drop(-.5,-.3,.05)),
+ hatbag:(p)=>G(M(cyl(.7,.7,.06,32),p[0],-.25,.35,0),M(cyl(.38,.42,.4,32),p[0],-.25,.57,0),M(sackShape(p[1],1),p[1],.45,-.35,0),M(tor(.2,.04,Math.PI),DARK,.45,.35,0)),
+ umbrella:(p)=>G(M(cone(.9,.45,8),p[0],0,.45,0),M(cyl(.03,.03,1.3),DARK,0,-.2,0),M(tor(.12,.03,Math.PI),DARK,.12,-.85,0,0,0,Math.PI),sun(.7,.9,-.2)),
+ visor:(p)=>G(M(tor(.45,.07,Math.PI*1.2),p[0],0,0,0,Math.PI/2,0,0),M(new T.CylinderGeometry(.75,.75,.04,32,1,false,-Math.PI*.4,Math.PI*.8),p[2],0,-.02,.1),sun(.6,.7,-.2)),
+ nose:(p)=>G(M(sph(.55),0xf6d7c3,0,-.15,-.2),M(cone(.16,.35),0xf6d7c3,0,-.1,.4,Math.PI/2,0,0),M(new T.SphereGeometry(.24,20,12,0,Math.PI,0,Math.PI/2),p[0],0,-.05,.45,-Math.PI/2.5,0,0),sun(.6,.6,0)),
+ crystals:(p)=>{const g=G(M(box(1.4,.14,.8),p[1],0,-.55,0),sun(.6,.6,-.3));[[-.4,.4],[0,.6],[.35,.45],[-.1,.3]].forEach(([x,s],i)=>g.add(M(new T.OctahedronGeometry(s*.5),[W,SKY,p[0],W][i],x,-.3+s*.3,i%2*.2-.1,0,i,0)));return g;},
+ particles:(p)=>{const g=G(M(box(1.4,.1,.9),p[1],0,-.55,0),sun(.55,.65,-.3));for(let i=0;i<14;i++)g.add(M(sph(.09),INK,Math.sin(i*2.3)*.55,-.38+(i%3)*.12,Math.cos(i*1.7)*.3,0,0,0,false));return g;},
+ slats:(p)=>{const g=G(M(box(1.3,1.2,.08),p[1],0,0,-.15),sun(.7,.75,.1));for(let i=0;i<6;i++)g.add(M(box(1.1,.1,.22),[p[0],DARK][i%2],0,-.45+i*.18,0,-.6,0,0));return g;},
+ cards:(p)=>{const g=new T.Group();[-.35,0,.35].forEach((r,i)=>{const c=M(box(.6,.85,.03),W,i*.18-.18,0,i*.02,0,0,r);g.add(c);});const l=M(sph(.16),LEAF,.2,.05,.1);l.scale.set(1,1.8,.4);g.add(l);return g;},
+ ornament:(p)=>G(M(new T.TorusKnotGeometry(.45,.12,100,12),p[0]),M(sph(.12),MARI,0,0,0)),
+ vase:(p)=>G(M(lathe([[0,-.7],[.35,-.68],[.48,-.3],[.3,.15],[.22,.4],[.3,.5],[0,.5]]),p[1]===0xe4efdc?SKY:p[1]),M(tube([[0,.4,0],[-.25,.85,0]],.03),DEEP),M(tube([[0,.4,0],[.2,.9,0]],.03),DEEP),flowerHead(-.25,.9,0,ROSE),flowerHead(.2,.95,0,MARI),drop(.6,-.2,0)),
+ stems:(p)=>{const g=G(M(tor(.45,.07),p[0],0,-.3,0,Math.PI/2));[-.3,0,.3].forEach((x,i)=>{g.add(M(tube([[x*.6,-.6,0],[x,.1,0],[x*1.2,.5,0]],.03),DEEP));g.add(flowerHead(x*1.2,.55,0,[ROSE,MARI,0xf3a9c4][i]));});return g;},
+ wateringcan:(p)=>G(M(cyl(.45,.5,.75),p[0],0,-.2,0),M(cyl(.06,.1,.9),p[0],.6,.0,0,0,0,-.9),M(cone(.12,.15),p[0],.98,.3,0,0,0,-.9),M(tor(.3,.05,Math.PI),DARK,-.1,.2,0),drop(1.05,.05,0),drop(1.15,-.2,0)),
+ paperstack:(p)=>{const g=G(M(cyl(.14,.14,1.2),p[1],0,.25,0,0,0,Math.PI/2),M(cyl(.14,.14,1.2),p[1],0,-.05,0,0,0,Math.PI/2));for(let i=0;i<4;i++)g.add(M(box(1,.03,.7),W,-.1+i*.08,-.4+i*.05,0,0,0,-.05));return g;},
+ paperbag:(p)=>G(M(box(.9,1.1,.55),0xd9a066,0,0,0),M(box(.92,.05,.57),0xb8834a,0,.42,0),M(box(.04,1,.56),0xb8834a,-.2,0,0),M(cyl(.12,.12,.04),p[2],0,0,.29,Math.PI/2)),
+ trunk:(p)=>G(M(box(1.3,.8,.7),p[1],0,-.3,0),M(box(1.32,.12,.72),DARK,0,.02,0),M(box(.25,.15,.05),MARI,0,-.15,.37),M(box(.9,.7,.05),W,0,.5,-.32,-.15,0,0),M(box(.8,.6,.06),SKY,0,.5,-.29,-.15,0,0)),
+ sack:(p)=>G(sackShape(p[0]),M(tor(.3,.05),p[1],0,.6,0,Math.PI/2),M(tube([[.3,.6,0],[.5,.4,.1],[.45,.2,.2]],.03),p[1])),
+ basket:(p)=>{const g=G(M(cyl(.75,.6,.6,24),0xd9a066,0,-.2,0),M(tor(.75,.06),0xb8834a,0,.1,0,Math.PI/2),M(tor(.5,.05,Math.PI),DARK,0,.1,0));[-.3,0,.3].forEach((x,i)=>g.add(M(sph(.22),[p[0],p[2],W][i],x,.1,i*.1-.1)));return g;},
+ sleepbag:(p)=>{const c=M(cyl(.4,.4,1.1),p[1],0,-.2,0,0,0,Math.PI/2);return G(c,M(sph(.4),p[1],.55,-.2,0),M(sph(.4),p[1],-.55,-.2,0),M(sph(.28),0xf6d7c3,-.85,-.1,0),M(cyl(.42,.42,.5),p[0],.3,-.2,0,0,0,Math.PI/2));},
+ purse:(p)=>G(M(box(1.1,.75,.35),p[1],0,-.2,0),M(box(.5,.35,.05),p[0],-.15,-.3,.19),M(tor(.35,.05,Math.PI),DARK,0,.18,0),M(sph(.07),MARI,.25,0,.19)),
+ hood:(p)=>G(M(new T.SphereGeometry(.6,24,16,0,Math.PI*2,0,Math.PI/1.6),p[1],0,.1,0,-.3,0,0),M(sph(.35),0xf6d7c3,0,-.05,.2),M(box(.6,.4,.12),p[0],0,-.65,.15)),
+ babycarrier:(p)=>G(sackShape(p[1],1.1),M(sph(.28),0xf6d7c3,0,.85,.1),M(tube([[-.4,.5,0],[-.5,1.2,-.3],[0,1.4,-.4],[.5,1.2,-.3],[.4,.5,0]],.05),DARK),M(sph(.04),INK,-.08,.88,.36,0,0,0,false),M(sph(.04),INK,.08,.88,.36,0,0,0,false)),
+ crib:(p)=>{const g=G(M(box(1.5,.08,.8),p[1],0,-.5,0),M(box(1.5,.08,.06),p[1],0,.3,.4),M(box(1.5,.08,.06),p[1],0,.3,-.4),M(box(1.3,.15,.7),W,0,-.38,0));for(let i=0;i<8;i++){g.add(M(cyl(.025,.025,.8),p[1],-.7+i*.2,-.1,.4,0,0,0,false));}return g;},
+ seat:(p)=>G(M(box(.9,.15,.8),p[1],0,-.4,0),M(box(.9,.9,.12),p[1],0,0,-.36),M(box(.12,.5,.8),p[0],-.45,-.15,0),M(box(.12,.5,.8),p[0],.45,-.15,0),M(sph(.2),0xf6d7c3,0,.0,-.05)),
+ pram:(p)=>{const g=G(M(box(1.5,.5,.7),p[1],0,-.1,0),M(new T.SphereGeometry(.4,20,12,0,Math.PI),p[0],-.4,.15,0,0,Math.PI/2,0),M(new T.SphereGeometry(.4,20,12,0,Math.PI),p[0],.4,.15,0,0,-Math.PI/2,0));[-.55,.55].forEach(x=>[.35,-.35].forEach(z=>g.add(M(tor(.18,.04),DARK,x,-.55,z))));return g;}
+};
+
+/* which part each patent becomes (same order as the patent lists) */
+const KIND={
+ sc:['rack','cups','bottle','pot','loaf','badge','mug','dryrack','eyes','bed','flower','faucet','teeth','transfer','spool','lid','brush','saw','springs','lamp','hatpin','doll'],
+ nature:['wiper','hatbag','wiper','umbrella','visor','nose','crystals','particles','slats','springs','cards','ornament','vase','stems','vase','vase','wateringcan'],
+ carry:['paperstack','paperbag','paperbag','trunk','hatbag','trunk','sack','sack','sack','sack','sack','basket','sack','sleepbag','purse','hood','babycarrier','babycarrier','crib','babycarrier','seat','pram']
+};
+const LABEL={rack:'a rack with pegs',cups:'a tray of little cups',bottle:'a hot water bottle',pot:'a steaming pot',loaf:'a loaf of bread',badge:'an emblem badge',mug:'a warm mug',dryrack:'a drying rack',eyes:'a pair of doll eyes',bed:'a little bed',flower:'a flower that never wilts',faucet:'a dripping faucet',teeth:'a dish of teeth',transfer:'a peeling picture sheet',spool:'a spool of thread',lid:'a hinged lid',brush:'a tooth brush',saw:'a steady saw blade',springs:'springy cords',lamp:'a glowing lamp',hatpin:'a hat and pin',doll:'a doll',
+ wiper:'a wiper blade on glass',hatbag:'a hat that turns into a bag',umbrella:'a sunshade',visor:'a sun visor',nose:'a nose shield',crystals:'sun-storing crystals',particles:'sun-drinking particles',slats:'sun-catching slats',cards:'plant cards',ornament:'a looping ornament',vase:'a vase of flowers',stems:'a ring of flower stems',wateringcan:'a watering can',
+ paperstack:'paper rollers',paperbag:'a paper bag',trunk:'a travel trunk',sack:'a drawstring bag',basket:'a basket',sleepbag:'a sleeping bag',purse:'a handbag with a pocket',hood:'a hood with a pocket',babycarrier:'a baby carrier',crib:'a folding crib',seat:'a baby seat',pram:'a double pram'};
+function part(cat,i){const k=KIND[cat][i];return B[k](PAL[cat]);}
+function partLabel(cat,i){return LABEL[KIND[cat][i]];}
+
+/* patent plate: a paper card with the real drawing if images/<number>.png exists */
+function plate(p,cat){
+  const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d');
+  const tex=new T.CanvasTexture(c);
+  function paint(img){
+    x.fillStyle='#fffdf8';x.fillRect(0,0,256,320);x.strokeStyle='#0d2606';x.lineWidth=6;x.strokeRect(3,3,250,314);
+    x.fillStyle={sc:'#f6c3d3',nature:'#e4efdc',carry:'#c9dbf2'}[cat];x.fillRect(6,6,244,38);
+    x.fillStyle='#0d2606';x.font='800 15px Inter, Arial, sans-serif';x.fillText((p.id||'PATENT')+' · '+p.year,14,31);
+    if(img){const s=Math.min(228/img.width,190/img.height);x.drawImage(img,128-img.width*s/2,150-img.height*s/2,img.width*s,img.height*s);}
+    else{x.strokeStyle='#3a4a36';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(30,80+i*28);x.bezierCurveTo(90,60+i*30,160,110+i*20,226,80+i*28);x.stroke();}
+      x.font='800 13px Inter, Arial, sans-serif';x.fillText('FIG. 1',104,232);}
+    x.font='800 15px Inter, Arial, sans-serif';wrap(x,p.title,14,268,228,17,2);
+    x.font='600 12px Inter, Arial, sans-serif';x.fillStyle='#8c1b4c';wrap(x,p.who,14,304,228,14,1);
+    tex.needsUpdate=true;
+  }
+  paint(null);
+  const short=String(p.id||'').replace(/^(USD?\d+|USRE\d+|USPP\d+)[A-Z]\d?$/,'$1');
+  if(short){const im=new Image();im.onload=()=>paint(im);im.src='images/'+short+'.png';}
+  const m=new T.Mesh(new T.PlaneGeometry(.9,1.125),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));
+  const b=new T.Mesh(new T.PlaneGeometry(.96,1.185),new T.MeshBasicMaterial({color:INK,side:T.FrontSide}));b.position.z=-.006;const bb=new T.Mesh(new T.PlaneGeometry(.9,1.125),new T.MeshBasicMaterial({color:0xfffdf8,side:T.BackSide}));bb.position.z=-.012;m.material.side=T.FrontSide;const pg=G(m,b,bb);pg.userData.noExport=true;return pg;
+  return G(m,b);
+}
+function wrap(x,t,X,Y,w,lh,max){const words=String(t).split(' ');let line='',n=0;for(const wd of words){const tr=line?line+' '+wd:wd;if(x.measureText(tr).width>w&&line){x.fillText(line,X,Y+n*lh);n++;line=wd;if(n>=max){return;}}else line=tr;}if(n<max)x.fillText(line,X,Y+n*lh);}
+
+/* the player's drawing becomes a 3D wire sculpture */
+function sculpture(strokes,W0,H0){
+  const g=new T.Group();
+  strokes.forEach((s,i)=>{
+    const col=parseInt(s.color.slice(1),16);
+    const pts=s.pts.map(([px,py],k)=>[(px/W0-.5)*3.4,-(py/H0-.5)*2.27,((i%3)-1)*.22+Math.sin(k*.15+i)*.12]);
+    const r=.025+s.size*.0042;
+    if(pts.length<3){g.add(M(sph(r*1.6),col,...pts[0]));return;}
+    const step=Math.max(1,Math.floor(pts.length/120));const sp=pts.filter((_,k)=>k%step===0||k===pts.length-1);
+    const geo=new T.TubeGeometry(new T.CatmullRomCurve3(sp.map(p=>new T.Vector3(...p))),Math.min(400,sp.length*4),r,8,false);
+    g.add(M(geo,col));
+    g.add(M(sph(r),col,...sp[0],0,0,0,false));g.add(M(sph(r),col,...sp[sp.length-1],0,0,0,false));
+  });
+  return g;
+}
+
+/* care charms that orbit the invention */
+const CH={
+ heart:()=>{const s=new T.Shape();s.moveTo(0,-.25);s.bezierCurveTo(-.4,.05,-.2,.35,0,.15);s.bezierCurveTo(.2,.35,.4,.05,0,-.25);const g=new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2});g.center();return G(M(g,ROSE));},
+ coin:()=>G(M(cyl(.22,.22,.06,32),MARI,0,0,0,Math.PI/2),M(cyl(.12,.12,.08,32),0xfbe0a6,0,0,0,Math.PI/2,0,0,false)),
+ leaf:()=>{const m=M(sph(.18),LEAF);m.scale.set(.7,1.4,.3);return G(m,M(cyl(.015,.015,.3),DEEP,0,-.2,0,0,0,0,false));},
+ cup:()=>G(M(cyl(.15,.12,.25),W),M(tor(.08,.03,Math.PI),W,.15,0,0,0,0,-Math.PI/2),M(sph(.06),W,0,.25,0)),
+ pillow:()=>{const m=M(sph(.25),0xc9dbf2);m.scale.set(1.2,.5,.8);return G(m);},
+ note:()=>G(M(sph(.09),INK,0,-.15,0),M(cyl(.02,.02,.35),INK,.08,.02,0,0,0,0,false),M(box(.14,.05,.03),INK,.14,.18,0,0,0,-.4,false)),
+ ear:()=>G(M(cone(.18,.4),MARI,0,0,0,0,0,Math.PI/2),M(cyl(.04,.04,.2),MARI,-.28,0,0,0,0,Math.PI/2)),
+ needle:()=>G(M(cyl(.015,.015,.5),0xc0c8d0,0,0,0,0,0,.6),M(tube([[.15,.2,0],[.25,0,.1],[.1,-.15,0],[.25,-.25,.05]],.015),ROSE)),
+ rings:()=>G(M(tor(.14,.035),ROSE,-.08,0,0),M(tor(.14,.035),COB,.08,0,0,Math.PI/2)),
+ cradle:()=>G(M(tor(.2,.05,Math.PI),0xf6c3d3,0,0,0,0,0,Math.PI),M(sph(.09),MARI,0,-.08,0)),
+ bubbles:()=>G(M(sph(.12),SKY,0,0,0),M(sph(.08),SKY,.15,.12,0),M(sph(.06),SKY,-.12,.15,0)),
+ knot:()=>G(M(new T.TorusKnotGeometry(.12,.035,60,8),BERRY)),
+ shade:()=>G(M(cone(.25,.15,8),COB,0,.1,0),M(cyl(.012,.012,.3),DARK,0,-.05,0,0,0,0,false)),
+ arch:()=>G(M(tor(.18,.04,Math.PI),LEAF,0,0,0),M(cyl(.04,.04,.2),LEAF,-.18,-.1,0),M(cyl(.04,.04,.2),LEAF,.18,-.1,0)),
+ star:()=>{const s=new T.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.1:.24;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r);}const g=new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:false});g.center();return G(M(g,MARI));},
+ hourglass:()=>G(M(cone(.13,.18),SKY,0,.09,0,Math.PI),M(cone(.13,.18),SKY,0,-.09,0),M(cyl(.15,.15,.03),0xd9a066,0,.19,0),M(cyl(.15,.15,.03),0xd9a066,0,-.19,0)),
+ fence:()=>{const g=G(M(box(.6,.06,.05),0xc05839,0,.08,0),M(box(.6,.06,.05),0xc05839,0,-.08,0));[-.25,0,.25].forEach(x=>g.add(M(box(.07,.38,.07),0xfff0f4,x,0,0)));return g;},
+ stop:()=>G(M(cyl(.22,.22,.06,8),0xc93f74,0,.08,0,Math.PI/2,0,Math.PI/8),M(cyl(.025,.025,.32),DARK,0,-.2,-.02,0,0,0,false),M(box(.24,.06,.07),0xffffff,0,.08,.04,0,0,0,false)),
+ anchor:()=>G(M(cyl(.035,.035,.45),COB,0,0,0),M(tor(.16,.035,Math.PI),COB,0,-.2,0,0,0,Math.PI),M(tor(.06,.03),COB,0,.25,0),M(box(.24,.04,.04),COB,0,.12,0)),
+ megaphone:()=>G(M(cone(.16,.38,16),0xe8a317,0,0,0,0,0,-Math.PI/2),M(cyl(.05,.05,.12),DARK,-.22,0,0,0,0,Math.PI/2),M(box(.04,.12,.04),DARK,-.16,-.1,0)),
+ eye:()=>{const w=M(sph(.2),0xffffff);w.scale.set(1.3,.75,.5);return G(w,M(sph(.09),COB,0,0,.08),M(sph(.045),INK,0,0,.13,0,0,0,false));},
+ bridge:()=>G(M(tor(.24,.045,Math.PI),LEAF,0,-.08,0),M(box(.62,.05,.12),0xd9a066,0,-.08,0),M(sph(.06),ROSE,-.3,-.02,0),M(sph(.06),COB,.3,-.02,0)),
+ scale:()=>G(M(cyl(.025,.025,.36),DARK,0,0,0),M(box(.5,.035,.035),DARK,0,.17,0),M(cyl(.1,.06,.04,16),MARI,-.24,.02,0),M(cyl(.1,.06,.04,16),MARI,.24,.02,0),M(cyl(.1,.12,.04,16),DARK,0,-.18,0)),
+ sprout:()=>{const a=M(sph(.1),LEAF,-.08,.12,0),b=M(sph(.1),LEAF,.08,.15,0);a.scale.set(1,.5,.4);b.scale.set(1,.5,.4);return G(M(cyl(.02,.02,.3),DEEP,0,0,0,0,0,0,false),a,b,M(cyl(.1,.08,.1),0xb8834a,0,-.18,0));}
+};
+const CARE_CHARM={gentle:'heart',patient:'hourglass',nurturing:'sprout',rest:'pillow',feed:'cup',soothe:'note',comfort:'heart',hold:'cradle',clean:'bubbles',
+ boundaries:'fence','say-no':'stop',firm:'anchor',protect:'shade',advocate:'megaphone',truth:'megaphone',accountable:'scale',
+ observe:'eye','read-the-room':'eye',listen:'ear',attune:'note',remember:'knot',witness:'eye',
+ coordinate:'rings',translate:'bridge',negotiate:'scale','de-escalate':'pillow',repair:'needle',mend:'needle','let-go':'arch',share:'rings',welcome:'arch',thank:'star',pay:'coin',earth:'leaf'};
+function charm(word){return CH[CARE_CHARM[word]||'star']();}
+
+/* small rendered picture of one part, for the inventor cards */
+const thumbs={};let tr=null,ts,tc;
+const TBG={sc:0xf6c3d3,nature:0xe4efdc,carry:0xc9dbf2};
+function thumb(cat,i){
+  const k=cat+':'+i;if(thumbs[k])return thumbs[k];
+  if(!tr){const c=document.createElement('canvas');c.width=c.height=240;tr=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});tr.setSize(240,240,false);
+    ts=new T.Scene();ts.add(new T.AmbientLight(0xffffff,.45));const d=new T.DirectionalLight(0xffffff,.65);d.position.set(3,5,6);ts.add(d);
+    tc=new T.PerspectiveCamera(32,1,.1,50);tc.position.set(0,.9,5.2);tc.lookAt(0,0,0);}
+  ts.background=new T.Color(TBG[cat]);
+  const g=part(cat,i);const box=new T.Box3().setFromObject(g);const size=box.getSize(new T.Vector3()),ctr=box.getCenter(new T.Vector3());
+  const sc=2.1/Math.max(size.x,size.y,size.z,.01);g.scale.setScalar(sc);g.position.set(-ctr.x*sc,-ctr.y*sc,-ctr.z*sc);
+  const w=new T.Group();w.add(g);w.rotation.set(.12,-.5,0);ts.add(w);
+  tr.render(ts,tc);thumbs[k]=tr.domElement.toDataURL('image/png');ts.remove(w);
+  return thumbs[k];
+}
+return{T,M,G,part,partLabel,plate,sculpture,charm,KIND,mat,thumb};
+})();
+
+/* ════ STAGE: one renderer that moves between the preview tray and the result sheet ════ */
+window.Stage=(function(){
+  const T=THREE;
+  const canvas=document.createElement('canvas');canvas.className='stage3d';
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  const scene=new T.Scene();scene.background=new T.Color(0xfff0f4);
+  const cam=new T.PerspectiveCamera(36,4/3,.1,100);cam.position.set(0,.7,9.4);cam.lookAt(0,0,0);
+  scene.add(new T.AmbientLight(0xffffff,.42));const key=new T.DirectionalLight(0xffffff,.62);key.position.set(3,6,6);scene.add(key);
+  const world=new T.Group();scene.add(world);
+  // stage base with a wavy rim
+  const base=new T.Group();world.add(base);
+  base.add(Kit.M(new T.CylinderGeometry(2.6,2.7,.25,48),0xf6c3d3,0,-2.05,0));
+  base.add(Kit.M(new T.TorusGeometry(2.62,.06,8,96),0xe8a317,0,-1.92,0,Math.PI/2,0,0,false));
+  const slots={sc:null,nature:null,carry:null,draw:null};
+  // parts sit close enough to touch, so they read as one object
+  const SPOT={carry:[0,-.85,0,1.2],nature:[-.8,.45,-.05,.9],sc:[.8,.45,-.05,.9],draw:[0,.05,.3,.72]};
+  const PLATE={carry:[0,-1.0,-2.1],nature:[-2.5,1.25,-1.6],sc:[2.5,1.2,-1.6]};
+  const joints=new T.Group();world.add(joints);
+  function rebuildJoints(){
+    while(joints.children.length)joints.remove(joints.children[0]);
+    const on=['carry','nature','sc','draw'].filter(k=>slots[k]);
+    const P=k=>{const [x,y,z]=SPOT[k];return [x,y,z];};
+    const hub=[0,-.05,0];
+    if(on.length<2)return;
+    joints.add(Kit.M(new T.SphereGeometry(.2,20,14),0xe8a317,...hub));
+    on.forEach(k=>{const p=P(k);const mid=[(p[0]+hub[0])/2,(p[1]+hub[1])/2+.05,(p[2]+hub[2])/2+.1];
+      joints.add(Kit.M(new T.TubeGeometry(new T.CatmullRomCurve3([hub,mid,p].map(v=>new T.Vector3(...v))),20,.075,10,false),0xe8a317));
+      joints.add(Kit.M(new T.SphereGeometry(.13,16,12),0xe8a317,...p));});
+  }
+  const charms=new T.Group();world.add(charms);
+  const anims=[];
+  let host=null,rotY=0,rotX=.08,drag=null,spin=true,lastT=performance.now();
+  function set(slot,obj){
+    if(slots[slot]){world.remove(slots[slot]);}
+    slots[slot]=obj;rebuildJoints();if(!obj)return;
+    const [x,y,z,s]=SPOT[slot];obj.position.set(x,y+3.5,z);obj.scale.setScalar(.01);world.add(obj);
+    anims.push({o:obj,t0:performance.now(),dur:850,from:y+3.5,to:y,s});
+  }
+  function setPatent(cat,i,p){
+    if(i==null){set(cat,null);return;}
+    const g=new T.Group();const part=Kit.part(cat,i);g.add(part);
+    const pl=Kit.plate(p,cat);const [px,py,pz]=PLATE[cat];pl.position.set(px-SPOT[cat][0],py-SPOT[cat][1],pz-SPOT[cat][2]);pl.rotation.y=cat==='nature'?.35:cat==='sc'?-.35:0;
+    g.add(pl);g.userData.part=part;set(cat,g);
+  }
+  function setDrawing(strokes,w,h){set('draw',strokes&&strokes.length?Kit.sculpture(strokes,w,h):null);}
+  function setCharms(words){
+    while(charms.children.length)charms.remove(charms.children[0]);
+    words.forEach((w,i)=>{const c=Kit.charm(w);c.userData.i=i;c.userData.n=words.length;c.scale.setScalar(1.25);charms.add(c);});
+  }
+  function attach(el){host=el;el.appendChild(canvas);resize();}
+  function resize(){if(!host)return;const w=host.clientWidth||400,h=Math.round(w*3/4);renderer.setSize(w,h,false);canvas.style.width=w+'px';canvas.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();}
+  window.addEventListener('resize',resize);
+  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry:rotY,rx:rotX};spin=false;canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag.ry+(e.clientX-drag.x)*.01;rotX=Math.max(-.5,Math.min(.7,drag.rx+(e.clientY-drag.y)*.006));});
+  ['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,()=>{drag=null;setTimeout(()=>{if(!drag)spin=true;},2500);}));
+  const ease=t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+  function loop(now){
+    const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+    if(spin)rotY+=dt*.35;world.rotation.y=rotY;world.rotation.x=rotX;
+    for(let i=anims.length-1;i>=0;i--){const a=anims[i];const t=Math.min(1,(now-a.t0)/a.dur);const e=ease(t);a.o.position.y=a.from+(a.to-a.from)*Math.min(1,t*1.1);a.o.scale.setScalar(Math.max(.01,a.s*e));if(t>=1)anims.splice(i,1);}
+    charms.children.forEach(c=>{const a=now/2200+c.userData.i/c.userData.n*Math.PI*2;c.position.set(Math.cos(a)*2.45,1.25+Math.sin(a*2)*.25,Math.sin(a)*2.45);c.rotation.y=now/600;});
+    if(host)renderer.render(scene,cam);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  function snapshot(w=640,h=480){renderer.render(scene,cam);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff0f4';x.fillRect(0,0,w,h);x.drawImage(canvas,0,0,w,h);return c.toDataURL('image/jpeg',.82);}
+  function front(){rotY=-.35;rotX=.08;spin=false;setTimeout(()=>spin=true,3000);}
+  /* ── export the combined object as one OBJ (stage, plates and charms left out) ── */
+  function exportOBJ(title){
+    anims.forEach(a=>{a.o.position.y=a.to;a.o.scale.setScalar(a.s);});anims.length=0;
+    world.updateMatrixWorld(true);
+    const inv=new T.Matrix4().copy(world.matrixWorld).invert();
+    const SCALE=30; // 1 unit = 1 mm, so the object comes out about 10 cm across
+    const out=['# CAREtech care invention',`# ${title}`,'# one combined object; vertex colors after x y z; 1 unit = 1 mm','o CAREtech_Care_Invention'];
+    let vOff=1,nOff=1,count=0;
+    const roots=['carry','nature','sc','draw'].map(k=>slots[k]).filter(Boolean).concat([joints]);
+    const v=new T.Vector3(),n=new T.Vector3(),nm=new T.Matrix3(),M4=new T.Matrix4();
+    roots.forEach(root=>root.traverse(o=>{
+      if(!o.isMesh||o.userData.outline)return;
+      let p=o;while(p&&p!==root){if(p.userData.noExport)return;p=p.parent;}
+      const g=o.geometry,pos=g.attributes.position,nor=g.attributes.normal;
+      M4.multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(M4);
+      const c=o.material.color||new T.Color(1,1,1);
+      for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(M4).multiplyScalar(SCALE);
+        out.push(`v ${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.z.toFixed(3)} ${c.r.toFixed(3)} ${c.g.toFixed(3)} ${c.b.toFixed(3)}`);}
+      if(nor)for(let i=0;i<nor.count;i++){n.fromBufferAttribute(nor,i).applyMatrix3(nm).normalize();out.push(`vn ${n.x.toFixed(4)} ${n.y.toFixed(4)} ${n.z.toFixed(4)}`);}
+      const f=(a,b,c2)=>out.push(nor?`f ${a+vOff}//${a+nOff} ${b+vOff}//${b+nOff} ${c2+vOff}//${c2+nOff}`:`f ${a+vOff} ${b+vOff} ${c2+vOff}`);
+      if(g.index){const ix=g.index.array;for(let i=0;i<ix.length;i+=3)f(ix[i],ix[i+1],ix[i+2]);}
+      else for(let i=0;i<pos.count;i+=3)f(i,i+1,i+2);
+      vOff+=pos.count;if(nor)nOff+=nor.count;count++;
+    }));
+    return{text:out.join('\n')+'\n',meshes:count};
+  }
+  /* ── FUSE: voxelize every piece, fill the insides, wrap one watertight skin (surface nets) ── */
+  function gatherTris(){
+    anims.forEach(a=>{a.o.position.y=a.to;a.o.scale.setScalar(a.s);});anims.length=0;
+    world.updateMatrixWorld(true);
+    const inv=new T.Matrix4().copy(world.matrixWorld).invert(),M4=new T.Matrix4(),v=new T.Vector3();
+    const P=[],C=[],pal=[];const palIdx={};
+    const roots=['carry','nature','sc','draw'].map(k=>slots[k]).filter(Boolean).concat([joints]);
+    roots.forEach(root=>root.traverse(o=>{
+      if(!o.isMesh||o.userData.outline)return;
+      let q=o;while(q&&q!==root){if(q.userData.noExport)return;q=q.parent;}
+      const col=(o.material.color||new T.Color(1,1,1)).getHex();if(palIdx[col]==null){palIdx[col]=pal.length;pal.push(col);}
+      const ci=palIdx[col];M4.multiplyMatrices(inv,o.matrixWorld);
+      const g=o.geometry,pos=g.attributes.position,ix=g.index?g.index.array:null,n=ix?ix.length:pos.count;
+      for(let i=0;i<n;i++){v.fromBufferAttribute(pos,ix?ix[i]:i).applyMatrix4(M4).multiplyScalar(30);P.push(v.x,v.y,v.z);if(i%3===0)C.push(ci);}
+    }));
+    return{P:new Float32Array(P),C:new Uint8Array(C),pal};
+  }
+  function d2Tri(px,py,pz,P,o){ // squared distance from point to triangle (Ericson)
+    const ax=P[o],ay=P[o+1],az=P[o+2],bx=P[o+3],by=P[o+4],bz=P[o+5],cx=P[o+6],cy=P[o+7],cz=P[o+8];
+    const abx=bx-ax,aby=by-ay,abz=bz-az,acx=cx-ax,acy=cy-ay,acz=cz-az,apx=px-ax,apy=py-ay,apz=pz-az;
+    const d1=abx*apx+aby*apy+abz*apz,d2=acx*apx+acy*apy+acz*apz;let qx,qy,qz;
+    if(d1<=0&&d2<=0){qx=ax;qy=ay;qz=az;}
+    else{const bpx=px-bx,bpy=py-by,bpz=pz-bz,d3=abx*bpx+aby*bpy+abz*bpz,d4=acx*bpx+acy*bpy+acz*bpz;
+      if(d3>=0&&d4<=d3){qx=bx;qy=by;qz=bz;}
+      else{const vc=d1*d4-d3*d2;
+        if(vc<=0&&d1>=0&&d3<=0){const t=d1/(d1-d3);qx=ax+t*abx;qy=ay+t*aby;qz=az+t*abz;}
+        else{const cpx=px-cx,cpy=py-cy,cpz=pz-cz,d5=abx*cpx+aby*cpy+abz*cpz,d6=acx*cpx+acy*cpy+acz*cpz;
+          if(d6>=0&&d5<=d6){qx=cx;qy=cy;qz=cz;}
+          else{const vb=d5*d2-d1*d6;
+            if(vb<=0&&d2>=0&&d6<=0){const t=d2/(d2-d6);qx=ax+t*acx;qy=ay+t*acy;qz=az+t*acz;}
+            else{const va=d3*d6-d5*d4;
+              if(va<=0&&(d4-d3)>=0&&(d5-d6)>=0){const t=(d4-d3)/((d4-d3)+(d5-d6));qx=bx+t*(cx-bx);qy=by+t*(cy-by);qz=bz+t*(cz-bz);}
+              else{const den=1/(va+vb+vc),vv=vb*den,ww=vc*den;qx=ax+abx*vv+acx*ww;qy=ay+aby*vv+acy*ww;qz=az+abz*vv+acz*ww;}}}}}}
+    const dx=px-qx,dy=py-qy,dz=pz-qz;return dx*dx+dy*dy+dz*dz;
+  }
+  const tick=()=>new Promise(r=>setTimeout(r,0));
+  async function fuseOBJ(title,h=.6,progress=()=>{}){
+    progress('Collecting the pieces…');await tick();
+    const {P,C,pal}=gatherTris();const nt=C.length;
+    let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+    for(let i=0;i<P.length;i+=3)for(let a=0;a<3;a++){if(P[i+a]<mn[a])mn[a]=P[i+a];if(P[i+a]>mx[a])mx[a]=P[i+a];}
+    const pad=4,o0=mn.map(m=>m-pad*h);const n=[0,1,2].map(a=>Math.ceil((mx[a]-mn[a])/h)+pad*2+1);
+    const NX=n[0],NY=n[1],NZ=n[2],NXY=NX*NY,N=NXY*NZ;const id=(i,j,k)=>i+j*NX+k*NXY;
+    const occ=new Uint8Array(N),colr=new Uint8Array(N);const th=h*1.0,th2=th*th;
+    progress('Melting the pieces together…');await tick();
+    for(let t=0;t<nt;t++){const o=t*9;
+      let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let q=0;q<3;q++)for(let a=0;a<3;a++){const x=P[o+q*3+a];if(x<lo[a])lo[a]=x;if(x>hi[a])hi[a]=x;}
+      const i0=Math.max(0,Math.floor((lo[0]-th-o0[0])/h)),i1=Math.min(NX-1,Math.ceil((hi[0]+th-o0[0])/h));
+      const j0=Math.max(0,Math.floor((lo[1]-th-o0[1])/h)),j1=Math.min(NY-1,Math.ceil((hi[1]+th-o0[1])/h));
+      const k0=Math.max(0,Math.floor((lo[2]-th-o0[2])/h)),k1=Math.min(NZ-1,Math.ceil((hi[2]+th-o0[2])/h));
+      for(let k=k0;k<=k1;k++)for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const ii=id(i,j,k);
+        if(d2Tri(o0[0]+i*h,o0[1]+j*h,o0[2]+k*h,P,o)<=th2){occ[ii]=1;colr[ii]=C[t]+1;}}
+      if(t%4000===0&&t){progress(`Melting the pieces together… ${Math.round(t/nt*100)}%`);await tick();}
+    }
+    progress('Filling the insides…');await tick();
+    const ext=new Uint8Array(N),Q=new Int32Array(N);let qh=0,qt=0;
+    const push=ii=>{if(!occ[ii]&&!ext[ii]){ext[ii]=1;Q[qt++]=ii;}};
+    for(let k=0;k<NZ;k++)for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)if(i===0||j===0||k===0||i===NX-1||j===NY-1||k===NZ-1)push(id(i,j,k));
+    while(qh<qt){const ii=Q[qh++];const i=ii%NX,j=((ii/NX)|0)%NY,k=(ii/NXY)|0;
+      if(i>0)push(ii-1);if(i<NX-1)push(ii+1);if(j>0)push(ii-NX);if(j<NY-1)push(ii+NX);if(k>0)push(ii-NXY);if(k<NZ-1)push(ii+NXY);}
+    // solid = everything not reached from outside (fills all insides)
+    const sol=new Uint8Array(N);for(let ii=0;ii<N;ii++)sol[ii]=ext[ii]?0:1;
+    // ── bridge floating pieces to the main body so it all becomes one solid
+    progress('Joining floating pieces…');await tick();
+    const lab=new Int32Array(N),par=new Int32Array(N),seen=new Int32Array(N);let stamp=0;
+    const nb=(ii,f)=>{const i=ii%NX,j=((ii/NX)|0)%NY,k=(ii/NXY)|0;if(i>0)f(ii-1);if(i<NX-1)f(ii+1);if(j>0)f(ii-NX);if(j<NY-1)f(ii+NX);if(k>0)f(ii-NXY);if(k<NZ-1)f(ii+NXY);};
+    let bridgeCol=pal.indexOf(0xe8a317);if(bridgeCol<0){bridgeCol=pal.length;pal.push(0xe8a317);}
+    for(let pass=0;pass<200;pass++){
+      lab.fill(0);const sizes=[0];let nl=0;
+      for(let s0=0;s0<N;s0++){if(!sol[s0]||lab[s0])continue;nl++;let h0=0,t0=0;Q[t0++]=s0;lab[s0]=nl;
+        while(h0<t0){const ii=Q[h0++];nb(ii,q=>{if(sol[q]&&!lab[q]){lab[q]=nl;Q[t0++]=q;}});}sizes.push(t0);}
+      if(nl<=1)break;
+      let main=1;for(let l=2;l<=nl;l++)if(sizes[l]>sizes[main])main=l;
+      // smallest other piece: drop specks, bridge the rest
+      let c=0;for(let l=1;l<=nl;l++)if(l!==main&&(!c||sizes[l]<sizes[c]))c=l;
+      if(sizes[c]<10){for(let ii=0;ii<N;ii++)if(lab[ii]===c)sol[ii]=0;continue;}
+      stamp++;let hq=0,tq=0;for(let ii=0;ii<N;ii++)if(lab[ii]===c){seen[ii]=stamp;par[ii]=-1;Q[tq++]=ii;}
+      let hit=-1;
+      while(hq<tq&&hit<0){const ii=Q[hq++];nb(ii,q=>{if(hit>=0||seen[q]===stamp)return;seen[q]=stamp;par[q]=ii;if(sol[q]&&lab[q]!==c){hit=q;return;}Q[tq++]=q;});}
+      if(hit<0)break;
+      for(let p=par[hit];p>=0&&lab[p]!==c;p=par[p]){const i=p%NX,j=((p/NX)|0)%NY,k=(p/NXY)|0;
+        for(let dk=-2;dk<=2;dk++)for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){if(di*di+dj*dj+dk*dk>5)continue;
+          const a2=i+di,b2=j+dj,c2=k+dk;if(a2<1||b2<1||c2<1||a2>=NX-1||b2>=NY-1||c2>=NZ-1)continue;const q=id(a2,b2,c2);if(!sol[q]){sol[q]=1;if(!colr[q])colr[q]=bridgeCol+1;}}}
+      if(pass%5===0){progress('Joining floating pieces… '+(nl-1)+' left');await tick();}
+    }
+    // soften with a [1,2,1] blur on each axis
+    let F=new Float32Array(N);for(let ii=0;ii<N;ii++)F[ii]=sol[ii];
+    const G2=new Float32Array(N);
+    for(const [st,len] of [[1,NX],[NX,NY],[NXY,NZ]]){
+      for(let ii=0;ii<N;ii++){const c=((ii/st)|0)%len;const a=c>0?F[ii-st]:F[ii],b=c<len-1?F[ii+st]:F[ii];G2[ii]=(a+2*F[ii]+b)*.25;}
+      F.set(G2);
+    }
+    // ── marching tetrahedra: always gives a sealed (watertight, manifold) skin
+    progress('Wrapping one sealed skin around it…');await tick();
+    const iso=.4999;const V=[],VC=[],tri=[];const vmap=new Map();
+    const rgb=pal.map(c=>[((c>>16)&255)/255,((c>>8)&255)/255,(c&255)/255]);
+    const gp=ii=>[o0[0]+(ii%NX)*h,o0[1]+(((ii/NX)|0)%NY)*h,o0[2]+((ii/NXY)|0)*h];
+    function colorAt(ii){const i=ii%NX,j=((ii/NX)|0)%NY,k=(ii/NXY)|0;
+      for(let r=0;r<=3;r++)for(let dk=-r;dk<=r;dk++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){const a=i+di,b=j+dj,c=k+dk;if(a<0||b<0||c<0||a>=NX||b>=NY||c>=NZ)continue;const v=colr[id(a,b,c)];if(v)return v-1;}return 0;}
+    function vert(a,b){const key=a<b?a*N+b:b*N+a;let vi=vmap.get(key);if(vi!==undefined)return vi;
+      const fa=F[a],fb=F[b];let t=(iso-fa)/(fb-fa);t=Math.min(.98,Math.max(.02,t));const pa=gp(a),pb=gp(b);
+      vi=V.length/3;V.push(pa[0]+t*(pb[0]-pa[0]),pa[1]+t*(pb[1]-pa[1]),pa[2]+t*(pb[2]-pa[2]));VC.push(colorAt(fa>=iso?a:b));vmap.set(key,vi);return vi;}
+    const TETS=[[0,1,3,7],[0,1,5,7],[0,2,3,7],[0,2,6,7],[0,4,5,7],[0,4,6,7]];
+    const off=[0,1,NX,NX+1,NXY,NXY+1,NXY+NX,NXY+NX+1];
+    function emit(a,b,c,inP,outP){ // orient so the normal points from inside to outside
+      const A=V.slice(a*3,a*3+3),B=V.slice(b*3,b*3+3),C2=V.slice(c*3,c*3+3);
+      const ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2]-A[2],vx=C2[0]-A[0],vy=C2[1]-A[1],vz=C2[2]-A[2];
+      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const d=nx*(outP[0]-inP[0])+ny*(outP[1]-inP[1])+nz*(outP[2]-inP[2]);
+      tri.push(d>=0?[a,b,c]:[a,c,b]);}
+    for(let k=0;k<NZ-1;k++){for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){
+      const base=id(i,j,k);let any=0,all=1;for(let c=0;c<8;c++){const ins=F[base+off[c]]>=iso;any|=ins;all&=ins;}
+      if(!any||all)continue;
+      for(const T4 of TETS){const g=T4.map(c=>base+off[c]);const ins=g.map(q=>F[q]>=iso);const ni=ins.filter(Boolean).length;
+        if(ni===0||ni===4)continue;const I=g.filter((_,q)=>ins[q]),O=g.filter((_,q)=>!ins[q]);
+        const cin=I.map(gp).reduce((s2,p)=>[s2[0]+p[0]/I.length,s2[1]+p[1]/I.length,s2[2]+p[2]/I.length],[0,0,0]);
+        const cout=O.map(gp).reduce((s2,p)=>[s2[0]+p[0]/O.length,s2[1]+p[1]/O.length,s2[2]+p[2]/O.length],[0,0,0]);
+        if(ni===1||ni===3){const one=ni===1?I[0]:O[0],rest=ni===1?O:I;emit(vert(one,rest[0]),vert(one,rest[1]),vert(one,rest[2]),cin,cout);}
+        else{const [a1,a2]=I,[b1,b2]=O;const p=vert(a1,b1),q=vert(a1,b2),r=vert(a2,b2),s3=vert(a2,b1);emit(p,q,r,cin,cout);emit(p,r,s3,cin,cout);}
+      }}
+      if(k%10===0){progress('Wrapping one sealed skin around it… '+Math.round(k/NZ*100)+'%');await tick();}
+    }
+    let vol=0;tri.forEach(([a,b,c])=>{vol+=V[a*3]*(V[b*3+1]*V[c*3+2]-V[b*3+2]*V[c*3+1])-V[a*3+1]*(V[b*3]*V[c*3+2]-V[b*3+2]*V[c*3])+V[a*3+2]*(V[b*3]*V[c*3+1]-V[b*3+1]*V[c*3]);});
+    const flip=false;
+    progress('Writing the file…');await tick();
+    const out=['# CAREtech care invention, fused into one watertight solid',`# ${title}`,`# 1 unit = 1 mm; voxel size ${h} mm; vertex colors after x y z`,'o CAREtech_Care_Invention'];
+    for(let i=0;i<V.length/3;i++){const c=rgb[VC[i]]||[1,1,1];out.push(`v ${V[i*3].toFixed(3)} ${V[i*3+1].toFixed(3)} ${V[i*3+2].toFixed(3)} ${c[0].toFixed(3)} ${c[1].toFixed(3)} ${c[2].toFixed(3)}`);}
+    tri.forEach(([a,b,c])=>out.push(flip?`f ${a+1} ${c+1} ${b+1}`:`f ${a+1} ${b+1} ${c+1}`));
+    return{text:out.join('\n')+'\n',verts:V.length/3,faces:tri.length,size:[0,1,2].map(a=>+(mx[a]-mn[a]).toFixed(1)),volume:Math.abs(vol/6)};
+  }
+  return{attach,setPatent,setDrawing,setCharms,snapshot,resize,front,exportOBJ,fuseOBJ};
+})();
+
+}catch(e){console.warn("3D off",e);window.Kit=null;window.Stage=null;}}
+
+/* ════ WORKER ID (shared with the other carebots) ════ */
+const WID_KEY='caretech_worker_id';
+function makeId(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return 'CARE-'+s;}
+let WID='';
+try{WID=new URLSearchParams(location.search).get('wid')||localStorage.getItem(WID_KEY)||'';}catch(e){}
+if(!WID||WID.length<3)WID=makeId();
+try{localStorage.setItem(WID_KEY,WID);}catch(e){}
+document.getElementById('widTop').textContent=WID;
+document.querySelectorAll('.widTxt').forEach(e=>e.textContent=WID);
+
+/* ════ STATE ════ */
+const S={step:0,pick:{sc:null,nature:null,carry:null},care:[],forWhom:[],custom:[],drawn:false,feel:null,saved:false};
+const CATS=[
+  {key:'sc',label:'Santa Cruz',cls:'c-sc',color:'var(--peony)'},
+  {key:'nature',label:'Nature',cls:'c-na',color:'var(--pale)'},
+  {key:'carry',label:'Carrying',cls:'c-ca',color:'var(--sky)'}
+];
+const STEP_NAMES=['Hello','Santa Cruz','Nature','Carrying','Draw','Care','Done'];
+const GUIDE=[
+  ['Hello, worker '+WID+'!','Let’s invent something caring. You will mix three real patents by women with a drawing of your own.'],
+  ['Pick one from Santa Cruz','These women filed patents from Santa Cruz County and nearby San José. Tap the one you like best.'],
+  ['Pick one about nature','Rain, sun, plants, water and animals. Tap one.'],
+  ['Pick one that carries things','Bags, baskets and baby carriers. Tap one.'],
+  ['Now draw your part','Whatever you draw becomes a 3D shape that joins the other parts. Scribbles count. Nobody is grading this.'],
+  ['Here is your invention!','Now make it more caring. Every word you tap changes how it works and adds a charm to it.'],
+  ['Invention received','You unlocked new inventor cards, and the performers just got their cues. The CEO in the room will be told to pay you.']
+];
+
+/* ════ STEPS + NAV ════ */
+function renderSteps(){
+  document.getElementById('steps').innerHTML=STEP_NAMES.slice(1,6).map((n,i)=>{
+    const k=i+1;return `<div class="step-dot ${S.step===k?'on':''} ${S.step>k?'done':''}"><b>${S.step>k?'✓':k}</b><span>${n}</span></div>`;}).join('');
+}
+function go(n){
+  S.step=n;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  document.getElementById('gTitle').textContent=GUIDE[n][0];
+  document.getElementById('gText').textContent=GUIDE[n][1];
+  document.getElementById('navrow').style.display=(n>=1&&n<=4)?'flex':'none';
+  const tray=document.getElementById('tray');tray.style.display=(n>=1&&n<=3&&window.Stage)?'block':'none';
+  document.getElementById('padPreviewWrap').style.display=(n===4&&window.Stage)?'block':'none';
+  if(window.Stage){if(n>=1&&n<=3)Stage.attach(document.getElementById('trayHost'));if(n===4)Stage.attach(document.getElementById('padPreview'));if(n===5)Stage.attach(document.getElementById('bigHost'));}
+  renderTray();
+  if(n===5)buildResult();
+  renderSteps();updateNext();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateNext(){
+  const b=document.getElementById('nextBtn'),h=document.getElementById('navHint');
+  let ok=true,msg='';
+  if(S.step>=1&&S.step<=3){const k=CATS[S.step-1].key;ok=S.pick[k]!==null;msg=ok?'Nice pick!':'Tap a card to pick it';}
+  if(S.step===4){ok=S.drawn;msg=ok?'Looks great!':'Draw anything in the box';}
+  b.disabled=!ok;h.textContent=msg;
+  b.textContent=S.step===4?'Make my invention ✦':'Next →';
+}
+function next(){if(!document.getElementById('nextBtn').disabled)go(S.step+1);}
+function back(){go(Math.max(0,S.step-1));}
+
+/* ════ INVENTOR CARDS: collection + performance cues ════ */
+const RTDB=FB_CONFIG.databaseURL;
+const PICKS_PATH='careInventorPicks';      // small list the board and the album use for counts
+const DRAWS=[];
+function cardKey(cat,p){return (cat+'|'+(p.id||p.title)).replace(/[.#$\[\]\/]/g,'_');}
+const ALL=[];['sc','nature','carry'].forEach(c=>PATENTS[c].forEach((p,i)=>ALL.push({cat:c,i,p,key:cardKey(c,p),no:ALL.length+1})));
+const BYKEY=Object.fromEntries(ALL.map(a=>[a.key,a]));
+const COL_KEY='caretech_inventor_cards_'+WID;
+let COL=new Set();try{COL=new Set(JSON.parse(localStorage.getItem(COL_KEY)||'[]'));}catch(e){}
+let FOUND={};                                  // card key -> set of worker IDs who found it
+function saveCol(){try{localStorage.setItem(COL_KEY,JSON.stringify([...COL]));}catch(e){}document.getElementById('albCount').textContent=COL.size+'/'+ALL.length;}
+async function loadFound(){
+  try{const r=await fetch(RTDB+'/'+PICKS_PATH+'.json');const v=r.ok?await r.json():null;FOUND={};
+    Object.values(v||{}).forEach(d=>(d.cards||[]).forEach(k=>{(FOUND[k]=FOUND[k]||new Set()).add(d.workerId);if(d.workerId===WID)COL.add(k);}));
+    saveCol();DRAWS.forEach(f=>f());}catch(e){}
+}
+function foundBy(k){return FOUND[k]?FOUND[k].size:0;}
+function badgesHTML(cat,p){
+  const k=cardKey(cat,p),own=COL.has(k),n=foundBy(k);
+  return `<div class="cbadges">${own?'<span class="cbadge own">✓ In your album</span>':'<span class="cbadge new">✦ New card</span>'}${n===0?'<span class="cbadge rare">Nobody has found this one yet</span>':n<=2?`<span class="cbadge rare">Rare · ${n} found</span>`:''}</div>`;
+}
+const CAT_LABEL={sc:'Santa Cruz',nature:'Nature',carry:'Carrying'};
+const MANNER={gentle:'gently',patient:'very slowly',nurturing:'with great care',rest:'and then rest',feed:'and then offer it to someone',soothe:'while humming softly',comfort:'softly',hold:'holding it close',clean:'and then tidy up after yourself',
+  boundaries:'but stop at the edge of your space and hold up one hand','say-no':'and then shake your head and say no, out loud',firm:'with your feet planted wide, not budging',protect:'while standing between someone and the audience',advocate:'and then point to the audience and speak up for them',truth:'looking the audience in the eye',accountable:'and then point at the CEO and wait',
+  observe:'slowly, watching everyone the whole time','read-the-room':'after looking around the whole room first',listen:'but only after someone asks you to',attune:'matching the speed of the person nearest you',remember:'and do it once more later',witness:'and then stand still and watch for three breaths',
+  coordinate:'after counting everyone on stage',translate:'while saying it again with your hands',negotiate:'meeting someone halfway','de-escalate':'lowering your voice and your hands',repair:'and then offer a hand to someone',mend:'and then fix something nearby','let-go':'and then step back and let someone else finish it',
+  share:'together with a partner',welcome:'and invite someone from the audience to join you',thank:'and then thank the person beside you',pay:'and then drop one cent in the money box',earth:'barefoot'};
+function cueText(p,care){const m=(care||[]).map(w=>MANNER[w]).filter(Boolean).slice(0,2);return cap(p.cue)+(m.length?', '+m.join(', '):'')+'.';}
+function cardHTML(a,opt={}){
+  const locked=opt.locked,p=a.p;
+  const pic=locked?'?':(window.Kit?`<img data-thumb="${a.cat}:${a.i}" alt="">`:esc(p.who.split(' ').map(w=>w[0]).join('').slice(0,3)));
+  return `<div class="icard ${a.cat} ${locked?'locked':''} ${opt.flip?'flip':''}" style="${opt.delay?'animation-delay:'+opt.delay+'s':''}">
+    <div class="ic-top"><span>${CAT_LABEL[a.cat]}</span><span>No. ${a.no}</span></div>
+    <div class="ic-pic">${pic}</div>
+    <div class="ic-body">
+      <div class="ic-name">${locked?'Not found yet':esc(p.who)}</div>
+      <div class="ic-title">${locked?esc(p.group)+' · '+esc(p.year):esc(p.title)+' · '+esc(p.year)}</div>
+      ${locked?'':`<div class="ic-cue"><b>Stage cue</b>${esc(opt.cue||cueText(p))}</div>`}
+    </div>${opt.isNew?'<div class="ic-new">NEW!</div>':''}</div>`;
+}
+function fillThumbs(root){if(!window.Kit)return;root.querySelectorAll('img[data-thumb]').forEach((im,j)=>{const [c,i]=im.dataset.thumb.split(':');setTimeout(()=>{try{im.src=Kit.thumb(c,+i);}catch(e){}},j*15);});}
+let albTab='sc';
+function openAlbum(){renderAlbum();document.getElementById('album').classList.add('on');}
+function closeAlbum(){document.getElementById('album').classList.remove('on');}
+function renderAlbum(){
+  document.getElementById('albProg').textContent=`${COL.size} of ${ALL.length} inventors found`;
+  document.getElementById('albBar').style.width=(COL.size/ALL.length*100)+'%';
+  document.getElementById('albTabs').innerHTML=['sc','nature','carry'].map(c=>{const t=ALL.filter(a=>a.cat===c),n=t.filter(a=>COL.has(a.key)).length;
+    return `<button class="fchip ${albTab===c?'on':''}" data-c="${c}">${CAT_LABEL[c]} ${n}/${t.length}</button>`;}).join('');
+  const groups=[...new Set(ALL.filter(a=>a.cat===albTab).map(a=>a.p.group))];
+  const body=document.getElementById('albBody');
+  body.innerHTML=groups.map(g=>{const set=ALL.filter(a=>a.cat===albTab&&a.p.group===g),n=set.filter(a=>COL.has(a.key)).length;
+    return `<div class="set-head"><span>${esc(g)} · ${n}/${set.length}</span>${n===set.length?'<span class="done">★ Set complete</span>':''}</div>
+      <div class="icards">${set.map(a=>cardHTML(a,{locked:!COL.has(a.key)})).join('')}</div>`;}).join('');
+  fillThumbs(body);
+}
+document.getElementById('albTabs').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;albTab=b.dataset.c;renderAlbum();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAlbum();});
+saveCol();loadFound();
+
+/* ════ PATENT CARDS ════ */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+CATS.forEach(cat=>{
+  const list=PATENTS[cat.key];
+  const groups=['All',...new Set(list.map(p=>p.group))];
+  let filter='All';
+  const fEl=document.getElementById('f-'+cat.key),gEl=document.getElementById('g-'+cat.key);
+  function draw(){
+    fEl.innerHTML=(groups.length>2?groups.map(g=>`<button class="fchip ${g===filter?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join(''):'')+
+      `<button class="fchip" data-r="1" style="background:var(--marigold)">🎲 Surprise me</button>`;
+    gEl.innerHTML=list.map((p,i)=>(filter==='All'||p.group===filter)?`
+      <div class="pcard ${S.pick[cat.key]===i?'sel':''}" data-i="${i}" role="button" tabindex="0">
+        <div class="ptop" style="background:${cat.color}"><span>${esc(p.group)}</span><span>${esc(p.year)}</span></div>
+        <div class="pbody">
+          ${badgesHTML(cat.key,p)}
+          <h3>${esc(p.title)}</h3>
+          <div class="who">${esc(p.who)}</div>
+          <div class="blurb">${esc(p.blurb)}</div>
+          ${window.Kit?`<span class="adds">Adds ${esc(Kit.partLabel(cat.key,i))}</span>`:''}
+          ${p.url?`<a class="plink" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">See the real patent ↗</a>`:''}
+          <span class="pick">${S.pick[cat.key]===i?'Picked':'Pick this'}</span>
+        </div>
+      </div>`:'').join('');
+  }
+  fEl.addEventListener('click',e=>{
+    const b=e.target.closest('.fchip');if(!b)return;
+    if(b.dataset.r){const pool=list.map((p,i)=>i).filter(i=>filter==='All'||list[i].group===filter);S.pick[cat.key]=pool[Math.floor(Math.random()*pool.length)];draw();updateNext();stagePick(cat.key);
+      const sel=gEl.querySelector('.sel');if(sel)sel.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    filter=b.dataset.g;draw();
+  });
+  function choose(card){if(!card)return;S.pick[cat.key]=+card.dataset.i;draw();updateNext();stagePick(cat.key);}
+  gEl.addEventListener('click',e=>choose(e.target.closest('.pcard')));
+  gEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e.target.closest('.pcard'));}});
+  draw();DRAWS.push(draw);
+});
+
+function stagePick(k){if(window.Stage)Stage.setPatent(k,S.pick[k],S.pick[k]==null?null:PATENTS[k][S.pick[k]]);renderTray();}
+function renderTray(){
+  const el=document.getElementById('trayList');if(!el)return;
+  const rows=CATS.map((c,j)=>{const i=S.pick[c.key];const p=i==null?null:PATENTS[c.key][i];
+    return `<li class="${p?'':'off'}"><b style="background:${c.color}">${j+1}</b><span>${p?esc(window.Kit?Kit.partLabel(c.key,i):p.title)+' <span style="font-weight:600;color:var(--muted)">from '+esc(p.title)+'</span>':c.label+' part: not picked yet'}</span></li>`;});
+  rows.push(`<li class="${S.drawn?'':'off'}"><b style="background:#fbe0a6">4</b><span>${S.drawn?'your drawing, now in 3D':'your drawing: not yet'}</span></li>`);
+  el.innerHTML=rows.join('');
+}
+/* ════ SKETCH PAD ════ */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);}
+blank();
+const COLORS=['#0d2606','#e0578a','#2c671a','#2f5aa8','#e8a317','#c05839','#8c1b4c'];
+const SIZES=[4,9,18];
+let color=COLORS[1],size=SIZES[1],drawing=false,strokes=[],cur=null;
+document.getElementById('swatches').innerHTML=COLORS.map(c=>`<button class="sw ${c===color?'on':''}" style="background:${c}" data-c="${c}" aria-label="color"></button>`).join('');
+document.getElementById('sizes').innerHTML=SIZES.map(s=>`<button class="sz ${s===size?'on':''}" data-s="${s}" aria-label="size"><i style="width:${Math.max(4,s/1.4)}px;height:${Math.max(4,s/1.4)}px"></i></button>`).join('');
+document.getElementById('swatches').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;color=b.dataset.c;syncTools();};
+document.getElementById('sizes').onclick=e=>{const b=e.target.closest('.sz');if(!b)return;size=+b.dataset.s;syncTools();};
+function syncTools(){
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c===color));
+  document.querySelectorAll('.sz').forEach(b=>b.classList.toggle('on',+b.dataset.s===size));
+}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function paintStroke(st){
+  ctx.strokeStyle=ctx.fillStyle=st.color;ctx.lineWidth=st.size;ctx.lineCap='round';ctx.lineJoin='round';
+  if(st.pts.length<2){ctx.beginPath();ctx.arc(st.pts[0][0],st.pts[0][1],st.size/2,0,Math.PI*2);ctx.fill();return;}
+  ctx.beginPath();ctx.moveTo(...st.pts[0]);st.pts.forEach(p=>ctx.lineTo(...p));ctx.stroke();
+}
+function redraw(){blank();strokes.forEach(paintStroke);}
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();cv.setPointerCapture(e.pointerId);
+  drawing=true;cur={color,size,pts:[pos(e)]};strokes.push(cur);paintStroke(cur);
+});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e),l=cur.pts[cur.pts.length-1];
+  if(Math.hypot(p[0]-l[0],p[1]-l[1])<5)return;
+  ctx.strokeStyle=cur.color;ctx.lineWidth=cur.size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...l);ctx.lineTo(...p);ctx.stroke();cur.pts.push(p);});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{if(drawing){drawing=false;markDrawn(true);}}));
+function markDrawn(v){S.drawn=v;document.getElementById('padEmpty').style.display=v?'none':'grid';updateNext();renderTray();
+  if(window.Stage)Stage.setDrawing(v?strokes:null,cv.width,cv.height);}
+function undo(){strokes.pop();redraw();markDrawn(strokes.length>0);}
+function clearPad(){strokes=[];blank();markDrawn(false);}
+
+/* ════ INVENTION WRITER ════ */
+const CARE_GROUPS=[
+  ['tender','Tender','gentle, close, looking after'],
+  ['firm','Firm','boundaries, saying no, speaking up'],
+  ['attentive','Attentive','noticing, reading people, being present'],
+  ['connective','Connective','holding people and work together']
+];
+const CARE=[
+  {g:'tender',w:'gentle',adj:'Gentle',line:'It moves slowly and softly so nothing gets hurt.'},
+  {g:'tender',w:'patient',adj:'Patient',line:'It waits for you and never rushes anyone.'},
+  {g:'tender',w:'nurturing',adj:'Nurturing',line:'It helps small and new things grow.'},
+  {g:'tender',w:'rest',adj:'Restful',line:'It has a quiet mode so everyone can rest.'},
+  {g:'tender',w:'feed',adj:'Feeding',line:'It keeps a snack and a warm drink ready for whoever needs one.'},
+  {g:'tender',w:'soothe',adj:'Soothing',line:'It hums softly when someone is upset.'},
+  {g:'tender',w:'comfort',adj:'Cozy',line:'It is soft and warm to touch.'},
+  {g:'tender',w:'hold',adj:'Holding',line:'It holds what it carries close and steady.'},
+  {g:'tender',w:'clean',adj:'Tidy',line:'It cleans up after itself and leaves the room nicer.'},
+  {g:'firm',w:'boundaries',adj:'Boundaried',line:'It knows where its limits are, and says so out loud.'},
+  {g:'firm',w:'say-no',adj:'No-Saying',line:'It can say no, and it does not apologize for it.'},
+  {g:'firm',w:'firm',adj:'Steadfast',line:'It holds steady when someone pushes.'},
+  {g:'firm',w:'protect',adj:'Sheltering',line:'It stands between people and harm.'},
+  {g:'firm',w:'advocate',adj:'Advocating',line:'It speaks up for whoever is not in the room.'},
+  {g:'firm',w:'truth',adj:'Truthful',line:'It tells the truth, even when the truth is hard to hear.'},
+  {g:'firm',w:'accountable',adj:'Accountable',line:'It holds people to what they promised, itself included.'},
+  {g:'attentive',w:'observe',adj:'Observant',line:'It notices small changes before anyone says a word.'},
+  {g:'attentive',w:'read-the-room',adj:'Room-Reading',line:'It reads the room before it does anything.'},
+  {g:'attentive',w:'listen',adj:'Listening',line:'It listens first and only acts when asked.'},
+  {g:'attentive',w:'attune',adj:'Attuned',line:'It adjusts to each person instead of treating everyone the same.'},
+  {g:'attentive',w:'remember',adj:'Remembering',line:'It remembers who needs what, and when.'},
+  {g:'attentive',w:'witness',adj:'Witnessing',line:'It stays and sees what is happening, without looking away.'},
+  {g:'connective',w:'coordinate',adj:'Coordinating',line:'It keeps track of who is doing what, so nothing falls through.'},
+  {g:'connective',w:'translate',adj:'Translating',line:'It translates between people who do not understand each other yet.'},
+  {g:'connective',w:'negotiate',adj:'Negotiating',line:'It works out a deal that both sides can live with.'},
+  {g:'connective',w:'de-escalate',adj:'Cooling',line:'It lowers the temperature when things get heated.'},
+  {g:'connective',w:'repair',adj:'Repairing',line:'It makes up after a conflict and rebuilds trust.'},
+  {g:'connective',w:'mend',adj:'Mending',line:'It can fix itself and the things it carries.'},
+  {g:'connective',w:'let-go',adj:'Letting-Go',line:'It knows when to step back so someone can do it themselves.'},
+  {g:'connective',w:'share',adj:'Shared',line:'It is made to be passed between neighbors.'},
+  {g:'connective',w:'welcome',adj:'Welcoming',line:'Anyone can use it, at any age, size or ability.'},
+  {g:'connective',w:'thank',adj:'Thankful',line:'It says thank you to the person who did the work.'},
+  {g:'connective',w:'pay',adj:'Fair',line:'It makes sure everyone who helped build it gets paid.'},
+  {g:'connective',w:'earth',adj:'Earthkind',line:'It is made of things that return to the soil.'}
+];
+const careLabel=w=>w==='de-escalate'?w:w.replace(/-/g,' ');
+const FOR=['a baby','a child','an elder','a sick friend','a tired worker','a parent','a pet','a plant','a whole neighborhood','the earth'];
+let nameEdited=false;
+
+document.getElementById('careWords').innerHTML=CARE_GROUPS.map(([k,l,sub])=>`<div class="cgroup cg-${k}"><div class="cgh"><b>${l}</b><span>${sub}</span></div><div class="cgw">${CARE.filter(c=>c.g===k).map(c=>`<button class="word" data-w="${c.w}">${careLabel(c.w)}</button>`).join('')}</div></div>`).join('')+'<div class="cgw" id="customWords"></div>';
+document.getElementById('forWords').innerHTML=FOR.map(f=>`<button class="word for" data-f="${f}">${f}</button>`).join('');
+document.getElementById('careWords').onclick=e=>{const b=e.target.closest('.word');if(!b)return;
+  const w=b.dataset.w,i=S.care.indexOf(w);if(i>=0)S.care.splice(i,1);else S.care.push(w);
+  if(b.dataset.custom){const j=S.custom.indexOf(w);if(i>=0&&j>=0){S.custom.splice(j,1);b.remove();}}
+  b.classList.toggle('on',S.care.includes(w));refreshText(i<0?w:null);};
+document.getElementById('forWords').onclick=e=>{const b=e.target.closest('.word');if(!b)return;
+  const f=b.dataset.f,i=S.forWhom.indexOf(f);if(i>=0)S.forWhom.splice(i,1);else S.forWhom.push(f);
+  b.classList.toggle('on',S.forWhom.includes(f));refreshText(i<0?'for:'+f:null);};
+document.getElementById('customWord').addEventListener('keydown',e=>{if(e.key==='Enter')addCustom();});
+function addCustom(){
+  const inp=document.getElementById('customWord');let w=inp.value.trim().toLowerCase().replace(/[^\p{L}\p{N} '\-]/gu,'').slice(0,24);
+  if(!w||S.care.includes(w)){inp.value='';return;}
+  S.custom.push(w);S.care.push(w);
+  const b=document.createElement('button');b.className='word on';b.dataset.w=w;b.dataset.custom='1';b.textContent=w;
+  document.getElementById('customWords').appendChild(b);inp.value='';refreshText(w);
+}
+function picks(){return{sc:PATENTS.sc[S.pick.sc],nature:PATENTS.nature[S.pick.nature],carry:PATENTS.carry[S.pick.carry]};}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function lastName(who){return who.split(' & ')[0].trim().split(' ').pop();}
+function inventionName(){
+  const p=picks();const first=S.care.map(w=>(CARE.find(c=>c.w===w)||{adj:cap(w)}).adj)[0];
+  return `The ${first?first+' ':''}${p.nature.short} ${p.sc.short} ${p.carry.short}`.replace(/\s+/g,' ');
+}
+function howLines(){
+  const p=picks();
+  return[
+    `It carries things, like ${p.carry.idea} (${p.carry.who}, ${p.carry.year}).`,
+    `It works with nature, using ${p.nature.idea} (${p.nature.who}, ${p.nature.year}).`,
+    `From Santa Cruz it borrows ${p.sc.idea} (${p.sc.who}, ${p.sc.year}).`,
+    `Worker ${WID} drew the part that holds it all together.`
+  ];
+}
+function careLines(){
+  const L=S.care.map(w=>{const c=CARE.find(x=>x.w===w);return{k:w,t:c?c.line:`It is designed to be ${w}, every time it is used.`};});
+  if(S.forWhom.length){const list=S.forWhom.length===1?S.forWhom[0]:S.forWhom.slice(0,-1).join(', ')+' and '+S.forWhom.slice(-1);L.push({k:'for:'+S.forWhom[S.forWhom.length-1],t:`It is made to care for ${list}.`});}
+  return L;
+}
+function buildResult(){
+  const p=picks();
+  document.getElementById('sketchImg').src=cv.toDataURL('image/png');
+  if(window.Stage){Stage.resize();Stage.front();Stage.setCharms(S.care);}
+  document.getElementById('sheetNo').textContent='No. '+WID+'-'+String(Date.now()).slice(-4);
+  document.getElementById('srcChips').innerHTML=
+    `<span class="ichip c-sc">${esc(p.sc.title)}</span><span class="ichip c-na">${esc(p.nature.title)}</span><span class="ichip c-ca">${esc(p.carry.title)}</span>`;
+  document.getElementById('howList').innerHTML=howLines().map(t=>`<li>${esc(t)}</li>`).join('');
+  refreshText(null);
+}
+const nameEl=document.getElementById('invName');
+nameEl.addEventListener('input',()=>{nameEdited=true;});
+nameEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nameEl.blur();}});
+function refreshText(newKey){
+  if(window.Stage)Stage.setCharms(S.care);
+  if(!nameEdited)nameEl.textContent=inventionName();
+  const L=careLines();
+  document.getElementById('careHead').style.display=L.length?'block':'none';
+  document.getElementById('careList').innerHTML=L.map(l=>`<li class="care ${l.k===newKey?'new':''}">${esc(l.t)}</li>`).join('');
+}
+function inventionText(){return[...howLines(),...careLines().map(l=>l.t)];}
+
+/* ════ EXTRA: download the combined object as .obj ════ */
+async function downloadOBJ(){
+  if(!window.Stage){alert('3D is not available on this device.');return;}
+  const btns=[...document.querySelectorAll('.objbtn,#objBtn2')];if(btns.some(b=>b.disabled))return;
+  const labels=btns.map(b=>b.textContent);btns.forEach(b=>b.disabled=true);
+  const say=t=>btns.forEach(b=>b.textContent='⏳ '+t);
+  try{
+    const name=(nameEl.textContent||inventionName()).trim();
+    const r=await Stage.fuseOBJ(name+' · worker '+WID,.6,say);
+    const file=('care-invention-'+WID+'-'+name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)+'.obj';
+    const url=URL.createObjectURL(new Blob([r.text],{type:'text/plain'}));
+    const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    btns.forEach(b=>b.textContent='✓ Saved · '+r.size.map(x=>Math.round(x)).join(' × ')+' mm');
+    setTimeout(()=>btns.forEach((b,i)=>b.textContent=labels[i]),4000);
+  }catch(e){console.warn(e);btns.forEach((b,i)=>b.textContent=labels[i]);alert('Sorry, the object could not be fused: '+e.message);}
+  btns.forEach(b=>b.disabled=false);
+}
+if(!window.Stage){document.getElementById('objRow').style.display='none';document.getElementById('objBtn2').style.display='none';}
+
+/* ════ VOICE ════ */
+function voice(){const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='en-US'&&/zira|samantha|aria|jenny|michelle|jane|emma|female/i.test(x.name))||v.find(x=>x.lang==='en-US')||v[0];}
+function say(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.05;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u);}
+function speakInvention(){say(nameEl.textContent.trim()+'. '+inventionText().join(' '));}
+
+/* ════ SAVE ════ */
+function smallSketch(){
+  const c=document.createElement('canvas');c.width=480;c.height=320;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,480,320);x.drawImage(cv,0,0,480,320);return c.toDataURL('image/jpeg',.72);
+}
+function slim(p){return{id:p.id,title:p.title,who:p.who,year:p.year,group:p.group};}
+function payload(){
+  const p=picks();
+  return{game:GAME_ID,workerId:WID,name:nameEl.textContent.trim()||inventionName(),
+    sc:slim(p.sc),nature:slim(p.nature),carry:slim(p.carry),
+    careWords:S.care.slice(),customWords:S.custom.slice(),forWhom:S.forWhom.slice(),
+    lines:inventionText(),sketch:smallSketch(),render:window.Stage?Stage.snapshot():null,paid:0.01,
+    ts:db?firebase.database.ServerValue.TIMESTAMP:Date.now()};
+}
+let lastRef=null;
+async function submitInvention(){
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Sending…';
+  const data=payload();let ok=false;
+  const used=['sc','nature','carry'].map(c=>({c,p:PATENTS[c][S.pick[c]]}));
+  const fresh=used.map(u=>!COL.has(cardKey(u.c,u.p)));
+  const firsts=used.map(u=>foundBy(cardKey(u.c,u.p))===0);
+  data.cues=used.map((u,j)=>({cat:u.c,key:cardKey(u.c,u.p),who:u.p.who,title:u.p.title,year:u.p.year,cue:cueText(u.p,S.care),first:firsts[j],newForWorker:fresh[j]}));
+  if(db){try{lastRef=db.ref(DB_PATH).push();await Promise.race([lastRef.set(data),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),8000))]);ok=true;}catch(e){console.warn(e);}}
+  if(!ok){try{const k='caretech_care_inventions_offline';const a=JSON.parse(localStorage.getItem(k)||'[]');data.ts=Date.now();a.push(data);localStorage.setItem(k,JSON.stringify(a.slice(-10)));}catch(e){}}
+  // unlock the cards and tell the board
+  used.forEach(u=>{const k=cardKey(u.c,u.p);COL.add(k);(FOUND[k]=FOUND[k]||new Set()).add(WID);});saveCol();DRAWS.forEach(f=>f());
+  if(db){db.ref(PICKS_PATH).push({workerId:WID,cards:used.map(u=>cardKey(u.c,u.p)),firsts:data.cues.filter(c=>c.first).map(c=>c.key),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});}
+  const nNew=fresh.filter(Boolean).length,nFirst=firsts.filter(Boolean).length;
+  const rv=document.getElementById('reveal');
+  rv.innerHTML=`<h2>${nNew?`You found ${nNew} new inventor${nNew>1?'s':''}!`:'Your inventor cards'}</h2>
+    <p style="color:var(--muted);font-size:15px;margin-top:6px">${nFirst?`<b style="color:var(--hot)">First find!</b> Nobody had found ${nFirst>1?'these':'this one'} before you. `:''}Their cues are on stage now.</p>
+    <div class="icards">${used.map((u,j)=>cardHTML(BYKEY[cardKey(u.c,u.p)],{flip:true,delay:j*.25,isNew:fresh[j],cue:data.cues[j].cue})).join('')}</div>
+    <div class="progress"><i style="width:${COL.size/ALL.length*100}%"></i></div>
+    <div style="font-weight:900">${COL.size} of ${ALL.length} inventors in your album</div>`;
+  fillThumbs(rv);
+  document.getElementById('doneName').textContent=data.name;
+  document.getElementById('savedNote').textContent=ok?'✓ Saved to the CAREtech board':'Saved on this device only (no connection)';
+  btn.disabled=false;btn.textContent='Submit my invention ✦';
+  go(6);
+  setTimeout(()=>say('Please pay worker number '+WID.split('').join(' ')+' one cent.'),500);
+}
+const FEEL=['fair','funny','insulting','normal','sad','unsurprised','angry','proud anyway'];
+document.getElementById('feelWords').innerHTML=FEEL.map(f=>`<button class="word" data-f="${f}">${f}</button>`).join('');
+document.getElementById('feelWords').onclick=e=>{const b=e.target.closest('.word');if(!b)return;
+  document.querySelectorAll('#feelWords .word').forEach(x=>x.classList.toggle('on',x===b));S.feel=b.dataset.f;
+  if(db&&lastRef)lastRef.child('feeling').set(S.feel).catch(()=>{});};
+
+function restart(){
+  S.pick={sc:null,nature:null,carry:null};S.care=[];S.custom=[];S.forWhom=[];S.feel=null;nameEdited=false;lastRef=null;
+  document.querySelectorAll('#careWords [data-custom]').forEach(b=>b.remove());
+  document.querySelectorAll('.word.on').forEach(b=>b.classList.remove('on'));
+  CATS.forEach(c=>document.querySelector('#f-'+c.key+' .fchip')?.click());
+  clearPad();if(window.Stage){['sc','nature','carry'].forEach(k=>Stage.setPatent(k,null));Stage.setCharms([]);}
+  go(1);
+}
+go(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAREtech · Care Mechanics Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#0d2606;--muted:#3a4a36;--blush:#fbe6ec;--shell:#fff0f4;--peony:#f6c3d3;--rosepink:#f3a9c4;--rose:#e0578a;--hot:#c93f74;--berry:#8c1b4c;
+  --pale:#e4efdc;--leaf:#67a554;--deep:#2c671a;--sky:#c9dbf2;--ice:#e3ecf8;--cobalt:#2f5aa8;--navy:#14284b;--marigold:#e8a317;--orange:#c05839;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 T90 12 T120 12' fill='none' stroke='%230d2606' stroke-width='3'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--blush);min-height:100%;font-weight:500;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(circle,#f3a9c4 1.6px,transparent 1.8px) 0 0/22px 22px,var(--blush)}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+
+/* top band */
+.topband{background:var(--navy);color:var(--shell);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,28px);border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.topband .brand{font-weight:900;letter-spacing:-.01em;font-size:17px;text-decoration:none;color:var(--shell)}
+.topband .brand span{color:var(--marigold)}
+.topband .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.wid-pill{display:inline-flex;align-items:center;gap:8px;background:var(--marigold);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px;box-shadow:0 3px 0 var(--ink)}
+.wid-pill small{font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.wave{height:24px;background:var(--wave) repeat-x;opacity:.9}
+
+.wrap{max-width:1080px;margin:0 auto;padding:18px clamp(14px,3vw,28px) 70px}
+
+/* progress */
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 18px}
+.step-dot{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:12px}
+.step-dot b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:var(--shell);font-size:12px}
+.step-dot.on{background:var(--marigold);box-shadow:0 3px 0 var(--ink)}
+.step-dot.done b{background:var(--leaf);color:#fff}
+@media(max-width:640px){.step-dot span{display:none}.step-dot{padding:4px}}
+
+/* robot guide */
+.guide{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.bot{flex-shrink:0;width:86px;height:96px}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 var(--ink);flex:1}
+.bubble::before{content:'';position:absolute;left:-14px;bottom:18px;width:22px;height:22px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.bubble h1{font-size:clamp(22px,3.6vw,34px);font-weight:900;letter-spacing:-.025em;line-height:1.08}
+.bubble p{margin-top:6px;font-size:15px;color:var(--muted);line-height:1.5}
+.bot .antenna{animation:bob 2.4s ease-in-out infinite;transform-origin:43px 30px}
+@keyframes bob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* buttons */
+.btn{appearance:none;border:2.5px solid var(--ink);border-radius:14px;padding:12px 20px;font-weight:900;font-size:15px;background:var(--marigold);color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn.pink{background:var(--rosepink)}
+.btn.blue{background:var(--sky)}
+.btn.green{background:var(--pale)}
+.btn.big{font-size:18px;padding:15px 28px;border-radius:18px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.navrow{position:sticky;bottom:12px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 12px;box-shadow:0 6px 0 var(--ink)}
+.navrow .hint{font-weight:700;font-size:13px;color:var(--muted)}
+
+/* screens */
+.screen{display:none}
+.screen.on{display:block;animation:pop .35s cubic-bezier(.34,1.4,.64,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* welcome */
+.welcome-card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:clamp(20px,4vw,36px);text-align:center}
+.recipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.recipe div{border:2.5px solid var(--ink);border-radius:18px;padding:14px 10px;font-weight:800;font-size:14px;box-shadow:0 4px 0 var(--ink)}
+.recipe div i{display:block;font-style:normal;font-size:30px;font-weight:900;margin-bottom:4px}
+.recipe .plus{display:none}
+@media(max-width:640px){.recipe{grid-template-columns:1fr 1fr}}
+.c-sc{background:var(--peony)}.c-na{background:var(--pale)}.c-ca{background:var(--sky)}.c-sk{background:#fbe0a6}
+
+/* filter chips */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.fchip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px}
+.fchip.on{background:var(--ink);color:var(--shell)}
+
+/* patent cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pcard{position:relative;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.pcard .ptop{padding:10px 14px;border-bottom:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pcard .pbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard h3{font-size:17px;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+.pcard .who{font-size:13px;font-weight:700;color:var(--berry)}
+.pcard .blurb{font-size:13px;line-height:1.45;color:var(--muted)}
+.pcard .pick{margin-top:auto;align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:900;font-size:12px;background:var(--shell)}
+.pcard.sel{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink);outline:4px solid var(--marigold);outline-offset:3px}
+.pcard.sel .pick{background:var(--marigold)}
+.pcard.sel .pick::before{content:'✓ '}
+.pcard .plink{font-size:11px;font-weight:700;color:var(--cobalt);text-decoration:underline}
+
+/* sketch */
+.sketch-wrap{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
+@media(max-width:760px){.sketch-wrap{grid-template-columns:1fr}}
+.pad{position:relative;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;touch-action:none}
+.pad canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.pad .fig{position:absolute;left:12px;top:10px;font-weight:900;font-size:12px;letter-spacing:.12em;color:var(--muted);pointer-events:none}
+.pad .empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#b9a8ae;font-weight:800;font-size:18px;text-align:center;padding:20px}
+.tools{background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:12px}
+.tools h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink)}
+.sw.on{outline:3px solid var(--marigold);outline-offset:2px}
+.sizes{display:flex;gap:8px}
+.sz{width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center}
+.sz i{display:block;border-radius:50%;background:var(--ink)}
+.sz.on{background:var(--marigold)}
+.tools .btn{justify-content:center;font-size:13px;padding:9px 12px}
+
+/* 3D tray */
+.tray{position:fixed;right:18px;bottom:104px;z-index:40;width:290px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:10px}
+.tray .tray-text{margin-top:8px}
+.tray p{display:none}
+@media(max-width:700px){.tray{width:170px;right:10px;bottom:96px;padding:6px}.tray .tray-text{display:none}}
+.wrap{padding-bottom:120px}
+@media(min-width:701px){.screen[data-s='1'],.screen[data-s='2'],.screen[data-s='3']{padding-right:310px}}
+.tray-host{border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--shell);min-height:120px}
+.stage3d{display:block;touch-action:none;cursor:grab}
+.tray h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--cobalt);margin-bottom:8px}
+.tray ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.tray li{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;line-height:1.25}
+.tray li span span{display:none}
+.tray li b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-size:12px}
+.tray li.off{opacity:.45}
+.pcard .adds{font-size:12px;font-weight:800;background:#fbe0a6;border:2px solid var(--ink);border-radius:10px;padding:3px 8px;align-self:flex-start}
+.big-host{border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--shell);position:relative}
+.big-host .thumb{position:absolute;right:10px;bottom:10px;width:120px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);pointer-events:none}
+.drag-hint{position:absolute;left:10px;top:10px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;pointer-events:none}
+/* result */
+.hero3d{max-width:820px;margin:0 auto 22px;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:12px}
+.big-host .thumb{width:150px}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media(max-width:820px){.result{grid-template-columns:1fr}}
+.sheet{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);overflow:hidden}
+.sheet-head{background:var(--navy);color:var(--shell);padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid var(--ink)}
+.sheet-body{padding:18px}
+.sheet img{width:100%;display:block;border:2.5px solid var(--ink);border-radius:14px;background:#fff}
+.figcap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.inv-name{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.05;outline:none;border-radius:8px;padding:2px 4px;margin:-2px -4px}
+.inv-name:focus{background:var(--shell);box-shadow:0 0 0 2.5px var(--ink)}
+.edit-hint{font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ichip{border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.sheet h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;margin:14px 0 6px;color:var(--cobalt)}
+.sheet ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sheet li{font-size:15px;line-height:1.45;padding-left:20px;position:relative}
+.sheet li::before{content:'✦';position:absolute;left:0;color:var(--hot);font-size:13px;top:2px}
+.sheet li.care::before{content:'♡';color:var(--rose)}
+.sheet li.new{animation:glow 1.2s ease}
+@keyframes glow{from{background:#fbe0a6}to{background:transparent}}
+.carebox{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:18px}
+.carebox h3{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.carebox p.sub{font-size:14px;color:var(--muted);margin:4px 0 12px;line-height:1.45}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;background:var(--shell);box-shadow:0 3px 0 var(--ink);transition:transform .1s}
+.word:hover{transform:translateY(-2px)}
+.word.on{background:var(--rose);color:#fff}
+.word.for.on{background:var(--leaf);color:#fff}
+.custom{display:flex;gap:8px;margin-top:12px}
+.custom input{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:14px;background:#fff;color:var(--ink)}
+.custom .btn{padding:9px 14px;font-size:13px}
+.divider{height:24px;background:var(--wave) repeat-x;opacity:.35;margin:14px 0}
+
+/* inventor cards */
+.albtn{appearance:none;border:2.5px solid var(--ink);border-radius:999px;background:var(--rosepink);color:var(--ink);font-weight:900;font-size:13px;padding:5px 12px;box-shadow:0 3px 0 var(--ink)}
+.cbadges{display:flex;gap:5px;flex-wrap:wrap}
+.cbadge{font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;background:#fff}
+.cbadge.new{background:var(--marigold)}
+.cbadge.own{background:var(--pale)}
+.cbadge.rare{background:var(--rose);color:#fff}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.icard{position:relative;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.icard .ic-top{display:flex;justify-content:space-between;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-bottom:2.5px solid var(--ink)}
+.icard.sc .ic-top{background:var(--peony)}.icard.nature .ic-top{background:var(--pale)}.icard.carry .ic-top{background:var(--sky)}
+.icard .ic-pic{aspect-ratio:1;display:grid;place-items:center;border-bottom:2.5px solid var(--ink);font-size:46px;font-weight:900;color:var(--ink)}
+.icard.sc .ic-pic{background:var(--peony)}.icard.nature .ic-pic{background:var(--pale)}.icard.carry .ic-pic{background:var(--sky)}
+.icard .ic-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.icard .ic-body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px}
+.icard .ic-name{font-size:14px;font-weight:900;line-height:1.2}
+.icard .ic-title{font-size:12px;font-weight:700;color:var(--berry);line-height:1.25}
+.icard .ic-cue{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:4px;padding-top:6px;border-top:2px dashed #d9c3ca}
+.icard .ic-cue b{color:var(--cobalt);font-size:10px;letter-spacing:.1em;text-transform:uppercase;display:block}
+.icard.locked{background:#f4eef0}
+.icard.locked .ic-pic{filter:grayscale(.7);opacity:.6}
+.icard.locked .ic-body{opacity:.6}
+.icard .ic-new{position:absolute;top:34px;right:-6px;background:var(--marigold);border:2.5px solid var(--ink);border-radius:10px;padding:3px 10px;font-weight:900;font-size:13px;transform:rotate(8deg);box-shadow:0 3px 0 var(--ink)}
+.icard.flip{animation:flip .7s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.reveal{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:760px;margin:0 auto 22px;text-align:center}
+.reveal h2{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.03em}
+.reveal .icards{grid-template-columns:repeat(3,1fr);margin:16px 0;text-align:left}
+@media(max-width:560px){.reveal .icards{grid-template-columns:1fr 1fr}}
+.progress{height:18px;border:2.5px solid var(--ink);border-radius:999px;background:var(--shell);overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--marigold);border-right:2.5px solid var(--ink);transition:width .8s}
+.album{position:fixed;inset:0;z-index:90;background:rgba(20,40,75,.9);display:none;overflow:auto;padding:24px 14px}
+.album.on{display:block}
+.album-in{max-width:1080px;margin:0 auto;background:var(--blush);border:3px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 var(--ink);overflow:hidden}
+.album-head{background:var(--navy);color:var(--shell);padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--ink)}
+.album-head h2{font-size:22px;font-weight:900;letter-spacing:-.02em;flex:1}
+.album-body{padding:18px}
+.album-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.set-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;font-weight:900;font-size:15px}
+.set-head .done{background:var(--marigold);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px}
+/* care word groups */
+.cgroup{border:2.5px solid var(--ink);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.cg-tender{background:#fff0f4}.cg-firm{background:#e3ecf8}.cg-attentive{background:#fbf3df}.cg-connective{background:#eef5e8}
+.cgh{display:flex;gap:8px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+.cgh b{font-size:14px;font-weight:900}.cgh span{font-size:12px;font-weight:600;color:var(--muted)}
+.cgw{display:flex;flex-wrap:wrap;gap:7px}
+.cg-firm .word.on{background:var(--cobalt)}.cg-attentive .word.on{background:var(--marigold);color:var(--ink)}.cg-connective .word.on{background:var(--deep)}
+/* obj export */
+.objrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:600;color:var(--muted)}
+.objbtn{appearance:none;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:900;font-size:12px;padding:6px 12px;box-shadow:0 2px 0 var(--ink)}
+/* reward */
+.reward{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:clamp(22px,4vw,40px);text-align:center;max-width:620px;margin:0 auto}
+.coin{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;background:var(--marigold);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;font-size:40px;font-weight:900;animation:spin 3s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+.reward h2{font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.03em}
+.reward p{font-size:16px;color:var(--muted);line-height:1.55;margin-top:8px}
+.saved-note{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:14px;color:var(--deep)}
+.reflect{margin-top:18px;text-align:left}
+.reflect .words{justify-content:center}
+.foot{text-align:center;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:34px}
+
+/* ════ CARE MECHANICS additions ════ */
+.c-eq{background:#fbe0a6}.c-care{background:var(--peony)}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cat-tab{border:2.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.cat-tab.on{outline:3px solid var(--marigold);outline-offset:2px}
+.pcard .ppic{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:2.5px solid var(--ink);overflow:hidden}
+.pcard .ppic img{width:78%;height:78%;object-fit:contain;display:block}
+.pcard .ppic span{font-size:30px;font-weight:900;opacity:.35}
+.pcard .formula{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:17px;font-weight:600;color:var(--ink)}
+.pcard .moves{font-size:12px;line-height:1.4;font-weight:700;color:var(--cobalt)}
+@media(min-width:701px){.screen[data-s='1'],.screen[data-s='2'],.screen[data-s='3']{padding-right:310px}}
+.tray canvas{display:block;width:100%;height:auto;border-radius:12px}
+.tray .tray-host{min-height:0}
+.carecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ccard{border:2.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);padding:12px 14px;text-align:left;transition:transform .1s}
+.ccard:hover{transform:translateY(-2px)}
+.ccard b{display:block;font-size:16px;font-weight:900}
+.ccard span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);font-weight:600;margin-top:3px}
+.ccard.on{background:var(--rose);color:#fff}.ccard.on span{color:#fff}
+.cg-firm .ccard.on{background:var(--cobalt)}.cg-attentive .ccard.on{background:var(--marigold);color:var(--ink)}.cg-attentive .ccard.on span{color:var(--ink)}.cg-connective .ccard.on{background:var(--deep)}
+.hero{max-width:860px;margin:0 auto 22px;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:12px}
+.hero canvas{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:16px;background:var(--shell)}
+.cuebox{background:var(--navy);color:var(--shell);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:16px 18px}
+.cuebox small{display:block;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold);margin-bottom:6px}
+.cuebox p{font-size:17px;font-weight:800;line-height:1.4}
+.tune .param{display:grid;grid-template-columns:1fr 110px 52px;gap:8px;align-items:center;font-size:13px;font-weight:700;margin:6px 0}
+.tune input[type=range]{width:100%;accent-color:var(--rose)}
+.tune .val{text-align:right;font-variant-numeric:tabular-nums}
+details.tune summary{cursor:pointer;font-weight:900;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="topband">
+  <a class="brand" href="https://care-tech.org" target="_blank" rel="noopener">CARE<span>tech</span></a>
+  <div class="tag">Game 04 · Care Mechanics · a CAREtech HIT</div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="albtn" style="cursor:default">📇 Inventor cards <span id="albCount">0/61</span></span><div class="wid-pill"><small>Worker ID</small><span id="widTop">…</span></div></div>
+</header>
+<div class="wave"></div>
+
+<main class="wrap">
+  <div class="steps" id="steps"></div>
+
+  <div class="guide">
+    <svg class="bot" viewBox="0 0 86 96" aria-hidden="true">
+      <g class="antenna"><line x1="43" y1="30" x2="43" y2="10" stroke="#0d2606" stroke-width="3"/><circle cx="43" cy="9" r="6" fill="#e8a317" stroke="#0d2606" stroke-width="2.5"/></g>
+      <rect x="20" y="76" width="12" height="16" rx="3" fill="#2f5aa8" stroke="#0d2606" stroke-width="2.5"/>
+      <rect x="54" y="76" width="12" height="16" rx="3" fill="#2f5aa8" stroke="#0d2606" stroke-width="2.5"/>
+      <circle cx="43" cy="55" r="27" fill="#fff" stroke="#0d2606" stroke-width="3"/>
+      <circle cx="34" cy="51" r="4" fill="#0d2606"/><circle cx="52" cy="51" r="4" fill="#0d2606"/>
+      <circle cx="35.3" cy="49.6" r="1.3" fill="#fff"/><circle cx="53.3" cy="49.6" r="1.3" fill="#fff"/>
+      <ellipse cx="28" cy="60" rx="5" ry="3" fill="#f3a9c4"/><ellipse cx="58" cy="60" rx="5" ry="3" fill="#f3a9c4"/>
+      <path d="M36 62 Q43 69 50 62" fill="none" stroke="#0d2606" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div class="bubble"><h1 id="gTitle">Hello!</h1><p id="gText"></p></div>
+  </div>
+
+  <div class="tray" id="tray" style="display:none">
+    <div class="tray-host"><canvas id="trayCv" width="560" height="420"></canvas></div>
+    <div class="tray-text"><h4>Your patent in motion</h4><ul id="trayList"></ul></div>
+  </div>
+
+  <!-- 0 WELCOME -->
+  <section class="screen" data-s="0">
+    <div class="welcome-card">
+      <div style="font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)">Your recipe for one moving invention</div>
+      <div class="recipe">
+        <div class="c-sc"><i>1</i>A patent by a woman, as the object</div>
+        <div class="c-eq"><i>2</i>An equation from mechanical engineering</div>
+        <div class="c-care"><i>3</i>A movement of care</div>
+        <div class="c-ca"><i>✦</i>Watch it move, then send it to the stage</div>
+      </div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.55;max-width:600px;margin:0 auto 20px">Her patent becomes a 3D object. The equation decides how it moves, using the real math. Then you add a way of caring for it, like rocking, mending or saying no. About five minutes. No wrong answers.</p>
+      <div style="background:var(--shell);border:2.5px solid var(--ink);border-radius:16px;padding:12px 16px;max-width:600px;margin:0 auto 20px;font-size:15px;line-height:1.5;text-align:left"><b>✦ Care Mechanics.</b> Engineering equations describe holding, carrying, cooling, wearing out and letting go. So does care. Your animation becomes a cue for the performers on stage, and the inventor joins your card collection.</div>
+      <button class="btn big" onclick="go(1)">Start →</button>
+    </div>
+  </section>
+
+  <!-- 1 PATENT -->
+  <section class="screen" data-s="1">
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="filters" id="fP"></div>
+    <div class="grid" id="gP"></div>
+  </section>
+
+  <!-- 2 EQUATION -->
+  <section class="screen" data-s="2">
+    <div class="filters" id="fE"></div>
+    <div class="grid" id="gE"></div>
+  </section>
+
+  <!-- 3 CARE -->
+  <section class="screen" data-s="3">
+    <div class="carebox"><h3>Pick a movement of care</h3>
+      <p class="sub">Care is tender, and it is also firm, watchful and connecting. The movement you pick is layered on top of the equation, so her object does both at once.</p>
+      <div id="careCards"></div></div>
+  </section>
+
+  <!-- 4 RESULT -->
+  <section class="screen" data-s="4">
+    <div class="hero"><canvas id="heroCv" width="960" height="720"></canvas>
+      <div class="figcap" style="text-align:center">Fig. 1 · a patent by a woman, moved by an equation and a movement of care, set in motion by worker <span class="widTxt"></span></div></div>
+    <div class="result">
+      <div class="sheet">
+        <div class="sheet-head"><span>Patent of care · in motion</span><span id="sheetNo"></span></div>
+        <div class="sheet-body">
+          <div class="inv-name" id="invName" contenteditable="true" spellcheck="false"></div>
+          <div class="edit-hint">Tap the name to rename it.</div>
+          <div class="chips-row" id="srcChips"></div>
+          <h5>How it moves</h5>
+          <ul id="howList"></ul>
+          <h5>How it cares</h5>
+          <ul id="careList"></ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="cuebox"><small>Your stage cue for the performers</small><p id="cueText"></p></div>
+        <details class="carebox tune" id="tune"><summary>⚙ Change the numbers in the equation</summary><p class="sub" style="margin-top:8px">Every slider is a real variable in the equation. Watch what changes.</p><div id="tuneBox"></div></details>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn blue" onclick="speakIt()">🔊 Read it aloud</button>
+          <button class="btn ghost" id="clipBtn" onclick="saveClip()">⬇ Save a 6 second video</button>
+          <button class="btn big" id="submitBtn" onclick="submitIt()">Send it to the stage ✦</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 REWARD -->
+  <section class="screen" data-s="5">
+    <div class="reveal" id="reveal"></div>
+    <div class="reward">
+      <div class="coin">1¢</div>
+      <h2>You earned $0.01</h2>
+      <p>Thank you, worker <b class="widTxt"></b>. <b id="doneName"></b> is now on the CAREtech board, and its cue is waiting for the performers.</p>
+      <div class="saved-note" id="savedNote"></div>
+      <div class="reflect">
+        <p style="text-align:center;font-weight:800;color:var(--ink);margin:18px 0 10px">One last tap: how does one cent feel for this work?</p>
+        <div class="words" id="feelWords"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+        <button class="btn big" onclick="restart()">Make another ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="navrow" id="navrow" style="display:none">
+    <button class="btn ghost" onclick="back()">← Back</button>
+    <span class="hint" id="navHint"></span>
+    <button class="btn big" id="nextBtn" onclick="next()">Next →</button>
+  </div>
+
+  <div class="foot">✦ CAREtech · care mechanics · patents by women, set in motion by engineering and care ✦</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script>
+/* ════ SETTINGS ════
+   Same Firebase project as the other carebots. Results land in /careMechanics,
+   cards collected land in /careInventorPicks (shared with Care Inventor),
+   and the CAREtech game board (caretech-game-board.html) reads them. */
+const FB_CONFIG={apiKey:"AIzaSyCZFDU-WlSmHqjXTs1Ox0nf9xeJU_xbaX0",authDomain:"collaborativemashup.firebaseapp.com",databaseURL:"https://collaborativemashup-default-rtdb.firebaseio.com",projectId:"collaborativemashup",storageBucket:"collaborativemashup.firebasestorage.app",messagingSenderId:"562437984610",appId:"1:562437984610:web:9f3711c26e097bc8ef9c3b"};
+const DB_PATH='careMechanics';
+const PICKS_PATH='careInventorPicks';
+const GAME_ID='care-mechanics';
+let db=null;
+try{ if(window.firebase){firebase.initializeApp(FB_CONFIG);db=firebase.database();} }catch(e){db=null;}
+
+const PATENTS={"sc": [{"id": "USD36527S", "title": "Design for a Pipe-Rack", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "A rack that keeps small things in their place.", "url": "https://patents.google.com/patent/USD36527S", "short": "Rack", "idea": "a rack that keeps small things in their place", "kind": "rack", "cue": "hang the towels over the rolling desk, one by one"}, {"id": "USD36528S", "title": "Design for a Holder for Smokers' Articles", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "Little cups that keep small things safe.", "url": "https://patents.google.com/patent/USD36528S", "short": "Keeper", "idea": "little cups that keep small things safe", "kind": "cups", "cue": "set three small things on the rolling desk in a neat row"}, {"id": "US981388A", "title": "Hot-Water Holder", "who": "Bertha A. Deans & Martha J. Songer", "year": 1911, "group": "Santa Cruz County", "blurb": "A holder that keeps water hot.", "url": "https://patents.google.com/patent/US981388A", "short": "Warmer", "idea": "a holder that keeps water hot", "kind": "bottle", "cue": "hold a towel to your chest like a hot water bottle"}, {"id": "US1174590A", "title": "Steam-Cooker", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "Gentle cooking with steam.", "url": "https://patents.google.com/patent/US1174590A", "short": "Steamer", "idea": "gentle cooking with steam", "kind": "pot", "cue": "stir the air above the money box like a steaming pot"}, {"id": "", "title": "Process of Manufacturing Bread from Whole Grain", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "The steam-cooker patent cites an earlier whole-grain food application filed January 2, 1915.", "url": "", "short": "Bread", "idea": "bread baked from whole grain", "kind": "loaf", "cue": "knead a towel like bread dough on the ironing board"}, {"id": "USD51054S", "title": "Design for an Emblem", "who": "Harriet E. Blanks", "year": 1917, "group": "Santa Cruz County", "blurb": "An emblem people wear to show they belong.", "url": "https://patents.google.com/patent/USD51054S", "short": "Badge", "idea": "an emblem people wear to show they belong", "kind": "badge", "cue": "pin the sunglasses to your shirt like a badge and stand proud"}, {"id": "", "title": "Process of Treating Grain for Beverages", "who": "Bertha Leibbrandt", "year": 1918, "group": "Santa Cruz County", "blurb": "A warm drink made from grain.", "url": "", "short": "Brew", "idea": "a warm drink made from grain", "kind": "mug", "cue": "offer a warm drink you cannot see to someone in the audience"}, {"id": "US1290257A", "title": "Stocking-Drying Device", "who": "Elizabeth M. Limerick", "year": 1918, "group": "Santa Cruz County", "blurb": "A rack that dries stockings.", "url": "https://patents.google.com/patent/US1290257A", "short": "Dryer", "idea": "a rack that dries stockings", "kind": "dryrack", "cue": "drape the towels over the ironing board to dry"}, {"id": "", "title": "Doll's Eyes", "who": "Mabel P. Smith", "year": 1919, "group": "Santa Cruz County", "blurb": "Doll eyes that open and close.", "url": "", "short": "Eyes", "idea": "doll eyes that open and close", "kind": "eyes", "cue": "put on the sunglasses, take them off, and blink slowly at the audience"}, {"id": "US1359430A", "title": "Bed Attachment", "who": "Mary E. Richards", "year": 1920, "group": "Santa Cruz County", "blurb": "An add-on that makes a bed work better.", "url": "https://patents.google.com/patent/US1359430A", "short": "Bed", "idea": "an add-on that makes a bed work better", "kind": "bed", "cue": "lie down next to the ironing board for three breaths"}, {"id": "", "title": "Artificial Flower", "who": "Jennie E. Stevens", "year": 1922, "group": "Santa Cruz County", "blurb": "A flower that never wilts.", "url": "", "short": "Bloom", "idea": "a flower that never wilts", "kind": "flower", "cue": "hold the broom upright like a flower that never wilts"}, {"id": "US1521723A", "title": "Faucet", "who": "Mary Tytler", "year": 1923, "group": "Santa Cruz County", "blurb": "A faucet that lets water flow when you need it.", "url": "https://patents.google.com/patent/US1521723A", "short": "Faucet", "idea": "a faucet that lets water flow when you need it", "kind": "faucet", "cue": "tip watering can 1 slowly: drip, drip, drip"}, {"id": "", "title": "False-Tooth Holder", "who": "Jennie E. Stevens", "year": 1923, "group": "Santa Cruz County", "blurb": "A safe place to keep false teeth.", "url": "", "short": "Smile", "idea": "a safe place to keep false teeth", "kind": "teeth", "cue": "smile wide at the audience and hold it"}, {"id": "US1606662A", "title": "Transferring Composition", "who": "Emily C. Pawla & Edith W. Pawla", "year": 1925, "group": "Santa Cruz County", "blurb": "A mixture that moves a picture from one surface to another.", "url": "https://patents.google.com/patent/US1606662A", "short": "Transfer", "idea": "a mixture that moves a picture from one surface to another", "kind": "transfer", "cue": "press a towel onto the rolling desk and peel it off slowly"}, {"id": "", "title": "Holder for Thread, Cord, Tape, Etc.", "who": "Mildred N. Anderson", "year": 1926, "group": "Santa Cruz County", "blurb": "A holder that keeps thread, cord and tape untangled.", "url": "", "short": "Spool", "idea": "a holder that keeps thread, cord and tape untangled", "kind": "spool", "cue": "wind the vacuum cord around your arm"}, {"id": "USD75922S", "title": "Design for a Cover for Toilets", "who": "Alice Little", "year": 1928, "group": "Santa Cruz County", "blurb": "A cover that keeps a toilet tidy.", "url": "https://patents.google.com/patent/USD75922S", "short": "Cover", "idea": "a cover that keeps a toilet tidy", "kind": "lid", "cue": "open and close the typewriter cover like a lid"}, {"id": "US2092987A", "title": "Tooth Cleanser", "who": "Kate M. Remington", "year": 1937, "group": "Santa Cruz County", "blurb": "A cleanser for teeth.", "url": "https://patents.google.com/patent/US2092987A", "short": "Brush", "idea": "a cleanser for teeth", "kind": "brush", "cue": "scrub the typewriter keys with the broom"}, {"id": "US2456847A", "title": "Saw Stabilizer for Saw Filing Machines", "who": "Lulu Mae Underwood", "year": 1948, "group": "Santa Cruz County", "blurb": "A spring pawl holds the saw still while each tooth is filed, then lets it advance.", "url": "https://patents.google.com/patent/US2456847A", "short": "Steady", "idea": "a brace that holds a saw steady while it is sharpened", "kind": "saw", "cue": "hold the broom steady with both hands while someone else pushes on it"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Santa Cruz County", "blurb": "A ceiling rig of spring cord reels that holds a dog steady on the grooming table and lets go if it jumps.", "url": "https://patents.google.com/patent/US3580222A", "short": "Calm", "idea": "spring cords from the ceiling that hold a pet still and calm", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US774466A", "title": "Acetylene-Gas Machine", "who": "Eliza P. Clough", "year": 1904, "group": "Nearby: San José", "blurb": "A machine that makes gas for light.", "url": "https://patents.google.com/patent/US774466A", "short": "Lamp", "idea": "a machine that makes gas for light", "kind": "lamp", "cue": "hold watering can 2 up high like a lamp that lights the room"}, {"id": "US855722A", "title": "Hat-Fastener", "who": "Bertha Mulcahy", "year": 1906, "group": "Nearby: San José", "blurb": "A fastener that keeps a hat on in the wind.", "url": "https://patents.google.com/patent/US855722A", "short": "Pin", "idea": "a fastener that keeps a hat on in the wind", "kind": "hatpin", "cue": "put on the wig and hold it on in a strong wind"}, {"id": "USD54766S", "title": "Design for a Doll", "who": "Daisy Ostenberg", "year": 1920, "group": "Nearby: San José", "blurb": "A doll to hold and love.", "url": "https://patents.google.com/patent/USD54766S", "short": "Doll", "idea": "a doll to hold and love", "kind": "doll", "cue": "cradle the wig like a doll"}], "nature": [{"id": "US743801A", "title": "Window-Cleaning Device", "who": "Mary Anderson", "year": 1903, "group": "Clouds, Rain & Weather", "blurb": "The first windshield wiper: a lever inside the streetcar swings a rubber blade across the glass to clear snow, ice and sleet.", "url": "https://patents.google.com/patent/US743801A", "short": "Wiper", "idea": "a blade that clears snow, ice and sleet from glass", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Clouds, Rain & Weather", "blurb": "A rainproof cover that fits over a hat and its trimmings, then turns inside out and cinches into a handbag big enough for overshoes.", "url": "https://patents.google.com/patent/US919984A", "short": "Rain", "idea": "a rain cover that turns into a bag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "", "title": "Electric Storm Windshield Cleaner", "who": "Charlotte Bridgwood", "year": 1917, "group": "Clouds, Rain & Weather", "blurb": "The first automatic wiper, driven by electric rollers rather than a hand lever, made for driving through rain.", "url": "", "short": "Storm", "idea": "wipers that clear the rain on their own", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US971503", "title": "Sunshade", "who": "Cora I. Howard", "year": 1910, "group": "Solar & Sun", "blurb": "A shade against direct sun.", "url": "https://patents.google.com/patent/US971503A", "short": "Shade", "idea": "a shade against the hot sun", "kind": "umbrella", "cue": "hold the broom over someone’s head like a sunshade"}, {"id": "US1239910", "title": "Head-Covering (Sun Visor)", "who": "Margaret M. Sutton", "year": 1917, "group": "Solar & Sun", "blurb": "A visor worn on the head to keep sun off the face and eyes.", "url": "https://patents.google.com/patent/US1239910A", "short": "Visor", "idea": "a visor that keeps the sun off your face", "kind": "visor", "cue": "shade your eyes with one hand and look far away"}, {"id": "US1962818", "title": "Sun Shield for the Nose", "who": "Ethel H. Hoffman", "year": 1934, "group": "Solar & Sun", "blurb": "A small shield that keeps the sun off the nose.", "url": "https://patents.google.com/patent/US1962818A", "short": "Sunny", "idea": "a tiny shield that keeps sun off your nose", "kind": "nose", "cue": "cover your nose with the sunglasses"}, {"id": "US3986969A", "title": "Thermal Energy Storage", "who": "Mária Telkes", "year": 1976, "group": "Solar & Sun", "blurb": "Sodium sulfate decahydrate, Glauber's salt, melts as it soaks up the day's heat and gives it back as it sets again at night.", "url": "https://patents.google.com/patent/US3986969A", "short": "Warmth", "idea": "salt that saves the sun's warmth for later", "kind": "crystals", "cue": "gather sunlight in your hands and save it in the money box"}, {"id": "US4011190A", "title": "Selective Black Particles for Solar Receivers", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Dark particles made to drink in sunlight and hold on to it.", "url": "https://patents.google.com/patent/US4011190A", "short": "Solar", "idea": "dark particles that drink in sunlight", "kind": "particles", "cue": "scatter dark seeds nobody can see across the stage"}, {"id": "US4034736A", "title": "Solar Air Heater", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Upright slats arranged like a venetian blind catch the sun and warm the air moving between them.", "url": "https://patents.google.com/patent/US4034736A", "short": "Sunbeam", "idea": "slats that catch sunlight to warm the air", "kind": "slats", "cue": "open and close your hands like blinds catching the sun"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Animals", "blurb": "Spring cord reels hung from the ceiling hold a dog on the grooming table, and release if the animal tries to jump, so it is held without being hurt.", "url": "https://patents.google.com/patent/US3580222A", "short": "Pet", "idea": "spring cords that keep a dog calm while it is groomed", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US1617773A", "title": "Educational Card Game", "who": "Ruth F. Sergel & Linda H. Meyers", "year": 1927, "group": "Plants", "blurb": "A deck whose suits are plant families (willow, oak, maple, magnolia, olive, walnut, birch, rose, mulberry, elm), each card showing a leaf, because the leaf is the surest…", "url": "https://patents.google.com/patent/US1617773A", "short": "Leaf", "idea": "a card game that teaches the families of plants", "kind": "cards", "cue": "deal plant cards nobody can see to the audience"}, {"id": "US1260050", "title": "Method of Ornamenting", "who": "Anne Reiff", "year": 1918, "group": "Plants", "blurb": "A new way of decorating things.", "url": "https://patents.google.com/patent/US1260050A", "short": "Ornament", "idea": "a new way of decorating things", "kind": "ornament", "cue": "trace a big loop in the air with the broom"}, {"id": "US927245", "title": "Self-watering Flower-Vase", "who": "Carrie D. Jackson", "year": 1909, "group": "Flowers", "blurb": "A vase that waters the stems on its own.", "url": "https://patents.google.com/patent/US927245A", "short": "Vase", "idea": "a vase that waters flowers on its own", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US706258", "title": "Flower Support or Holder", "who": "Bertha D. Sanders", "year": 1902, "group": "Flowers", "blurb": "A holder that keeps flowers standing tall.", "url": "https://patents.google.com/patent/US706258A", "short": "Stem", "idea": "a holder that keeps flowers standing tall", "kind": "stems", "cue": "stand in a circle and hold each other up like flower stems"}, {"id": "US1032184", "title": "Flower-Holder", "who": "Mary Bugla", "year": 1912, "group": "Flowers", "blurb": "A holder for fresh flowers.", "url": "https://patents.google.com/patent/US1032184A", "short": "Flower", "idea": "a holder for fresh flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1490026", "title": "Vase", "who": "Alice Mary Richards", "year": 1924, "group": "Flowers", "blurb": "A vase for flowers.", "url": "https://patents.google.com/patent/US1490026A", "short": "Bouquet", "idea": "a vase for flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1271405", "title": "Watering-Pot", "who": "Alice Emily Wilt", "year": 1918, "group": "Water & Watering", "blurb": "A pot for watering plants.", "url": "https://patents.google.com/patent/US1271405A", "short": "Watering", "idea": "a pot for watering plants", "kind": "wateringcan", "cue": "pretend to water the audience’s feet with watering can 2"}], "carry": [{"id": "US109224", "title": "Improvement in Paper-Feeding Machines", "who": "Margaret E. Knight", "year": 1870, "group": "Bags & Carriers", "blurb": "Margaret Knight's machinery for feeding paper, the year before her flat-bottomed bag machine.", "url": "https://patents.google.com/patent/US109224A", "short": "Feeder", "idea": "a machine that feeds paper along", "kind": "paperstack", "cue": "feed paper into the typewriter, one sheet at a time"}, {"id": "US116842A", "title": "Improvement in Paper-Bag Machines", "who": "Margaret E. Knight", "year": 1871, "group": "Bags & Carriers", "blurb": "Her flat-bottomed paper bag machine. A man named Charles Annan copied it and filed first; she won the patent by showing her drawings and models.", "url": "https://patents.google.com/patent/US116842A", "short": "Bag", "idea": "a machine that folds flat-bottomed paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "USRE9202", "title": "Paper-Bag Machine (Reissue)", "who": "Margaret E. Knight", "year": 1880, "group": "Bags & Carriers", "blurb": "A machine that makes paper bags.", "url": "https://patents.google.com/patent/USRE9202E", "short": "Bag", "idea": "a machine that makes paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "US757661", "title": "Lady's Toilet-Table and Traveling-Trunk Combined", "who": "Anna Louisa Jacob", "year": 1904, "group": "Bags & Carriers", "blurb": "A dressing table that folds into a travel trunk.", "url": "https://patents.google.com/patent/US757661A", "short": "Trunk", "idea": "a dressing table that folds into a travel trunk", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Bags & Carriers", "blurb": "A rain cover that turns into a handbag.", "url": "https://patents.google.com/patent/US919984A", "short": "Handbag", "idea": "a rain cover that turns into a handbag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "US1143474", "title": "Trunk or Receptacle", "who": "Margaret Elizabeth Beedle Williams", "year": 1915, "group": "Bags & Carriers", "blurb": "A trunk that holds what you need.", "url": "https://patents.google.com/patent/US1143474A", "short": "Trunk", "idea": "a trunk that holds what you need", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US1184485", "title": "Dust-Collecting Bag for Vacuum-Cleaners", "who": "Alice N. Mummert", "year": 1916, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1184485A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1285731", "title": "Laundry Bag", "who": "Margaret Kelley", "year": 1918, "group": "Bags & Carriers", "blurb": "A bag for laundry.", "url": "https://patents.google.com/patent/US1285731A", "short": "Laundry Bag", "idea": "a bag for laundry", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1403112", "title": "Dustproof Vacuum-Cleaner Bag", "who": "Harriet L. Ford", "year": 1922, "group": "Bags & Carriers", "blurb": "A bag that keeps dust inside.", "url": "https://patents.google.com/patent/US1403112A", "short": "Dust Bag", "idea": "a bag that keeps dust inside", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1530793", "title": "Laundry Bag", "who": "Elizabeth M. Stephens", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag for laundry.", "url": "https://patents.google.com/patent/US1530793A", "short": "Laundry Bag", "idea": "a bag for laundry", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1561928", "title": "Dust Bag for Vacuum Cleaners", "who": "Clara M. Jaquith", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1561928A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1692704", "title": "Clothes Basket Carrier and Rack", "who": "Clara E. Rohrig", "year": 1928, "group": "Bags & Carriers", "blurb": "A carrier and rack for clothes baskets.", "url": "https://patents.google.com/patent/US1692704A", "short": "Basket", "idea": "a carrier and rack for clothes baskets", "kind": "basket", "cue": "carry laundry basket 2 across the stage on your hip"}, {"id": "US1965040A", "title": "Cinder Bag and Protecting Cover", "who": "Margaret Jane Kelly", "year": 1934, "group": "Bags & Carriers", "blurb": "Catches cinders sifted from the ashes, drops the fine dust into its own compartment, and keeps it from spreading.", "url": "https://patents.google.com/patent/US1965040A", "short": "Cinder Bag", "idea": "a bag that catches cinders", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1964271", "title": "Sleeping Bag", "who": "Helen H. O'Dwyer", "year": 1934, "group": "Bags & Carriers", "blurb": "A bag to sleep in.", "url": "https://patents.google.com/patent/US1964271A", "short": "Sleeping Bag", "idea": "a bag to sleep in", "kind": "sleepbag", "cue": "wrap yourself in the towels and rest"}, {"id": "USD128260", "title": "Pocket Attachment for Ladies Handbags", "who": "Sarah P. Hennings", "year": 1941, "group": "Bags & Carriers", "blurb": "An extra pocket inside a handbag.", "url": "https://patents.google.com/patent/USD128260S", "short": "Pocket", "idea": "an extra pocket inside a handbag", "kind": "purse", "cue": "try to fit the money box in your pocket"}, {"id": "US2835899", "title": "Combination Hood and Carrier Pocket", "who": "Pearl Elizabeth Lackey", "year": 1958, "group": "Bags & Carriers", "blurb": "A hood with a carrying pocket.", "url": "https://patents.google.com/patent/US2835899A", "short": "Hood", "idea": "a hood with a carrying pocket", "kind": "hood", "cue": "pull a towel over your head like a hood"}, {"id": "US982376A", "title": "Child-Carrier", "who": "Mary E. Macfarlane", "year": 1911, "group": "Carrying Children", "blurb": "A fabric pouch hung from a strap around the neck, so a child rides hands-free, with one end that folds up to hold…", "url": "https://patents.google.com/patent/US982376A", "short": "Child-Carrier", "idea": "a pouch that carries a child hands-free", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1039009A", "title": "Baby-Carrier", "who": "Carrie Brownell Averill", "year": 1912, "group": "Carrying Children", "blurb": "A soft, bag-like carrier worn from the shoulders, with a divided leg strap and a waistband that hold the child upright and leave the wearer's…", "url": "https://patents.google.com/patent/US1039009A", "short": "Baby-Carrier", "idea": "a soft carrier that holds a baby close", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1463459A", "title": "Portable Crib", "who": "Dorothy Dewey Comstock", "year": 1923, "group": "Carrying Children", "blurb": "A folding frame that clips onto an ordinary bed to make it a crib, then packs down into a case to carry as luggage.", "url": "https://patents.google.com/patent/US1463459A", "short": "Crib", "idea": "a crib you can fold and take with you", "kind": "crib", "cue": "rock laundry basket 4 gently like a crib"}, {"id": "US1498593A", "title": "Child's Carrier", "who": "Margaret Waiss", "year": 1924, "group": "Carrying Children", "blurb": "A canvas or leather sling with rings at each end so two people can carry a child between them;", "url": "https://patents.google.com/patent/US1498593A", "short": "Carrier", "idea": "a carrier for a child", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1523217A", "title": "Baby Carrier", "who": "Bertha Juerges", "year": 1925, "group": "Carrying Children", "blurb": "A seat with sides and a back, held by waist and crotch straps so the child stays upright, that folds into a compact bundle.", "url": "https://patents.google.com/patent/US1523217A", "short": "Baby Seat", "idea": "a seat that carries a baby", "kind": "seat", "cue": "sit on the rolling desk and let someone roll you"}, {"id": "US1707186A", "title": "Double Baby Carriage", "who": "Ruth Hall Chatfield", "year": 1929, "group": "Carrying Children", "blurb": "A baby carriage with a go-cart riding alongside; the axles and handle pull in when the go-cart comes off.", "url": "https://patents.google.com/patent/US1707186A", "short": "Carriage", "idea": "a carriage for two babies", "kind": "pram", "cue": "push the rolling desk and the vacuum side by side like a double pram"}]};
+if(window.THREE){try{
+window.Kit=(function(){
+const T=THREE;
+const INK=0x0d2606;
+// 3-step toon shading
+const gd=new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]);
+const GRAD=new T.DataTexture(gd,3,1,T.RGBAFormat);GRAD.minFilter=GRAD.magFilter=T.NearestFilter;GRAD.needsUpdate=true;
+const OL=new T.ShaderMaterial({uniforms:{w:{value:.028}},side:T.BackSide,
+  vertexShader:'uniform float w;void main(){vec3 p=position+normal*w;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+  fragmentShader:'void main(){gl_FragColor=vec4(0.051,0.149,0.024,1.0);}'});
+const mats={};
+function mat(c){if(!mats[c])mats[c]=new T.MeshToonMaterial({color:c,gradientMap:GRAD});return mats[c];}
+function M(geo,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,ol=true){
+  const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.rotation.set(rx,ry,rz);
+  if(ol){const o=new T.Mesh(geo,OL);o.userData.outline=true;m.add(o);}return m;}
+const box=(w,h,d)=>new T.BoxGeometry(w,h,d,1,1,1);
+const cyl=(a,b,h,s=24)=>new T.CylinderGeometry(a,b,h,s);
+const sph=(r)=>new T.SphereGeometry(r,24,16);
+const tor=(r,t,arc=Math.PI*2)=>new T.TorusGeometry(r,t,12,40,arc);
+const cone=(r,h,s=24)=>new T.ConeGeometry(r,h,s);
+const tube=(pts,r,closed=false)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),closed),Math.max(16,pts.length*12),r,8,closed);
+const lathe=(pts,s=32)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),s);
+const helix=(r,h,turns,y0=0)=>{const a=[];for(let i=0;i<=turns*12;i++){const t=i/12*Math.PI*2;a.push([Math.cos(t)*r,y0-i/(turns*12)*h,Math.sin(t)*r]);}return a;};
+function G(...ms){const g=new T.Group();ms.forEach(m=>g.add(m));return g;}
+
+/* palettes per category: [main, second, accent] */
+const PAL={sc:[0xf3a9c4,0xe0578a,0xe8a317],nature:[0x67a554,0xe4efdc,0xe8a317],carry:[0x9dbbe6,0x2f5aa8,0xf6c3d3]};
+const W=0xffffff,CREAM=0xfff0f4,MARI=0xe8a317,ROSE=0xe0578a,LEAF=0x67a554,DEEP=0x2c671a,COB=0x2f5aa8,SKY=0xc9dbf2,BERRY=0x8c1b4c,ORANGE=0xc05839,DARK=0x273e22;
+
+function sun(x,y,z){const g=G(M(sph(.22),MARI,0,0,0));for(let i=0;i<8;i++){const a=i/8*Math.PI*2;g.add(M(cone(.06,.18,8),MARI,Math.cos(a)*.36,Math.sin(a)*.36,0,0,0,a-Math.PI/2));}g.position.set(x,y,z);return g;}
+function drop(x,y,z,c=COB){const g=G(M(sph(.1),c,0,0,0),M(cone(.1,.18,16),c,0,.13,0));g.position.set(x,y,z);return g;}
+function flowerHead(x,y,z,c){const g=G(M(sph(.1),MARI,0,0,0));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;g.add(M(sph(.09),c,Math.cos(a)*.15,Math.sin(a)*.15,0));}g.position.set(x,y,z);return g;}
+function sackShape(c,h=1.3){return M(lathe([[0,-.7],[.45,-.66],[.62,-.4],[.66,0],[.55,.4],[.32,.6],[.28,.66],[.36,.72],[0,.72]].map(p=>[p[0],p[1]*h/1.3])),c);}
+
+/* ════ PART BUILDERS (one per kind of patent drawing) ════ */
+const B={
+ rack:(p)=>{const g=G(M(box(1.6,.14,.5),p[0],0,-.5,0));[-.55,0,.55].forEach((x,i)=>{g.add(M(cyl(.05,.05,.9),p[1],x,0,0));g.add(M(tor(.12,.04),p[2],x,.25-i*.08,0,Math.PI/2));});return g;},
+ cups:(p)=>{const g=G(M(cyl(.85,.85,.1,32),p[0],0,-.4,0));[-.45,0,.45].forEach((x,i)=>g.add(M(cyl(.18,.13,.4),i==1?p[2]:p[1],x,-.15,i==1?.2:-.15)));return g;},
+ bottle:(p)=>G(M(lathe([[0,-.7],[.5,-.65],[.62,-.2],[.55,.3],[.3,.55],[.18,.6],[.18,.78],[0,.78]]),p[1]),M(cyl(.22,.22,.14),p[2],0,.82,0),M(tor(.42,.04),p[0],0,-.1,.0,Math.PI/2)),
+ pot:(p)=>{const g=G(M(cyl(.6,.55,.8),p[1],0,-.3,0),M(cyl(.66,.66,.08),p[0],0,.14,0),M(sph(.1),p[2],0,.24,0),M(tor(.12,.04,Math.PI),DARK,-.68,-.15,0,0,0,Math.PI/2),M(tor(.12,.04,Math.PI),DARK,.68,-.15,0,0,0,-Math.PI/2));[[-.2,.5],[.15,.7],[-.05,.95]].forEach(([x,y],i)=>g.add(M(sph(.13+i*.03),W,x,y,0)));return g;},
+ loaf:(p)=>{const m=M(sph(.7),ORANGE,0,0,0);m.scale.set(1.3,.6,.8);const g=G(m);[-.4,0,.4].forEach(x=>g.add(M(box(.06,.05,.5),0xfbe0a6,x,.4,0,0,.4,0)));return g;},
+ badge:(p)=>G(M(cyl(.55,.55,.12,6),p[2],0,.2,0,Math.PI/2),M(cyl(.36,.36,.16,32),p[1],0,.2,.03,Math.PI/2),M(box(.18,.6,.05),p[0],-.18,-.45,0,0,0,.25),M(box(.18,.6,.05),p[0],.18,-.45,0,0,0,-.25)),
+ mug:(p)=>G(M(cyl(.42,.38,.8),p[1],0,-.1,0),M(tor(.22,.06,Math.PI),p[1],.44,-.1,0,0,0,-Math.PI/2),M(cyl(.38,.38,.04),0x8a4b2a,0,.29,0),M(sph(.1),W,-.1,.55,0),M(sph(.13),W,.08,.75,0)),
+ dryrack:(p)=>{const g=G(M(cyl(.04,.04,1.6),DARK,0,.6,0,0,0,Math.PI/2),M(cyl(.04,.04,1.2),DARK,-.75,0,0),M(cyl(.04,.04,1.2),DARK,.75,0,0));[-.4,0,.4].forEach((x,i)=>g.add(M(tube([[x,.6,0],[x,.1,0],[x+.02,-.25,0],[x+.2,-.35,0]],.08),[p[0],p[1],p[2]][i])));return g;},
+ eyes:(p)=>{const g=new T.Group();[-.42,.42].forEach(x=>{g.add(M(sph(.36),W,x,0,0));g.add(M(sph(.17),COB,x,0,.24));g.add(M(sph(.08),INK,x,0,.36,0,0,0,false));const lid=M(new T.SphereGeometry(.38,24,12,0,Math.PI*2,0,Math.PI/2.3),p[0],x,0,0,-.5,0,0);g.add(lid);});return g;},
+ bed:(p)=>G(M(box(1.6,.25,.9),p[1],0,-.35,0),M(box(1.5,.18,.85),W,0,-.14,0),M(box(.12,.9,.9),p[0],-.8,.0,0),M(box(.45,.12,.5),p[2],-.45,0,0),M(box(.06,.5,.06),DARK,.7,-.6,.35),M(box(.06,.5,.06),DARK,.7,-.6,-.35)),
+ flower:(p)=>G(M(tube([[0,-.8,0],[.05,-.2,0],[-.05,.3,0]],.04),DEEP),M(sph(.18),LEAF,.18,-.3,0).translateX(0),flowerHead(-.05,.45,0,p[1]),flowerHead(.35,.05,0,p[0])),
+ faucet:(p)=>G(M(cyl(.12,.14,.7),0xc0c8d0,0,-.4,0),M(tube([[0,0,0],[0,.35,0],[.3,.45,0],[.55,.3,0]],.09),0xc0c8d0),M(cyl(.2,.2,.08,6),p[1],0,.2,0),drop(.56,-.05,0),drop(.56,-.45,0)),
+ teeth:(p)=>{const g=G(M(cyl(.8,.6,.12,32),p[0],0,-.45,0),M(tor(.45,.12,Math.PI),ROSE,0,-.25,0,-Math.PI/2.2,0,0));for(let i=0;i<7;i++){const a=Math.PI*(i+.5)/7;g.add(M(box(.11,.16,.1),W,Math.cos(a)*.45,-.12,-Math.sin(a)*.45+.0));}return g;},
+ transfer:(p)=>{const g=G(M(box(1.2,.04,.9),W,0,-.3,0),M(box(1.2,.04,.9),p[0],.1,.05,.1,0,0,-.35));[-.3,0,.3].forEach((x,i)=>g.add(M(sph(.1),[p[1],p[2],COB][i],x,-.25,i*.15-.15)));return g;},
+ spool:(p)=>G(M(cyl(.18,.18,1),0xd9a066,0,0,0),M(cyl(.45,.45,.1),0xd9a066,0,.5,0),M(cyl(.45,.45,.1),0xd9a066,0,-.5,0),M(cyl(.33,.33,.8),p[1],0,0,0),M(tube([[.33,.1,0],[.6,-.1,.2],[.8,-.5,0]],.03),p[1])),
+ lid:(p)=>{const a=M(cyl(.6,.6,.08,32),p[0],0,.1,-.3,-1.1,0,0);a.scale.set(1,1,1.25);const b=M(tor(.5,.1),W,0,-.4,.1,Math.PI/2);b.scale.set(1,1.25,1);return G(a,b,M(cyl(.08,.08,.4),DARK,0,-.38,-.55,0,0,Math.PI/2));},
+ brush:(p)=>{const g=G(M(box(1.6,.12,.18),p[1],-.1,0,0,0,0,.15));for(let i=0;i<5;i++)g.add(M(box(.08,.22,.14),W,.45+i*.09,.18+i*.013,0,0,0,.15));return g;},
+ saw:(p)=>{const g=G(M(box(1.6,.36,.05),0xc0c8d0,0,.1,0),M(box(.5,.5,.3),p[1],-.6,-.2,0),M(cyl(.08,.08,.5),p[2],-.6,-.55,0));for(let i=0;i<10;i++)g.add(M(cone(.06,.12,4),0xc0c8d0,-.7+i*.16,-.14,0,Math.PI,0,0,false));return g;},
+ springs:(p)=>{const g=G(M(box(1.7,.1,.3),DARK,0,.8,0));[-.5,.5].forEach(x=>{const s=M(tube(helix(.1,1,5,0),.025),p[2]);s.position.set(x,.75,0);g.add(s);});const dog=M(sph(.35),0xd9a066,0,-.45,0);dog.scale.set(1.5,1,1);g.add(dog);g.add(M(sph(.2),0xd9a066,.55,-.25,0));g.add(M(sph(.05),INK,.68,-.2,.12,0,0,0,false));return g;},
+ lamp:(p)=>G(M(cyl(.4,.45,.9),p[1],0,-.35,0),M(cyl(.12,.12,.3),0xc0c8d0,0,.25,0),M(cone(.16,.4),MARI,0,.6,0),M(cone(.08,.25),W,0,.57,0)),
+ hatpin:(p)=>G(M(cyl(.85,.85,.08,32),p[0],0,-.2,0),M(cyl(.45,.5,.5,32),p[1],0,.08,0),M(cyl(.025,.025,1.5),0xc0c8d0,0,.25,0,0,0,1.2),M(sph(.1),p[2],-.68,.55,0)),
+ doll:(p)=>G(M(cone(.45,1),p[1],0,-.3,0),M(sph(.28),0xf6d7c3,0,.42,0),M(sph(.29),0x8a4b2a,0,.5,-.05),M(cyl(.07,.07,.55),0xf6d7c3,-.32,-.05,0,0,0,.6),M(cyl(.07,.07,.55),0xf6d7c3,.32,-.05,0,0,0,-.6),M(sph(.04),INK,-.09,.44,.25,0,0,0,false),M(sph(.04),INK,.09,.44,.25,0,0,0,false)),
+ wiper:(p)=>G(M(box(1.5,1,.05),SKY,0,0,-.1),M(cyl(.05,.05,1.1),DARK,-.1,-.1,.02,0,0,.9),M(box(.07,.9,.09),INK,.32,.2,.04,0,0,.9),drop(-.4,.25,.05),drop(.35,-.25,.05),drop(-.5,-.3,.05)),
+ hatbag:(p)=>G(M(cyl(.7,.7,.06,32),p[0],-.25,.35,0),M(cyl(.38,.42,.4,32),p[0],-.25,.57,0),M(sackShape(p[1],1),p[1],.45,-.35,0),M(tor(.2,.04,Math.PI),DARK,.45,.35,0)),
+ umbrella:(p)=>G(M(cone(.9,.45,8),p[0],0,.45,0),M(cyl(.03,.03,1.3),DARK,0,-.2,0),M(tor(.12,.03,Math.PI),DARK,.12,-.85,0,0,0,Math.PI),sun(.7,.9,-.2)),
+ visor:(p)=>G(M(tor(.45,.07,Math.PI*1.2),p[0],0,0,0,Math.PI/2,0,0),M(new T.CylinderGeometry(.75,.75,.04,32,1,false,-Math.PI*.4,Math.PI*.8),p[2],0,-.02,.1),sun(.6,.7,-.2)),
+ nose:(p)=>G(M(sph(.55),0xf6d7c3,0,-.15,-.2),M(cone(.16,.35),0xf6d7c3,0,-.1,.4,Math.PI/2,0,0),M(new T.SphereGeometry(.24,20,12,0,Math.PI,0,Math.PI/2),p[0],0,-.05,.45,-Math.PI/2.5,0,0),sun(.6,.6,0)),
+ crystals:(p)=>{const g=G(M(box(1.4,.14,.8),p[1],0,-.55,0),sun(.6,.6,-.3));[[-.4,.4],[0,.6],[.35,.45],[-.1,.3]].forEach(([x,s],i)=>g.add(M(new T.OctahedronGeometry(s*.5),[W,SKY,p[0],W][i],x,-.3+s*.3,i%2*.2-.1,0,i,0)));return g;},
+ particles:(p)=>{const g=G(M(box(1.4,.1,.9),p[1],0,-.55,0),sun(.55,.65,-.3));for(let i=0;i<14;i++)g.add(M(sph(.09),INK,Math.sin(i*2.3)*.55,-.38+(i%3)*.12,Math.cos(i*1.7)*.3,0,0,0,false));return g;},
+ slats:(p)=>{const g=G(M(box(1.3,1.2,.08),p[1],0,0,-.15),sun(.7,.75,.1));for(let i=0;i<6;i++)g.add(M(box(1.1,.1,.22),[p[0],DARK][i%2],0,-.45+i*.18,0,-.6,0,0));return g;},
+ cards:(p)=>{const g=new T.Group();[-.35,0,.35].forEach((r,i)=>{const c=M(box(.6,.85,.03),W,i*.18-.18,0,i*.02,0,0,r);g.add(c);});const l=M(sph(.16),LEAF,.2,.05,.1);l.scale.set(1,1.8,.4);g.add(l);return g;},
+ ornament:(p)=>G(M(new T.TorusKnotGeometry(.45,.12,100,12),p[0]),M(sph(.12),MARI,0,0,0)),
+ vase:(p)=>G(M(lathe([[0,-.7],[.35,-.68],[.48,-.3],[.3,.15],[.22,.4],[.3,.5],[0,.5]]),p[1]===0xe4efdc?SKY:p[1]),M(tube([[0,.4,0],[-.25,.85,0]],.03),DEEP),M(tube([[0,.4,0],[.2,.9,0]],.03),DEEP),flowerHead(-.25,.9,0,ROSE),flowerHead(.2,.95,0,MARI),drop(.6,-.2,0)),
+ stems:(p)=>{const g=G(M(tor(.45,.07),p[0],0,-.3,0,Math.PI/2));[-.3,0,.3].forEach((x,i)=>{g.add(M(tube([[x*.6,-.6,0],[x,.1,0],[x*1.2,.5,0]],.03),DEEP));g.add(flowerHead(x*1.2,.55,0,[ROSE,MARI,0xf3a9c4][i]));});return g;},
+ wateringcan:(p)=>G(M(cyl(.45,.5,.75),p[0],0,-.2,0),M(cyl(.06,.1,.9),p[0],.6,.0,0,0,0,-.9),M(cone(.12,.15),p[0],.98,.3,0,0,0,-.9),M(tor(.3,.05,Math.PI),DARK,-.1,.2,0),drop(1.05,.05,0),drop(1.15,-.2,0)),
+ paperstack:(p)=>{const g=G(M(cyl(.14,.14,1.2),p[1],0,.25,0,0,0,Math.PI/2),M(cyl(.14,.14,1.2),p[1],0,-.05,0,0,0,Math.PI/2));for(let i=0;i<4;i++)g.add(M(box(1,.03,.7),W,-.1+i*.08,-.4+i*.05,0,0,0,-.05));return g;},
+ paperbag:(p)=>G(M(box(.9,1.1,.55),0xd9a066,0,0,0),M(box(.92,.05,.57),0xb8834a,0,.42,0),M(box(.04,1,.56),0xb8834a,-.2,0,0),M(cyl(.12,.12,.04),p[2],0,0,.29,Math.PI/2)),
+ trunk:(p)=>G(M(box(1.3,.8,.7),p[1],0,-.3,0),M(box(1.32,.12,.72),DARK,0,.02,0),M(box(.25,.15,.05),MARI,0,-.15,.37),M(box(.9,.7,.05),W,0,.5,-.32,-.15,0,0),M(box(.8,.6,.06),SKY,0,.5,-.29,-.15,0,0)),
+ sack:(p)=>G(sackShape(p[0]),M(tor(.3,.05),p[1],0,.6,0,Math.PI/2),M(tube([[.3,.6,0],[.5,.4,.1],[.45,.2,.2]],.03),p[1])),
+ basket:(p)=>{const g=G(M(cyl(.75,.6,.6,24),0xd9a066,0,-.2,0),M(tor(.75,.06),0xb8834a,0,.1,0,Math.PI/2),M(tor(.5,.05,Math.PI),DARK,0,.1,0));[-.3,0,.3].forEach((x,i)=>g.add(M(sph(.22),[p[0],p[2],W][i],x,.1,i*.1-.1)));return g;},
+ sleepbag:(p)=>{const c=M(cyl(.4,.4,1.1),p[1],0,-.2,0,0,0,Math.PI/2);return G(c,M(sph(.4),p[1],.55,-.2,0),M(sph(.4),p[1],-.55,-.2,0),M(sph(.28),0xf6d7c3,-.85,-.1,0),M(cyl(.42,.42,.5),p[0],.3,-.2,0,0,0,Math.PI/2));},
+ purse:(p)=>G(M(box(1.1,.75,.35),p[1],0,-.2,0),M(box(.5,.35,.05),p[0],-.15,-.3,.19),M(tor(.35,.05,Math.PI),DARK,0,.18,0),M(sph(.07),MARI,.25,0,.19)),
+ hood:(p)=>G(M(new T.SphereGeometry(.6,24,16,0,Math.PI*2,0,Math.PI/1.6),p[1],0,.1,0,-.3,0,0),M(sph(.35),0xf6d7c3,0,-.05,.2),M(box(.6,.4,.12),p[0],0,-.65,.15)),
+ babycarrier:(p)=>G(sackShape(p[1],1.1),M(sph(.28),0xf6d7c3,0,.85,.1),M(tube([[-.4,.5,0],[-.5,1.2,-.3],[0,1.4,-.4],[.5,1.2,-.3],[.4,.5,0]],.05),DARK),M(sph(.04),INK,-.08,.88,.36,0,0,0,false),M(sph(.04),INK,.08,.88,.36,0,0,0,false)),
+ crib:(p)=>{const g=G(M(box(1.5,.08,.8),p[1],0,-.5,0),M(box(1.5,.08,.06),p[1],0,.3,.4),M(box(1.5,.08,.06),p[1],0,.3,-.4),M(box(1.3,.15,.7),W,0,-.38,0));for(let i=0;i<8;i++){g.add(M(cyl(.025,.025,.8),p[1],-.7+i*.2,-.1,.4,0,0,0,false));}return g;},
+ seat:(p)=>G(M(box(.9,.15,.8),p[1],0,-.4,0),M(box(.9,.9,.12),p[1],0,0,-.36),M(box(.12,.5,.8),p[0],-.45,-.15,0),M(box(.12,.5,.8),p[0],.45,-.15,0),M(sph(.2),0xf6d7c3,0,.0,-.05)),
+ pram:(p)=>{const g=G(M(box(1.5,.5,.7),p[1],0,-.1,0),M(new T.SphereGeometry(.4,20,12,0,Math.PI),p[0],-.4,.15,0,0,Math.PI/2,0),M(new T.SphereGeometry(.4,20,12,0,Math.PI),p[0],.4,.15,0,0,-Math.PI/2,0));[-.55,.55].forEach(x=>[.35,-.35].forEach(z=>g.add(M(tor(.18,.04),DARK,x,-.55,z))));return g;}
+};
+
+/* which part each patent becomes (same order as the patent lists) */
+const KIND={
+ sc:['rack','cups','bottle','pot','loaf','badge','mug','dryrack','eyes','bed','flower','faucet','teeth','transfer','spool','lid','brush','saw','springs','lamp','hatpin','doll'],
+ nature:['wiper','hatbag','wiper','umbrella','visor','nose','crystals','particles','slats','springs','cards','ornament','vase','stems','vase','vase','wateringcan'],
+ carry:['paperstack','paperbag','paperbag','trunk','hatbag','trunk','sack','sack','sack','sack','sack','basket','sack','sleepbag','purse','hood','babycarrier','babycarrier','crib','babycarrier','seat','pram']
+};
+const LABEL={rack:'a rack with pegs',cups:'a tray of little cups',bottle:'a hot water bottle',pot:'a steaming pot',loaf:'a loaf of bread',badge:'an emblem badge',mug:'a warm mug',dryrack:'a drying rack',eyes:'a pair of doll eyes',bed:'a little bed',flower:'a flower that never wilts',faucet:'a dripping faucet',teeth:'a dish of teeth',transfer:'a peeling picture sheet',spool:'a spool of thread',lid:'a hinged lid',brush:'a tooth brush',saw:'a steady saw blade',springs:'springy cords',lamp:'a glowing lamp',hatpin:'a hat and pin',doll:'a doll',
+ wiper:'a wiper blade on glass',hatbag:'a hat that turns into a bag',umbrella:'a sunshade',visor:'a sun visor',nose:'a nose shield',crystals:'sun-storing crystals',particles:'sun-drinking particles',slats:'sun-catching slats',cards:'plant cards',ornament:'a looping ornament',vase:'a vase of flowers',stems:'a ring of flower stems',wateringcan:'a watering can',
+ paperstack:'paper rollers',paperbag:'a paper bag',trunk:'a travel trunk',sack:'a drawstring bag',basket:'a basket',sleepbag:'a sleeping bag',purse:'a handbag with a pocket',hood:'a hood with a pocket',babycarrier:'a baby carrier',crib:'a folding crib',seat:'a baby seat',pram:'a double pram'};
+function part(cat,i){const k=KIND[cat][i];return B[k](PAL[cat]);}
+function partLabel(cat,i){return LABEL[KIND[cat][i]];}
+
+/* patent plate: a paper card with the real drawing if images/<number>.png exists */
+function plate(p,cat){
+  const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d');
+  const tex=new T.CanvasTexture(c);
+  function paint(img){
+    x.fillStyle='#fffdf8';x.fillRect(0,0,256,320);x.strokeStyle='#0d2606';x.lineWidth=6;x.strokeRect(3,3,250,314);
+    x.fillStyle={sc:'#f6c3d3',nature:'#e4efdc',carry:'#c9dbf2'}[cat];x.fillRect(6,6,244,38);
+    x.fillStyle='#0d2606';x.font='800 15px Inter, Arial, sans-serif';x.fillText((p.id||'PATENT')+' · '+p.year,14,31);
+    if(img){const s=Math.min(228/img.width,190/img.height);x.drawImage(img,128-img.width*s/2,150-img.height*s/2,img.width*s,img.height*s);}
+    else{x.strokeStyle='#3a4a36';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(30,80+i*28);x.bezierCurveTo(90,60+i*30,160,110+i*20,226,80+i*28);x.stroke();}
+      x.font='800 13px Inter, Arial, sans-serif';x.fillText('FIG. 1',104,232);}
+    x.font='800 15px Inter, Arial, sans-serif';wrap(x,p.title,14,268,228,17,2);
+    x.font='600 12px Inter, Arial, sans-serif';x.fillStyle='#8c1b4c';wrap(x,p.who,14,304,228,14,1);
+    tex.needsUpdate=true;
+  }
+  paint(null);
+  const short=String(p.id||'').replace(/^(USD?\d+|USRE\d+|USPP\d+)[A-Z]\d?$/,'$1');
+  if(short){const im=new Image();im.onload=()=>paint(im);im.src='images/'+short+'.png';}
+  const m=new T.Mesh(new T.PlaneGeometry(.9,1.125),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));
+  const b=new T.Mesh(new T.PlaneGeometry(.96,1.185),new T.MeshBasicMaterial({color:INK,side:T.FrontSide}));b.position.z=-.006;const bb=new T.Mesh(new T.PlaneGeometry(.9,1.125),new T.MeshBasicMaterial({color:0xfffdf8,side:T.BackSide}));bb.position.z=-.012;m.material.side=T.FrontSide;const pg=G(m,b,bb);pg.userData.noExport=true;return pg;
+  return G(m,b);
+}
+function wrap(x,t,X,Y,w,lh,max){const words=String(t).split(' ');let line='',n=0;for(const wd of words){const tr=line?line+' '+wd:wd;if(x.measureText(tr).width>w&&line){x.fillText(line,X,Y+n*lh);n++;line=wd;if(n>=max){return;}}else line=tr;}if(n<max)x.fillText(line,X,Y+n*lh);}
+
+/* the player's drawing becomes a 3D wire sculpture */
+function sculpture(strokes,W0,H0){
+  const g=new T.Group();
+  strokes.forEach((s,i)=>{
+    const col=parseInt(s.color.slice(1),16);
+    const pts=s.pts.map(([px,py],k)=>[(px/W0-.5)*3.4,-(py/H0-.5)*2.27,((i%3)-1)*.22+Math.sin(k*.15+i)*.12]);
+    const r=.025+s.size*.0042;
+    if(pts.length<3){g.add(M(sph(r*1.6),col,...pts[0]));return;}
+    const step=Math.max(1,Math.floor(pts.length/120));const sp=pts.filter((_,k)=>k%step===0||k===pts.length-1);
+    const geo=new T.TubeGeometry(new T.CatmullRomCurve3(sp.map(p=>new T.Vector3(...p))),Math.min(400,sp.length*4),r,8,false);
+    g.add(M(geo,col));
+    g.add(M(sph(r),col,...sp[0],0,0,0,false));g.add(M(sph(r),col,...sp[sp.length-1],0,0,0,false));
+  });
+  return g;
+}
+
+/* care charms that orbit the invention */
+const CH={
+ heart:()=>{const s=new T.Shape();s.moveTo(0,-.25);s.bezierCurveTo(-.4,.05,-.2,.35,0,.15);s.bezierCurveTo(.2,.35,.4,.05,0,-.25);const g=new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2});g.center();return G(M(g,ROSE));},
+ coin:()=>G(M(cyl(.22,.22,.06,32),MARI,0,0,0,Math.PI/2),M(cyl(.12,.12,.08,32),0xfbe0a6,0,0,0,Math.PI/2,0,0,false)),
+ leaf:()=>{const m=M(sph(.18),LEAF);m.scale.set(.7,1.4,.3);return G(m,M(cyl(.015,.015,.3),DEEP,0,-.2,0,0,0,0,false));},
+ cup:()=>G(M(cyl(.15,.12,.25),W),M(tor(.08,.03,Math.PI),W,.15,0,0,0,0,-Math.PI/2),M(sph(.06),W,0,.25,0)),
+ pillow:()=>{const m=M(sph(.25),0xc9dbf2);m.scale.set(1.2,.5,.8);return G(m);},
+ note:()=>G(M(sph(.09),INK,0,-.15,0),M(cyl(.02,.02,.35),INK,.08,.02,0,0,0,0,false),M(box(.14,.05,.03),INK,.14,.18,0,0,0,-.4,false)),
+ ear:()=>G(M(cone(.18,.4),MARI,0,0,0,0,0,Math.PI/2),M(cyl(.04,.04,.2),MARI,-.28,0,0,0,0,Math.PI/2)),
+ needle:()=>G(M(cyl(.015,.015,.5),0xc0c8d0,0,0,0,0,0,.6),M(tube([[.15,.2,0],[.25,0,.1],[.1,-.15,0],[.25,-.25,.05]],.015),ROSE)),
+ rings:()=>G(M(tor(.14,.035),ROSE,-.08,0,0),M(tor(.14,.035),COB,.08,0,0,Math.PI/2)),
+ cradle:()=>G(M(tor(.2,.05,Math.PI),0xf6c3d3,0,0,0,0,0,Math.PI),M(sph(.09),MARI,0,-.08,0)),
+ bubbles:()=>G(M(sph(.12),SKY,0,0,0),M(sph(.08),SKY,.15,.12,0),M(sph(.06),SKY,-.12,.15,0)),
+ knot:()=>G(M(new T.TorusKnotGeometry(.12,.035,60,8),BERRY)),
+ shade:()=>G(M(cone(.25,.15,8),COB,0,.1,0),M(cyl(.012,.012,.3),DARK,0,-.05,0,0,0,0,false)),
+ arch:()=>G(M(tor(.18,.04,Math.PI),LEAF,0,0,0),M(cyl(.04,.04,.2),LEAF,-.18,-.1,0),M(cyl(.04,.04,.2),LEAF,.18,-.1,0)),
+ star:()=>{const s=new T.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.1:.24;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r);}const g=new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:false});g.center();return G(M(g,MARI));},
+ hourglass:()=>G(M(cone(.13,.18),SKY,0,.09,0,Math.PI),M(cone(.13,.18),SKY,0,-.09,0),M(cyl(.15,.15,.03),0xd9a066,0,.19,0),M(cyl(.15,.15,.03),0xd9a066,0,-.19,0)),
+ fence:()=>{const g=G(M(box(.6,.06,.05),0xc05839,0,.08,0),M(box(.6,.06,.05),0xc05839,0,-.08,0));[-.25,0,.25].forEach(x=>g.add(M(box(.07,.38,.07),0xfff0f4,x,0,0)));return g;},
+ stop:()=>G(M(cyl(.22,.22,.06,8),0xc93f74,0,.08,0,Math.PI/2,0,Math.PI/8),M(cyl(.025,.025,.32),DARK,0,-.2,-.02,0,0,0,false),M(box(.24,.06,.07),0xffffff,0,.08,.04,0,0,0,false)),
+ anchor:()=>G(M(cyl(.035,.035,.45),COB,0,0,0),M(tor(.16,.035,Math.PI),COB,0,-.2,0,0,0,Math.PI),M(tor(.06,.03),COB,0,.25,0),M(box(.24,.04,.04),COB,0,.12,0)),
+ megaphone:()=>G(M(cone(.16,.38,16),0xe8a317,0,0,0,0,0,-Math.PI/2),M(cyl(.05,.05,.12),DARK,-.22,0,0,0,0,Math.PI/2),M(box(.04,.12,.04),DARK,-.16,-.1,0)),
+ eye:()=>{const w=M(sph(.2),0xffffff);w.scale.set(1.3,.75,.5);return G(w,M(sph(.09),COB,0,0,.08),M(sph(.045),INK,0,0,.13,0,0,0,false));},
+ bridge:()=>G(M(tor(.24,.045,Math.PI),LEAF,0,-.08,0),M(box(.62,.05,.12),0xd9a066,0,-.08,0),M(sph(.06),ROSE,-.3,-.02,0),M(sph(.06),COB,.3,-.02,0)),
+ scale:()=>G(M(cyl(.025,.025,.36),DARK,0,0,0),M(box(.5,.035,.035),DARK,0,.17,0),M(cyl(.1,.06,.04,16),MARI,-.24,.02,0),M(cyl(.1,.06,.04,16),MARI,.24,.02,0),M(cyl(.1,.12,.04,16),DARK,0,-.18,0)),
+ sprout:()=>{const a=M(sph(.1),LEAF,-.08,.12,0),b=M(sph(.1),LEAF,.08,.15,0);a.scale.set(1,.5,.4);b.scale.set(1,.5,.4);return G(M(cyl(.02,.02,.3),DEEP,0,0,0,0,0,0,false),a,b,M(cyl(.1,.08,.1),0xb8834a,0,-.18,0));}
+};
+const CARE_CHARM={gentle:'heart',patient:'hourglass',nurturing:'sprout',rest:'pillow',feed:'cup',soothe:'note',comfort:'heart',hold:'cradle',clean:'bubbles',
+ boundaries:'fence','say-no':'stop',firm:'anchor',protect:'shade',advocate:'megaphone',truth:'megaphone',accountable:'scale',
+ observe:'eye','read-the-room':'eye',listen:'ear',attune:'note',remember:'knot',witness:'eye',
+ coordinate:'rings',translate:'bridge',negotiate:'scale','de-escalate':'pillow',repair:'needle',mend:'needle','let-go':'arch',share:'rings',welcome:'arch',thank:'star',pay:'coin',earth:'leaf'};
+function charm(word){return CH[CARE_CHARM[word]||'star']();}
+
+/* small rendered picture of one part, for the inventor cards */
+const thumbs={};let tr=null,ts,tc;
+const TBG={sc:0xf6c3d3,nature:0xe4efdc,carry:0xc9dbf2};
+function thumb(cat,i){
+  const k=cat+':'+i;if(thumbs[k])return thumbs[k];
+  if(!tr){const c=document.createElement('canvas');c.width=c.height=240;tr=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});tr.setSize(240,240,false);
+    ts=new T.Scene();ts.add(new T.AmbientLight(0xffffff,.45));const d=new T.DirectionalLight(0xffffff,.65);d.position.set(3,5,6);ts.add(d);
+    tc=new T.PerspectiveCamera(32,1,.1,50);tc.position.set(0,.9,5.2);tc.lookAt(0,0,0);}
+  ts.background=new T.Color(TBG[cat]);
+  const g=part(cat,i);const box=new T.Box3().setFromObject(g);const size=box.getSize(new T.Vector3()),ctr=box.getCenter(new T.Vector3());
+  const sc=2.1/Math.max(size.x,size.y,size.z,.01);g.scale.setScalar(sc);g.position.set(-ctr.x*sc,-ctr.y*sc,-ctr.z*sc);
+  const w=new T.Group();w.add(g);w.rotation.set(.12,-.5,0);ts.add(w);
+  tr.render(ts,tc);thumbs[k]=tr.domElement.toDataURL('image/png');ts.remove(w);
+  return thumbs[k];
+}
+return{T,M,G,part,partLabel,plate,sculpture,charm,KIND,mat,thumb};
+})();
+
+
+}catch(e){console.warn('3D off',e);window.Kit=null;}}
+/* ════ CARE MECHANICS ENGINE: 55 equations + care movements (shared by the game and the board) ════ */
+const MECH=(function(){
+const C = {pink:'#f3a9c4', green:'#67a554', blue:'#7fa6dc', mari:'#e8a317', ink:'#0d2606', cream:'#fff0f4', red:'#e0484a', warm:'#ff7a59'};
+const TAU = Math.PI * 2;
+const IMG = 130;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const ease = t => t * t * (3 - 2 * t);
+function gauss(){ let u = 0, v = 0; while(!u) u = Math.random(); while(!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); }
+function sub(dt, h, fn){ if(dt <= 0) return; const n = Math.ceil(dt / h), s = dt / n; for(let i = 0; i < n; i++) fn(s); }
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ---------- drawing helpers ---------- */
+function dims(img, size){ size *= (img._zoom || 1); const a = (img.width || 1) / (img.height || 1); return a >= 1 ? [size, size / a] : [size * a, size]; }
+function drawImg(c, img, x, y, size, o = {}){
+  const [w, h] = dims(img, size);
+  c.save(); c.globalAlpha *= (o.alpha ?? 1); c.translate(x, y); c.rotate(o.rot || 0); c.scale(o.sx ?? 1, o.sy ?? 1);
+  let ax = o.ax ?? .5, ay = o.ay ?? .5; const pd = img._pad; if(pd){ if(ay === 0) ay = pd.t; if(ay === 1) ay = 1 - pd.b; if(ax === 0) ax = pd.l; }
+  c.drawImage(img, -w * ax, -h * ay, w, h); c.restore();
+}
+function slicesV(c, img, x, top, w, h, off, n = 48){
+  const sw = img.width, sh = img.height;
+  for(let i = 0; i < n; i++){
+    const f0 = i / n, f1 = (i + 1) / n, sy = sh * f0, shh = Math.min(sh - sy, sh * (f1 - f0) + 0.5);
+    c.drawImage(img, 0, sy, sw, shh, x - w / 2 + off((f0 + f1) / 2), top + h * f0, w, h * (f1 - f0) + 0.7);
+  }
+}
+function slicesH(c, img, left, cy, w, h, off, n = 60){
+  const sw = img.width, sh = img.height;
+  for(let i = 0; i < n; i++){
+    const f0 = i / n, f1 = (i + 1) / n, sx = sw * f0, sww = Math.min(sw - sx, sw * (f1 - f0) + 0.5);
+    c.drawImage(img, sx, 0, sww, sh, left + w * f0, cy - h / 2 + off((f0 + f1) / 2), w * (f1 - f0) + 0.7, h);
+  }
+}
+function rr(c, x, y, w, h, r){
+  r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function txt(c, s, x, y, size = 16, color = C.ink, align = 'center', weight = '600'){
+  c.save(); c.font = `${weight} ${size}px ui-rounded, system-ui, sans-serif`; c.fillStyle = color; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y); c.restore();
+}
+function arrow(c, x1, y1, x2, y2, color = C.ink, w = 3){
+  const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if(L < 1) return;
+  const hl = Math.min(14, L * 0.6);
+  c.save(); c.strokeStyle = c.fillStyle = color; c.lineWidth = w; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - Math.cos(a) * hl * 0.6, y2 - Math.sin(a) * hl * 0.6); c.stroke();
+  c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - Math.cos(a - 0.45) * hl, y2 - Math.sin(a - 0.45) * hl); c.lineTo(x2 - Math.cos(a + 0.45) * hl, y2 - Math.sin(a + 0.45) * hl); c.closePath(); c.fill();
+  c.restore();
+}
+function ground(c, y = 140){ c.save(); c.strokeStyle = 'rgba(45,42,50,.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-200, y); c.lineTo(200, y); c.stroke(); c.restore(); }
+function hand(c, x, y){ c.save(); c.fillStyle = C.pink; c.strokeStyle = C.ink; c.lineWidth = 2.5; c.beginPath(); c.ellipse(x, y, 14, 9, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); }
+function bar(c, x, y, w, h, f, color, label){
+  c.save(); c.fillStyle = 'rgba(45,42,50,.08)'; rr(c, x, y, w, h, h / 2); c.fill();
+  c.fillStyle = color; rr(c, x, y, Math.max(h, w * clamp(f, 0, 1)), h, h / 2); c.fill();
+  if(label) txt(c, label, x + w / 2, y - 12, 13, C.ink, 'center', '500'); c.restore();
+}
+function spring(c, x, y1, y2, coils = 8, w = 14){
+  c.beginPath(); c.moveTo(x, y1); const n = coils * 2;
+  for(let i = 1; i < n; i++) c.lineTo(x + (i % 2 ? w : -w), y1 + (y2 - y1) * i / n);
+  c.lineTo(x, y2); c.stroke();
+}
+function gear(c, x, y, r, N, th, col, m){
+  const ra = r + m, rd = r - 1.25 * m, s = TAU / N;
+  c.save(); c.translate(x, y); c.rotate(th); c.fillStyle = col; c.strokeStyle = C.ink; c.lineWidth = 2; c.beginPath();
+  for(let i = 0; i < N; i++){
+    const a0 = i * s;
+    [[rd, a0 - s * .5], [rd, a0 - s * .25], [ra, a0 - s * .14], [ra, a0 + s * .14], [rd, a0 + s * .25]].forEach(([q, an], j) => {
+      const px = Math.cos(an) * q, py = Math.sin(an) * q; (i === 0 && j === 0) ? c.moveTo(px, py) : c.lineTo(px, py);
+    });
+  }
+  c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, Math.max(4, r * 0.12), 0, TAU); c.fill(); c.stroke(); c.restore();
+}
+function tint(a, color, amt){
+  const img = a.img; let oc = a._tc;
+  if(!oc){ oc = a._tc = document.createElement('canvas'); const s = Math.min(1, 300 / Math.max(img.width, img.height)); oc.width = Math.max(1, Math.round(img.width * s)); oc.height = Math.max(1, Math.round(img.height * s)); }
+  const t = oc.getContext('2d'); t.globalCompositeOperation = 'source-over'; t.globalAlpha = 1; t.clearRect(0, 0, oc.width, oc.height);
+  t.drawImage(img, 0, 0, oc.width, oc.height);
+  if(amt > 0){ t.globalCompositeOperation = 'source-atop'; t.globalAlpha = clamp(amt, 0, 1); t.fillStyle = color; t.fillRect(0, 0, oc.width, oc.height); }
+  return oc;
+}
+function emit(o, p){ (o.parts || (o.parts = [])).push(Object.assign({life:1, age:0, size:4, color:C.mari, vx:0, vy:0, g:0}, p)); }
+function stepParts(o, dt){ if(!o.parts) return; for(const q of o.parts){ q.age += dt; q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; } o.parts = o.parts.filter(q => q.age < q.life); }
+function drawParts(c, o){ if(!o.parts) return; for(const q of o.parts){ c.globalAlpha = 1 - q.age / q.life; c.fillStyle = q.color; c.beginPath(); c.arc(q.x, q.y, q.size, 0, TAU); c.fill(); } c.globalAlpha = 1; }
+function pushTrace(o, v, max){ (o.tr || (o.tr = [])).push(v); if(o.tr.length > max) o.tr.shift(); }
+function drawTrace(c, arr, x, y, w, h, lo, hi, color, max){
+  c.save(); c.strokeStyle = 'rgba(45,42,50,.12)'; c.lineWidth = 1.5; rr(c, x, y, w, h, 8); c.stroke();
+  if(arr && arr.length > 1){
+    c.strokeStyle = color; c.lineWidth = 3; c.beginPath();
+    arr.forEach((v, i) => { const px = x + w * i / (max - 1), py = y + h * (1 - (clamp(v, lo, hi) - lo) / (hi - lo)); i ? c.lineTo(px, py) : c.moveTo(px, py); });
+    c.stroke();
+  }
+  c.restore();
+}
+
+/* ---------- the equations ---------- */
+const G1 = 'The idealizations', G2 = 'Statics and structures', G3 = 'Materials', G4 = 'Dynamics', G5 = 'Machines', G6 = 'Heat and energy', G7 = 'Fluids';
+// params: [key, label, min, max, step, default, restartOnChange]
+const EQ = [
+/* ===== idealizations ===== */
+{id:'work', g:G1, name:'Work only counts if something moves', f:'W = F · d',
+ care:'Holding still is zero work in physics. Holding a baby is officially "no work."',
+ move:'Holds a heavy load perfectly still while the counter stays at 0 joules.',
+ params:[['F','Force held (N)',10,200,1,80],['d','Distance moved',0,1,0.01,0]],
+ init(o){ o.W = 0; o.dist = 0; o.x = 0; o.held = 0; },
+ step(o, dt, p){ const nx = 120 * p.d * Math.sin(o.t * 0.9); o.dist += Math.abs(nx - o.x) / 120; o.x = nx; o.W = p.F * o.dist; o.held += dt;
+   o.read = `W = ${p.F} N × ${o.dist.toFixed(2)} m = ${o.W.toFixed(1)} J`; },
+ draw(c, o, a, p){ const j = 0.5 + p.F / 70, jx = rnd(-j, j), jy = rnd(-j, j); const [w, h] = dims(a.img, IMG);
+   bar(c, -140, -180, 280, 12, Math.min(1, o.held / 30), C.pink, `holding for ${o.held.toFixed(0)} s`);
+   arrow(c, o.x + jx, -20 - h / 2 - 48, o.x + jx, -20 - h / 2 - 6, C.ink, 2 + p.F / 40);
+   drawImg(c, a.img, o.x + jx, -20 + jy, IMG);
+   hand(c, o.x - w * 0.35 + jx, -20 + h / 2 + 6 + jy); hand(c, o.x + w * 0.35 + jx, -20 + h / 2 + 6 + jy);
+   txt(c, `${o.W.toFixed(1)} J`, 0, 160, 34, C.ink, 'center', '800'); }},
+
+{id:'equil', g:G1, name:'Equilibrium and the free body diagram', f:'ΣF = 0,  ΣM = 0',
+ care:'Stillness that looks calm is many pushes canceling out.',
+ move:'Stands still while pushes press in from every side. Add imbalance and it drifts.',
+ params:[['n','Number of pushes',2,8,1,4],['imb','Imbalance',0,1,0.01,0]],
+ init(o){ o.x = 0; o.vx = 0; o.pulse = 1; },
+ step(o, dt, p){ o.pulse = 1 + 0.25 * Math.sin(o.t * 2.2); o.vx += -p.imb * 160 * dt; o.vx *= Math.pow(0.6, dt); o.x += o.vx * dt; if(o.x < -150){ o.x = 0; o.vx = 0; }
+   o.read = p.imb > 0 ? `ΣF = ${(p.imb * 60).toFixed(0)} N, not balanced` : 'ΣF = 0, balanced'; },
+ draw(c, o, a, p){ const cols = [C.pink, C.green, C.blue, C.mari]; const sq = 1 - 0.16 * (o.pulse - 1);
+   drawImg(c, a.img, o.x, 0, IMG, {sx:sq, sy:sq});
+   for(let i = 0; i < p.n; i++){ const an = i * TAU / p.n, m = 55 * o.pulse + (i === 0 ? p.imb * 60 : 0), r0 = IMG * 0.62;
+     const ex = o.x + Math.cos(an) * r0, ey = Math.sin(an) * r0; arrow(c, ex + Math.cos(an) * m, ey + Math.sin(an) * m, ex, ey, cols[i % 4], 5); } }},
+
+{id:'eff', g:G1, name:'Efficiency', f:'η = Wout / Win',
+ care:'The lost energy is where invisible labor lives. Someone absorbs the heat and the wear.',
+ move:'Passed hand to hand, it shrinks and fades a little with every pass as heat escapes.',
+ params:[['eta','Efficiency η',0.3,1,0.01,0.7]],
+ init(o){ o.e = 1; o.u = 0; o.dir = 1; o.lost = 0; o.x = -140; o.y = 0; },
+ step(o, dt, p){ o.u += dt / 1.3; if(o.u >= 1){ o.u = 0; o.dir *= -1; const l = o.e * (1 - p.eta); o.e *= p.eta; o.lost += l; }
+   if(o.e < 0.06){ o.e = 1; o.lost = 0; }
+   const k = ease(o.u); o.x = o.dir > 0 ? lerp(-140, 140, k) : lerp(140, -140, k); o.y = -50 * Math.sin(Math.PI * o.u);
+   if(Math.random() < (1 - p.eta) * dt * 45) emit(o, {x:o.x + rnd(-30, 30), y:o.y + rnd(-30, 30), vy:-rnd(30, 70), vx:rnd(-15, 15), life:1.4, size:rnd(3, 6), color:Math.random() < .5 ? C.pink : C.mari});
+   o.read = `η = ${p.eta.toFixed(2)} · useful energy left ${(o.e * 100).toFixed(0)}% · lost as heat ${(o.lost * 100).toFixed(0)}%`; },
+ draw(c, o, a, p){ ground(c, 140); hand(c, -175, 70); hand(c, 175, 70); bar(c, -140, -180, 280, 12, o.e, C.green, 'useful energy');
+   drawImg(c, a.img, o.x, o.y + 10, IMG * (0.45 + 0.55 * o.e), {alpha:0.35 + 0.65 * o.e}); }},
+
+/* ===== statics ===== */
+{id:'stress', g:G2, name:'Stress', f:'σ = F / A',
+ care:'The same force spread over more area does less harm. Sharing a load lowers the stress.',
+ move:'Pressed from above: a fingertip contact squashes it, a wide contact barely moves it.',
+ params:[['F','Force (N)',10,100,1,60],['A','Contact area (cm²)',1,40,0.5,3]],
+ init(o){ o.Ft = 0; o.sq = 0; },
+ step(o, dt, p){ o.Ft = p.F * (0.15 + 0.85 * Math.sin(o.t * 1.6) ** 2); o.s = o.Ft / p.A; o.sq = clamp(o.s / 90, 0, 0.5);
+   o.read = `σ = ${o.Ft.toFixed(0)} N / ${p.A} cm² = ${o.s.toFixed(1)} N/cm²`; },
+ draw(c, o, a, p){ ground(c, 150); const pw = 6 + p.A * 7; c.fillStyle = C.blue; rr(c, -pw / 2, 138, pw, 12, 5); c.fill();
+   const [w, h] = dims(a.img, IMG); const sy = 1 - o.sq, sx = 1 + o.sq * 0.6;
+   drawImg(c, a.img, 0, 138, IMG, {ax:.5, ay:1, sx, sy}); const top = 138 - h * sy;
+   arrow(c, 0, top - 30 - o.Ft * 0.9, 0, top - 6, C.pink, 4 + o.Ft / 15); }},
+
+{id:'load', g:G2, name:'Load paths', f:'R₁ + R₂ = ΣF',
+ care:'The route the weight takes is often hidden. Care labor is the hidden load path.',
+ move:'Walks along a beam while the two supports trade the weight between them.',
+ params:[['F','Weight (N)',10,100,1,60],['sp','Walking speed',0.1,1.5,0.05,0.6]],
+ init(o){ o.ph = 0; o.a = 150; o.RA = 0; o.RB = 0; },
+ step(o, dt, p){ o.ph += dt * p.sp; const L = 300; o.a = L * (0.5 + 0.42 * Math.sin(o.ph)); o.RA = p.F * (L - o.a) / L; o.RB = p.F * o.a / L;
+   o.read = `R₁ = ${o.RA.toFixed(0)} N + R₂ = ${o.RB.toFixed(0)} N = ${p.F} N`; },
+ draw(c, o, a, p){ c.fillStyle = C.mari; rr(c, -165, 74, 330, 14, 6); c.fill();
+   for(const [x, R, col] of [[-150, o.RA, C.green], [150, o.RB, C.blue]]){
+     c.fillStyle = C.ink; c.beginPath(); c.moveTo(x, 88); c.lineTo(x - 16, 116); c.lineTo(x + 16, 116); c.closePath(); c.fill();
+     arrow(c, x, 125 + 10 + R * 0.7, x, 122, col, 3 + R / 12); txt(c, `${R.toFixed(0)} N`, x + (x < 0 ? 50 : -50), 150, 15); }
+   drawImg(c, a.img, -150 + o.a, 74, 110, {ax:.5, ay:1}); }},
+
+{id:'fos', g:G2, name:'Factor of safety', f:'n = failure load / working load',
+ care:'Designed-in slack. A system running at n = 1 has no room for a bad day.',
+ move:'Carries a growing load. Calm with slack, shaking near n = 1, cracking below it.',
+ params:[['cap','Capacity (N)',50,300,5,150],['max','Peak load (N)',10,300,5,120]],
+ init(o){ o.Wt = 0; o.n = 99; o.sh = 0; },
+ step(o, dt, p){ o.Wt = p.max * (0.5 - 0.5 * Math.cos(o.t * 0.7)); o.n = p.cap / Math.max(o.Wt, 0.5); o.sh = clamp(3 / Math.pow(o.n, 3), 0, 22);
+   if(o.n < 1 && Math.random() < dt * 20) emit(o, {x:rnd(-60, 30), y:rnd(0, 120), vx:rnd(-80, 80), vy:rnd(-120, -40), g:400, life:.8, color:C.ink, size:2.5});
+   o.read = `n = ${p.cap} / ${o.Wt.toFixed(0)} = ${o.n > 20 ? 'over 20' : o.n.toFixed(2)}${o.n < 1 ? ' · failing' : ''}`; },
+ draw(c, o, a, p){ ground(c, 140); const jx = rnd(-o.sh, o.sh), jy = rnd(-o.sh, o.sh) * 0.5; const [w, h] = dims(a.img, IMG);
+   const sy = 1 - 0.12 * Math.min(1, o.Wt / p.cap); const img = o.n < 1 ? tint(a, C.red, 0.35) : a.img;
+   drawImg(c, img, -20 + jx, 140 + jy, IMG, {ax:.5, ay:1, sy});
+   const bw = 24 + o.Wt / 4; c.fillStyle = C.ink; rr(c, -20 + jx - bw / 2, 140 - h * sy - 20 + jy, bw, 20, 5); c.fill();
+   const gx = 150, gy = -160, gh = 290; c.fillStyle = 'rgba(45,42,50,.08)'; rr(c, gx, gy, 22, gh, 11); c.fill();
+   const lf = clamp(o.Wt / 300, 0, 1); c.fillStyle = o.n < 1 ? C.red : C.green; rr(c, gx, gy + gh * (1 - lf), 22, gh * lf, 11); c.fill();
+   const cyy = gy + gh * (1 - p.cap / 300); c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(gx - 8, cyy); c.lineTo(gx + 30, cyy); c.stroke(); txt(c, 'capacity', gx + 11, cyy - 12, 12); }},
+
+{id:'kt', g:G2, name:'Stress concentration', f:'σmax = Kt · σ,   Kt = 1 + 2√(a/ρ)',
+ care:'Sharp corners multiply stress. Softness is structural, not decorative.',
+ move:'Moves between poses. Sharp corners make it jolt and spark; round fillets make it glide.',
+ params:[['a','Notch depth a',1,20,0.5,10],['rho','Fillet radius ρ',0.5,20,0.5,1.5]],
+ init(o){ o.ang = 0; o.v = 0; o.tg = 0.4; o.k = 0; o.tm = 0; o.Kt = 1; },
+ step(o, dt, p){ const Kt = 1 + 2 * Math.sqrt(p.a / p.rho); o.Kt = Kt; const z = clamp(1.3 / Kt, 0.06, 1), w = 10; o.tm += dt;
+   if(o.tm > 1.5){ o.tm = 0; const T = [0.45, -0.35, 0.25, -0.5]; o.tg = T[o.k++ % 4];
+     if(Kt > 3) for(let i = 0; i < Kt * 2; i++) emit(o, {x:rnd(-40, 40), y:rnd(-40, 40), vx:rnd(-150, 150), vy:rnd(-150, 150), life:.5, size:3, color:C.mari}); }
+   sub(dt, 1 / 240, h => { const acc = w * w * (o.tg - o.ang) - 2 * z * w * o.v; o.v += acc * h; o.ang += o.v * h; });
+   o.read = `Kt = ${Kt.toFixed(2)} · peak stress is ${Kt.toFixed(1)}× the average`; },
+ draw(c, o, a, p){ drawImg(c, a.img, 0, -10, IMG, {rot:o.ang});
+   c.save(); c.translate(-180, 170); c.strokeStyle = C.blue; c.lineWidth = 8; c.beginPath(); c.moveTo(0, -55); c.arcTo(0, 0, 55, 0, Math.min(50, p.rho * 2.5)); c.lineTo(55, 0); c.stroke(); c.restore();
+   txt(c, 'the corner', -140, 188, 12); }},
+
+{id:'buckle', g:G2, name:'Buckling', f:'Pcr = π²EI / (KL)²',
+ care:'Support in the middle of a long stretch matters enormously, because length is squared.',
+ move:'Stands tall under a growing load and bends. Brace the middle and it holds 4× more.',
+ params:[['load','Peak load (× Pcr unbraced)',0,3,0.05,1.8],['brace','Brace at middle (0 or 1)',0,1,1,0]],
+ init(o){ o.d = 0; o.P = 0; },
+ step(o, dt, p){ const Pcr = p.brace ? 4 : 1; o.P = p.load * (0.5 - 0.5 * Math.cos(o.t * 0.5)); const r = o.P / Pcr;
+   const tg = r > 1 ? Math.min(85, 55 * Math.sqrt(r - 1)) : 0; o.d += (tg - o.d) * Math.min(1, dt * 4);
+   o.read = `P / Pcr = ${r.toFixed(2)}${r > 1 ? ' · buckling' : ' · holding'}${p.brace ? ' · braced, Pcr × 4' : ''}`; },
+ draw(c, o, a, p){ ground(c, 140); const H2 = 250; const w = clamp(H2 * a.img.width / a.img.height, 40, 170); const mode = p.brace ? 2 : 1;
+   if(p.brace){ const my = 140 - H2 / 2; c.strokeStyle = C.mari; c.lineWidth = 5; c.beginPath(); c.moveTo(-195, my); c.lineTo(0, my); c.stroke(); }
+   slicesV(c, a.img, 0, 140 - H2, w, H2, f => o.d * Math.sin(Math.PI * mode * f));
+   if(p.brace){ c.fillStyle = C.mari; c.beginPath(); c.arc(0, 140 - H2 / 2, 8, 0, TAU); c.fill(); }
+   arrow(c, 0, 140 - H2 - 55, 0, 140 - H2 - 6, C.pink, 3 + o.P * 2.5); }},
+
+{id:'springs', g:G2, name:'Springs in parallel and series', f:'parallel k = k₁ + k₂ ·  series 1/k = 1/k₁ + 1/k₂',
+ care:'Supporting side by side is stronger than passing the load down a line.',
+ move:'Bounces on two springs. Side by side it is quick and firm; end to end it is slow and soft.',
+ params:[['k1','Spring k₁',5,50,1,20],['k2','Spring k₂',5,50,1,20],['mode','0 parallel, 1 series',0,1,1,0],['m','Mass',0.5,5,0.1,1]],
+ init(o){ o.x = 60; o.v = 0; o.k = 40; },
+ step(o, dt, p){ o.k = p.mode ? 1 / (1 / p.k1 + 1 / p.k2) : p.k1 + p.k2;
+   sub(dt, 1 / 240, h => { o.v += (-(o.k / p.m) * o.x - 0.08 * o.v) * h; o.x += o.v * h; });
+   if(Math.abs(o.x) < 2 && Math.abs(o.v) < 15) o.x = 60;
+   o.read = `k = ${o.k.toFixed(1)} · ω = √(k/m) = ${Math.sqrt(o.k / p.m).toFixed(2)} rad/s`; },
+ draw(c, o, a, p){ const [w, h] = dims(a.img, 110); const cy = 40 + o.x, top = cy - h / 2;
+   c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(-90, -190); c.lineTo(90, -190); c.stroke();
+   c.strokeStyle = C.blue; c.lineWidth = 3.5;
+   if(p.mode){ const mid = (-190 + top) / 2; spring(c, 0, -190, mid, 6, 14); spring(c, 0, mid, top, 6, 14); c.fillStyle = C.mari; c.beginPath(); c.arc(0, mid, 7, 0, TAU); c.fill(); }
+   else { spring(c, -28, -190, top, 10, 12); spring(c, 28, -190, top, 10, 12); }
+   drawImg(c, a.img, 0, cy, 110); }},
+
+{id:'thermal', g:G2, name:'Thermal expansion', f:'ΔL = α L ΔT',
+ care:'Care means building in room for things to change size.',
+ move:'Warms and grows between two walls, which step back to make room.',
+ params:[['al','α (exaggerated)',0.001,0.01,0.0005,0.004],['dT','Max ΔT (°C)',10,100,1,60]],
+ init(o){ o.T = 0; o.s = 1; },
+ step(o, dt, p){ o.T = p.dT * (0.5 - 0.5 * Math.cos(o.t * 0.8)); o.s = 1 + p.al * o.T; o.read = `ΔL / L = α ΔT = ${(p.al * o.T * 100).toFixed(1)}%`; },
+ draw(c, o, a, p){ ground(c, 140); const [w, h] = dims(a.img, IMG); const half = w * o.s / 2, rest = w / 2 + 12; const wx = Math.max(rest, half + 3); const jx = half + 3 > rest ? rnd(-1.5, 1.5) : 0;
+   c.fillStyle = C.pink; rr(c, -wx - 22 + jx, 140 - h * 1.3, 22, h * 1.3, 6); c.fill(); rr(c, wx + jx, 140 - h * 1.3, 22, h * 1.3, 6); c.fill();
+   drawImg(c, tint(a, C.warm, o.T / 100 * 0.35), 0, 140, IMG, {ax:.5, ay:1, sx:o.s, sy:o.s});
+   c.fillStyle = 'rgba(45,42,50,.08)'; rr(c, -190, -150, 16, 200, 8); c.fill(); const f = o.T / 100; c.fillStyle = C.warm; rr(c, -190, 50 - 200 * f, 16, 200 * f, 8); c.fill(); }},
+
+/* ===== materials ===== */
+{id:'torsion', g:G2, name:'Torsion', f:'τ = T r / J',
+ care:'Twisting strain lands hardest on the outside edge. People at the margins feel it most.',
+ move:'Wrung like laundry: its top turns while its feet stay planted, then it slowly untwists.',
+ params:[['T','Twisting torque',0,3,0.05,1.5],['hol','Hollow (0 solid, 0.9 thin tube)',0,0.9,0.05,0]],
+ init(o){ o.th = 0; o.Jr = 1; },
+ step(o, dt, p){ const Tt = p.T * Math.sin(o.t * 0.8); o.Jr = 1 - Math.pow(p.hol, 4); o.th = clamp(Tt * 1.2 / o.Jr, -4, 4);
+   o.read = `twist ${(o.th * 57.3).toFixed(0)}° · material ${(100 * (1 - p.hol * p.hol)).toFixed(0)}% · stiffness ${(100 * o.Jr).toFixed(0)}%`; },
+ draw(c, o, a, p){ ground(c, 150); const Hc = 250, w = clamp(Hc * a.img.width / a.img.height, 40, 180), top = 150 - Hc, n = 50, sw = a.img.width, sh = a.img.height;
+   for(let i = 0; i < n; i++){ const f0 = i / n, f1 = (i + 1) / n, sx = Math.cos(o.th * (1 - (f0 + f1) / 2)); const sy0 = sh * f0, shh = Math.min(sh - sy0, sh * (f1 - f0) + 0.5);
+     c.save(); c.translate(0, top + Hc * f0); c.scale(Math.abs(sx) < 0.02 ? 0.02 : sx, 1); if(sx < 0) c.globalAlpha = 0.7; c.drawImage(a.img, 0, sy0, sw, shh, -w / 2, 0, w, Hc * (f1 - f0) + 0.7); c.restore(); }
+   if(Math.abs(o.th) > 0.05){ const dir = Math.sign(o.th); c.strokeStyle = C.pink; c.lineWidth = 5; c.beginPath(); c.ellipse(0, top - 14, w * 0.55, 12, 0, dir > 0 ? 0.3 : Math.PI + 0.3, dir > 0 ? Math.PI - 0.3 : TAU - 0.3); c.stroke(); } }},
+
+{id:'poisson', g:G2, name:"Poisson's ratio", f:'ν = −εlateral / εaxial',
+ care:'Pressure in one direction always shows up somewhere else. Squeeze a schedule and the strain bulges sideways.',
+ move:'Stretched tall it grows thin, squashed short it grows wide. Below zero, it widens when stretched.',
+ params:[['nu','Poisson ratio ν',-0.5,0.5,0.01,0.4],['amt','Stretch amount',0.1,0.6,0.01,0.35]],
+ init(o){ o.e = 0; },
+ step(o, dt, p){ o.e = p.amt * Math.sin(o.t * 1.2); o.read = `ν = ${p.nu.toFixed(2)} · length ${(o.e * 100).toFixed(0)}% → width ${(-p.nu * o.e * 100).toFixed(0)}%${p.nu < 0 ? ' · auxetic' : ''}`; },
+ draw(c, o, a, p){ ground(c, 150); const [w, h] = dims(a.img, IMG); const sy = 1 + o.e, sx = 1 - p.nu * o.e;
+   drawImg(c, a.img, 0, 150, IMG, {ax:.5, ay:1, sx, sy}); const top = 150 - h * sy;
+   if(o.e > 0.02) arrow(c, 0, top - 8, 0, top - 30 - o.e * 60, C.pink, 4); else if(o.e < -0.02) arrow(c, 0, top - 30 + o.e * 60, 0, top - 6, C.blue, 4);
+   const hw = w * sx / 2; c.strokeStyle = 'rgba(45,42,50,.25)'; c.setLineDash([4, 6]); c.lineWidth = 2; c.beginPath(); c.moveTo(-w / 2, 160); c.lineTo(-w / 2, 175); c.moveTo(w / 2, 160); c.lineTo(w / 2, 175); c.stroke(); c.setLineDash([]);
+   c.strokeStyle = C.mari; c.lineWidth = 4; c.beginPath(); c.moveTo(-hw, 168); c.lineTo(hw, 168); c.stroke(); }},
+
+{id:'hooke', g:G3, name:"Hooke's law and the yield point", f:'F = kx  (below yield)',
+ care:'Care means knowing where the yield point is, in yourself and in others.',
+ move:'Pulled again and again, it springs back, until one pull leaves it permanently stretched.',
+ params:[['ey','Yield strain',0.05,0.5,0.01,0.2],['g','How much each pull grows',0.02,0.15,0.005,0.06]],
+ init(o){ o.n = 0; o.ep = 0; o.ph = 0; o.app = 0; o.disp = 0; o.el = 0; },
+ step(o, dt, p){ o.ph += dt / 1.5; if(o.ph >= 1){ o.ph = 0; o.n++; if((o.n + 1) * p.g > 0.85){ o.n = 0; o.ep = 0; } }
+   const amp = (o.n + 1) * p.g; o.app = amp * Math.sin(Math.PI * o.ph) ** 2; if(o.app - o.ep > p.ey) o.ep = o.app - p.ey;
+   o.disp = Math.max(o.app, o.ep); o.el = clamp(o.app - o.ep, 0, p.ey);
+   o.read = `stretch ${(o.disp * 100).toFixed(0)}% · permanent ${(o.ep * 100).toFixed(0)}%`; },
+ draw(c, o, a, p){ const [w, h] = dims(a.img, 110); const x0 = -160; c.fillStyle = C.ink; rr(c, x0 - 16, -90, 14, 180, 5); c.fill();
+   drawImg(c, a.img, x0, 0, 110, {ax:0, ay:.5, sx:1 + o.disp}); const xe = x0 + w * (1 + o.disp); hand(c, xe + 14, 0);
+   if(o.app > 0.01) arrow(c, xe + 30, 0, xe + 50 + o.el * 200, 0, C.pink, 3 + o.el * 15);
+   bar(c, -150, 160, 300, 10, o.ep / 0.8, C.mari, 'permanent change'); }},
+
+{id:'fatigue', g:G3, name:'Fatigue', f:'Σ nᵢ / Nᵢ = 1   (Miner’s rule)',
+ care:'No single load was the problem. This is the mathematics of burnout.',
+ move:'Repeats a small task while damage quietly adds up, then collapses mid-motion.',
+ params:[['sa','Load size (share of strength)',0.2,0.95,0.01,0.5],['rate','Cycles per second',1,8,0.5,3]],
+ init(o){ o.n = 0; o.D = 0; o.ph = 0; o.dead = 0; o.N = 1; },
+ step(o, dt, p){ o.N = 8 * Math.pow(1 / p.sa, 4);
+   if(!o.dead){ o.ph += dt * p.rate; while(o.ph >= 1){ o.ph -= 1; o.n++; } o.D = o.n / o.N;
+     if(o.D >= 1){ o.dead = 1e-4; for(let i = 0; i < 20; i++) emit(o, {x:rnd(-40, 40), y:rnd(40, 130), vx:rnd(-120, 120), vy:rnd(-160, -40), g:500, life:1, size:3, color:C.ink}); } }
+   else { o.dead += dt; if(o.dead > 2.6){ this.init(o, p); } }
+   o.read = `Σ n/N = ${o.n} / ${Math.round(o.N)} = ${Math.min(1, o.D).toFixed(2)}`; },
+ draw(c, o, a, p){ ground(c, 140); const img = tint(a, C.red, o.D * o.D * 0.45);
+   if(o.dead){ const k = Math.min(1, o.dead * 1.6); drawImg(c, img, 0, 140, IMG, {ax:.5, ay:1, rot:k * Math.PI / 2 * 0.95}); }
+   else { const b = Math.abs(Math.sin(Math.PI * o.ph)); drawImg(c, img, 0, 140 - 10 * b, IMG, {ax:.5, ay:1, sy:1 - 0.04 * b});
+     const [w, h] = dims(a.img, IMG);
+     if(o.D > 0.55){ c.save(); c.globalAlpha = clamp((o.D - 0.55) / 0.45, 0, 1); c.strokeStyle = C.ink; c.lineWidth = 2.5; c.beginPath();
+       c.moveTo(-w * 0.3, 140 - h * 0.6); c.lineTo(-w * 0.05, 140 - h * 0.5); c.lineTo(-w * 0.12, 140 - h * 0.4); c.lineTo(w * 0.2, 140 - h * 0.33); c.stroke(); c.restore(); } }
+   bar(c, -140, -180, 280, 12, o.D, o.D > 0.8 ? C.red : C.mari, 'damage adding up'); }},
+
+{id:'creep', g:G3, name:'Creep', f:'ε̇ = A σⁿ',
+ care:'Long-term caregiving works like creep. A light load carried for years reshapes the body.',
+ move:'Carries a bag on one shoulder and slowly, almost imperceptibly, tilts.',
+ params:[['s','Load σ',0.2,1,0.01,0.6],['nx','Exponent n',1,6,1,4],['A','Rate A',0.01,0.3,0.01,0.08]],
+ init(o){ o.e = 0; o.done = 0; o.w = 0; o.rate = 0; },
+ step(o, dt, p){ o.rate = p.A * Math.pow(p.s, p.nx);
+   if(!o.done){ o.e += o.rate * dt; if(o.e > 1.1){ o.done = 1; o.w = 0; } } else { o.w += dt; if(o.w > 2) this.init(o, p); }
+   o.read = `ε̇ = ${o.rate.toFixed(4)} per s · ε = ${o.e.toFixed(2)}`; },
+ draw(c, o, a, p){ ground(c, 140); const [w, h] = dims(a.img, IMG); c.save(); c.translate(0, 140); c.rotate(o.e * 0.85); c.scale(1, 1 - o.e * 0.1);
+   c.drawImage(a.img, -w / 2, -h, w, h); c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(w * 0.15, -h * 0.9); c.lineTo(w * 0.42, -h * 0.55); c.stroke();
+   c.fillStyle = C.mari; rr(c, w * 0.3, -h * 0.6, 40, 48, 8); c.fill(); c.stroke(); c.restore(); }},
+
+{id:'tough', g:G3, name:'Toughness', f:'U = ∫ σ dε',
+ care:'Rigid strength shatters. Toughness bends a lot, absorbs and keeps going.',
+ move:'Gets pushed. Small pushes it sways and recovers; pushes bigger than U break it.',
+ params:[['U','Toughness U',0.2,3,0.05,1],['push','Push size',0.2,3,0.05,1.2]],
+ init(o){ o.th = 0; o.v = 0; o.tm = 1.2; o.br = 0; o.E = 0; o.show = 0; },
+ step(o, dt, p){ o.show = Math.max(0, o.show - dt);
+   if(o.br){ o.br += dt; if(o.br > 2.2){ o.br = 0; o.th = 0; o.v = 0; o.tm = 0; } }
+   else { o.tm += dt;
+     if(o.tm > 2.2){ o.tm = 0; o.E = p.push * rnd(0.5, 1.5); o.show = 0.35;
+       if(o.E > p.U){ o.br = 1e-4; for(let i = 0; i < 18; i++) emit(o, {x:rnd(-10, 10), y:rnd(30, 120), vx:rnd(-160, 160), vy:rnd(-200, -50), g:600, life:1, size:3, color:C.mari}); }
+       else o.v += 2.4 * o.E / p.U; }
+     sub(dt, 1 / 240, h => { o.v += (-40 * o.th - 3.2 * o.v) * h; o.th += o.v * h; }); }
+   o.read = `push energy ${o.E.toFixed(2)} vs U = ${p.U.toFixed(2)}${o.br ? ' · broke' : ' · absorbed'}`; },
+ draw(c, o, a, p){ ground(c, 140); const [w, h] = dims(a.img, IMG);
+   if(o.br){ const k = Math.min(1, o.br * 1.4), iw = a.img.width, ih = a.img.height;
+     for(const s of [-1, 1]){ c.save(); c.translate(s * k * 40, 140); c.rotate(s * k * 1.2); c.drawImage(a.img, s < 0 ? 0 : iw / 2, 0, iw / 2, ih, s < 0 ? -w / 2 : 0, -h, w / 2, h); c.restore(); } }
+   else drawImg(c, a.img, 0, 140, IMG, {ax:.5, ay:1, rot:o.th});
+   if(o.show > 0) arrow(c, -195, 60, -w / 2 - 6, 60, C.pink, 6); }},
+
+{id:'hyst', g:G3, name:'Hysteresis', f:'Elost = ∮ σ dε',
+ care:'Materials remember what they carried. So do bodies.',
+ move:'Rises along one path and comes back along another, tracing a loop in the air.',
+ params:[['phi','Lag φ',0,1.5,0.01,0.8],['A','Loop size',40,140,1,110],['sp','Speed',0.3,2,0.05,1]],
+ init(o){ o.ph = 0; o.pts = []; o.x = 0; o.y = 0; },
+ step(o, dt, p){ o.ph += dt * p.sp; o.x = p.A * Math.cos(o.ph); o.y = -p.A * Math.cos(o.ph - p.phi); o.pts.push([o.x, o.y]); if(o.pts.length > 220) o.pts.shift();
+   o.read = `energy kept per loop ∝ π sin φ = ${(Math.PI * Math.sin(p.phi)).toFixed(2)}`; },
+ draw(c, o, a, p){ c.strokeStyle = 'rgba(45,42,50,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-175, 0); c.lineTo(175, 0); c.moveTo(0, -175); c.lineTo(0, 175); c.stroke();
+   txt(c, 'deformation', 140, 16, 12); txt(c, 'load', 10, -168, 12, C.ink, 'left');
+   c.strokeStyle = C.pink; c.lineWidth = 5; c.beginPath(); o.pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+   drawImg(c, a.img, o.x, o.y, 85); }},
+
+{id:'weave', g:G3, name:'Composites and weaving', f:'Ec = Vf·Ef + Vm·Em',
+ care:'Strength comes from interdependence. Woven cloth holds because the threads hold each other.',
+ move:'Weaves over and under the warp threads. More fiber makes the path steadier.',
+ params:[['Vf','Fiber share Vf',0.1,0.9,0.01,0.5],['sp','Speed',20,200,1,80]],
+ init(o){ o.x = -215; o.row = 0; o.y = 0; o.under = false; o.idx = 0; o.Ec = 50; },
+ step(o, dt, p){ o.x += p.sp * dt; if(o.x > 215){ o.x = -215; o.row ^= 1; }
+   o.Ec = p.Vf * 100 + (1 - p.Vf) * 5; const amp = 35 * Math.sqrt(5 / o.Ec); o.y = amp * Math.sin(o.x * 0.06) + (o.row ? 35 : -35);
+   o.idx = Math.round((o.x + 175) / 50); o.under = ((o.idx + o.row) % 2) === 1;
+   o.read = `Ec = ${p.Vf.toFixed(2)}·100 + ${(1 - p.Vf).toFixed(2)}·5 = ${o.Ec.toFixed(1)}`; },
+ draw(c, o, a, p){ const cols = [C.pink, C.green, C.blue, C.mari];
+   const thr = i => { const x = -175 + 50 * i; c.strokeStyle = cols[i % 4]; c.lineWidth = 10; c.beginPath(); c.moveTo(x, -195); c.lineTo(x, 195); c.stroke(); };
+   c.strokeStyle = 'rgba(45,42,50,.15)'; c.lineWidth = 6; for(const yy of [-35, 35]){ c.beginPath(); c.moveTo(-200, yy); c.lineTo(200, yy); c.stroke(); }
+   for(let i = 0; i < 8; i++) thr(i);
+   drawImg(c, a.img, o.x, o.y, 90, {alpha:o.under ? 0.8 : 1, sx:o.under ? 0.9 : 1, sy:o.under ? 0.9 : 1});
+   if(o.under && o.idx >= 0 && o.idx < 8) thr(o.idx); }},
+
+/* ===== dynamics ===== */
+{id:'newton', g:G4, name:"Newton's second law", f:'F = m a',
+ care:'Changing direction takes force in proportion to what someone carries.',
+ move:'Gets the same push again and again. The more it carries, the less each push moves it.',
+ params:[['F','Push force (N)',10,100,1,50],['m','Mass (body + boxes)',1,5,1,1]],
+ init(o){ o.x = -150; o.v = 0; o.tm = 0; },
+ step(o, dt, p){ o.tm += dt; if(o.tm > 2.6){ o.tm = 0; o.x = -150; o.v = 0; }
+   if(o.tm < 0.3) o.v += p.F / p.m * 20 * dt; else o.v = Math.max(0, o.v - 250 * dt); o.x += o.v * dt;
+   o.read = `a = F / m = ${p.F} / ${p.m} = ${(p.F / p.m).toFixed(1)} m/s²`; },
+ draw(c, o, a, p){ ground(c, 140); const [w, h] = dims(a.img, 110); drawImg(c, a.img, o.x, 140, 110, {ax:.5, ay:1});
+   c.fillStyle = C.mari; c.strokeStyle = C.ink; c.lineWidth = 2.5; for(let i = 0; i < p.m - 1; i++){ rr(c, o.x - 24, 140 - h - 26 - i * 26, 48, 24, 5); c.fill(); c.stroke(); }
+   if(o.tm < 0.3) arrow(c, o.x - w / 2 - 60, 100, o.x - w / 2 - 6, 100, C.pink, 3 + p.F / 12); }},
+
+{id:'impulse', g:G4, name:'Impulse', f:'F Δt = m Δv',
+ care:'Catching an egg means moving your hands with it. Patience literally reduces force.',
+ move:'Falls and is caught. A longer catch means a gentler landing.',
+ params:[['dt','Catch time Δt (s)',0.02,0.6,0.01,0.3],['m','Mass (kg)',0.5,5,0.1,1]],
+ init(o){ o.y = -190; o.v = 0; o.ph = 0; o.tc = 0; o.r = 0; o.F = 0; o.sq = 0; o.vc = 0; },
+ step(o, dt, p){ const g = 600, cy = -30;
+   if(o.ph === 0){ o.v += g * dt; o.y += o.v * dt; if(o.y >= cy){ o.ph = 1; o.vc = o.v; o.tc = 0; o.F = p.m * (o.vc / 100) / p.dt; } }
+   else if(o.ph === 1){ o.tc += dt; o.v = Math.max(0, o.vc * (1 - o.tc / p.dt)); o.y += o.v * dt; o.sq = clamp(o.F / 260, 0, 0.45) * (1 - clamp(o.tc / p.dt, 0, 1)); if(o.tc >= p.dt){ o.ph = 2; o.r = 0; o.sq = 0; } }
+   else { o.r += dt; if(o.r > 1.2) this.init(o, p); }
+   o.read = `F = mΔv / Δt = ${p.m} × ${(o.vc / 100).toFixed(1)} / ${p.dt} = ${o.F.toFixed(0)} N`; },
+ draw(c, o, a, p){ const [w, h] = dims(a.img, 110); const by = (o.ph === 0 ? -30 : o.y) + h / 2;
+   hand(c, -w * 0.38, by + 6); hand(c, w * 0.38, by + 6); drawImg(c, a.img, 0, o.y, 110, {sx:1 + o.sq * 0.5, sy:1 - o.sq});
+   if(o.ph > 0) txt(c, `${o.F.toFixed(0)} N`, 0, 178, 30, C.ink, 'center', '800'); }},
+
+{id:'damp', g:G4, name:'Damping', f:'mẍ + cẋ + kx = 0,   ζ = c / 2√(mk)',
+ care:'Three styles of care: overreacting, smothering, and calm return.',
+ move:'Gets nudged. Below ζ = 1 it bobs, above it crawls back, at ζ = 1 it settles at once.',
+ params:[['z','Damping ratio ζ',0,2,0.01,0.3],['wn','Natural frequency ωₙ',2,10,0.1,6]],
+ init(o){ o.x = 0; o.v = 0; o.tm = 2.8; o.tr = []; },
+ step(o, dt, p){ o.tm += dt; if(o.tm > 3.2){ o.tm = 0; o.v = -110 * p.wn; }
+   sub(dt, 1 / 480, h => { const acc = -2 * p.z * p.wn * o.v - p.wn * p.wn * o.x; o.v += acc * h; o.x += o.v * h; });
+   pushTrace(o, o.x, 240);
+   o.read = `ζ = ${p.z.toFixed(2)} · ${p.z < 0.98 ? 'underdamped, bounces' : p.z <= 1.02 ? 'critically damped, calm return' : 'overdamped, slow return'}`; },
+ draw(c, o, a, p){ c.setLineDash([6, 6]); c.strokeStyle = 'rgba(45,42,50,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-180, -30); c.lineTo(180, -30); c.stroke(); c.setLineDash([]);
+   drawImg(c, a.img, 0, -30 + clamp(o.x, -140, 140), 110); drawTrace(c, o.tr, -180, 125, 360, 65, -115, 115, C.blue, 240); }},
+
+{id:'reson', g:G4, name:'Resonance', f:'ωₙ = √(k/m)',
+ care:'Attunement is finding someone’s rhythm. It can amplify care, or amplify harm.',
+ move:'Driven by a rhythm below. Near its own natural rhythm, the sway grows huge.',
+ params:[['r','Drive ÷ natural frequency',0.2,2,0.01,0.95],['z','Damping ζ',0.01,0.3,0.005,0.05]],
+ init(o){ o.x = 0; o.v = 0; o.tr = []; o.flash = 0; o.ph = 0; },
+ step(o, dt, p){ const wn = 4, F0 = wn * wn * 4;
+   sub(dt, 1 / 480, h => { o.ph += h * p.r * wn; const acc = F0 * Math.cos(o.ph) - 2 * p.z * wn * o.v - wn * wn * o.x; o.v += acc * h; o.x += o.v * h; });
+   o.flash = Math.max(0, o.flash - dt); if(Math.abs(o.x) > 165){ o.x = 0; o.v = 0; o.flash = 1.2; }
+   pushTrace(o, o.x, 240); const amp = 4 / Math.sqrt((1 - p.r * p.r) ** 2 + (2 * p.z * p.r) ** 2);
+   o.read = `steady sway ≈ ${amp.toFixed(0)} units${o.flash > 0 ? ' · runaway, reset' : ''}`; },
+ draw(c, o, a, p){ const dx = 20 * Math.cos(o.ph); c.fillStyle = C.mari; rr(c, dx - 30, 95, 60, 14, 6); c.fill();
+   drawImg(c, a.img, o.x * 0.9, -15, 110, {rot:o.x / 320}); drawTrace(c, o.tr, -180, 130, 360, 55, -170, 170, C.pink, 240);
+   if(o.flash > 0) txt(c, 'runaway!', 0, -175, 26, C.red, 'center', '800'); }},
+
+{id:'pend', g:G4, name:'Pendulum', f:'T = 2π √(L/g)',
+ care:'Rocking a baby is pendulum physics. The rhythm is set by length, not by weight.',
+ move:'Rocks side to side. Lengthen it and it slows down.',
+ params:[['L','Length L (m)',0.3,3,0.05,1],['th0','Starting angle',0.1,1.4,0.01,0.6,1]],
+ init(o, p){ o.th = p.th0; o.w = 0; },
+ step(o, dt, p){ sub(dt, 1 / 480, h => { o.w += -(9.81 / p.L) * Math.sin(o.th) * h; o.th += o.w * h; });
+   o.read = `T = 2π√(L/g) = ${(TAU * Math.sqrt(p.L / 9.81)).toFixed(2)} s`; },
+ draw(c, o, a, p){ const len = 40 + p.L * 45, px = 0, py = -180; const bx = px + Math.sin(o.th) * len, by = py + Math.cos(o.th) * len;
+   c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+   c.fillStyle = C.ink; c.beginPath(); c.arc(px, py, 6, 0, TAU); c.fill();
+   drawImg(c, a.img, bx, by, 100, {ax:.5, ay:0, rot:-o.th}); }},
+
+{id:'angmom', g:G4, name:'Angular momentum', f:'L = Iω,   I = Σmr²',
+ care:'Holding something close changes the motion of the whole system.',
+ move:'Circles slowly far out, then spins faster as it pulls in close.',
+ params:[['Lm','Angular momentum L',1,10,0.1,4],['sp','In and out speed',0.2,1.5,0.05,0.5]],
+ init(o){ o.ph = 0; o.ang = 0; o.r = 140; o.w = 0; },
+ step(o, dt, p){ o.ph += dt * p.sp; o.r = 40 + 100 * (0.5 + 0.5 * Math.cos(o.ph)); const I = o.r * o.r / 4000; o.w = clamp(p.Lm / I, 0, 16); o.ang += o.w * dt;
+   if(Math.random() < dt * 30) emit(o, {x:o.r * Math.cos(o.ang), y:o.r * Math.sin(o.ang), life:.6, size:3, color:C.blue});
+   o.read = `I = ${I.toFixed(2)} · ω = L / I = ${o.w.toFixed(2)} rad/s`; },
+ draw(c, o, a, p){ c.setLineDash([5, 7]); c.strokeStyle = 'rgba(45,42,50,.3)'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, o.r, 0, TAU); c.stroke(); c.setLineDash([]);
+   c.fillStyle = C.mari; c.beginPath(); c.arc(0, 0, 8, 0, TAU); c.fill();
+   drawImg(c, a.img, o.r * Math.cos(o.ang), o.r * Math.sin(o.ang), 80, {rot:o.ang + Math.PI / 2}); }},
+
+{id:'pid', g:G4, name:'Feedback control (PID)', f:'u = Kp·e + Ki·∫e dt + Kd·de/dt',
+ care:'Attentive care responds now, remembers the past and anticipates.',
+ move:'Follows a moving target. Try Kp alone, then add memory (Ki) and anticipation (Kd).',
+ params:[['Kp','Kp, present',0,60,0.5,20],['Ki','Ki, past',0,20,0.1,2],['Kd','Kd, anticipating',0,15,0.1,6],['mode','Target: 0 jumps, 1 wanders',0,1,1,0]],
+ init(o){ o.x = 0; o.v = 0; o.I = 0; o.tg = 0; o.tm = 2; o.tr = []; },
+ step(o, dt, p){ if(p.mode) o.tg = 130 * Math.sin(o.t * 0.7) * Math.cos(o.t * 0.31); else { o.tm += dt; if(o.tm > 2.6){ o.tm = 0; o.tg = rnd(-140, 140); } }
+   sub(dt, 1 / 240, h => { const e = o.tg - o.x; o.I = clamp(o.I + e * h, -300, 300); const u = p.Kp * e + p.Ki * o.I - p.Kd * o.v; o.v += (u - 0.3 * o.v) * h; o.x += o.v * h;
+     if(Math.abs(o.x) > 190){ o.x = Math.sign(o.x) * 190; o.v = 0; } });
+   pushTrace(o, o.tg - o.x, 240); o.read = `error e = ${(o.tg - o.x).toFixed(0)}`; },
+ draw(c, o, a, p){ c.strokeStyle = 'rgba(45,42,50,.3)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-195, 70); c.lineTo(195, 70); c.stroke();
+   c.strokeStyle = C.mari; c.lineWidth = 5; c.beginPath(); c.arc(o.tg, 70, 14, 0, TAU); c.stroke();
+   c.setLineDash([6, 6]); c.lineWidth = 2; c.beginPath(); c.moveTo(o.tg, -160); c.lineTo(o.tg, 56); c.stroke(); c.setLineDash([]);
+   drawImg(c, a.img, o.x, 70, 110, {ax:.5, ay:1}); drawTrace(c, o.tr, -180, 120, 360, 60, -200, 200, C.green, 240); }},
+
+{id:'energy', g:G4, name:'Conservation of energy', f:'m g h = ½ m v²',
+ care:'Care is often a transfer, not a loss. The energy held in waiting becomes the energy of action.',
+ move:'Rolls back and forth in a valley, slowing at each high point and rushing through the bottom.',
+ params:[['h0','Starting height',0.3,1,0.01,0.9,1],['loss','Friction loss',0,0.3,0.005,0.02]],
+ init(o, p){ o.x = -170 * Math.sqrt(p.h0); o.v = 0; o.E0 = p.h0; },
+ step(o, dt, p){ const w = 1.9; sub(dt, 1 / 240, h => { o.v += (-w * w * o.x - p.loss * 4 * o.v) * h; o.x += o.v * h; });
+   o.PE = (o.x / 170) ** 2; o.E = o.PE + (o.v / w / 170) ** 2; o.KE = Math.max(0, o.E - o.PE); if(o.E < 0.03) this.init(o, p);
+   o.read = `height energy ${(o.PE * 100).toFixed(0)} + motion energy ${(o.KE * 100).toFixed(0)} = ${(o.E * 100).toFixed(0)}`; },
+ draw(c, o, a, p){ const yb = x => 140 - 190 * (x / 170) ** 2; c.strokeStyle = 'rgba(45,42,50,.35)'; c.lineWidth = 4; c.beginPath(); for(let x = -195; x <= 195; x += 5) x === -195 ? c.moveTo(x, yb(x)) : c.lineTo(x, yb(x)); c.stroke();
+   const sl = Math.atan(-380 * o.x / (170 * 170)); drawImg(c, a.img, o.x, yb(o.x), 95, {ax:.5, ay:1, rot:sl});
+   bar(c, -170, -185, 150, 12, o.PE, C.blue, 'height'); bar(c, 20, -185, 150, 12, o.KE, C.pink, 'motion'); }},
+
+{id:'momentum', g:G4, name:'Conservation of momentum', f:'m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′',
+ care:'Momentum is passed on, not created. Who absorbs the hit?',
+ move:'One bot slides into another and stops, and the second one carries the motion away.',
+ params:[['r','Mass of second ÷ first',0.3,3,0.05,1],['e','Bounciness e',0,1,0.01,1]],
+ init(o){ o.x1 = -170; o.v1 = 220; o.x2 = 10; o.v2 = 0; o.hit = false; o.tm = 0; },
+ step(o, dt, p){ const s2 = Math.cbrt(p.r), gap = 90 * (1 + s2) / 2 * 0.75; o.tm += dt;
+   if(!o.hit && o.x2 - o.x1 <= gap){ o.hit = true; const m1 = 1, m2 = p.r, v = o.v1; o.v1 = (m1 - p.e * m2) / (m1 + m2) * v; o.v2 = (1 + p.e) * m1 / (m1 + m2) * v;
+     for(let i = 0; i < 14; i++) emit(o, {x:(o.x1 + o.x2) / 2, y:rnd(60, 120), vx:rnd(-120, 120), vy:rnd(-140, -20), g:400, life:.7, size:3, color:C.mari}); }
+   if(o.hit && p.e < 0.02 && o.x2 - o.x1 < gap) o.x1 = o.x2 - gap;
+   o.x1 += o.v1 * dt; o.x2 += o.v2 * dt; if(o.tm > 4.5 || o.x1 > 260) this.init(o, p);
+   o.read = `before ${(220).toFixed(0)} = after ${(o.hit ? o.v1 + p.r * o.v2 : 220).toFixed(0)} · v₁′ ${o.hit ? o.v1.toFixed(0) : 220}, v₂′ ${o.v2.toFixed(0)}`; },
+ draw(c, o, a, p){ ground(c, 140); const s2 = Math.cbrt(p.r); drawImg(c, a.img, o.x1, 140, 90, {ax:.5, ay:1}); drawImg(c, a.img, o.x2, 140, 90 * s2, {ax:.5, ay:1}); }},
+
+{id:'centri', g:G4, name:'Centripetal force', f:'F = m v² / r',
+ care:'Staying in orbit takes a constant pull toward the center. Let go, and things fly off.',
+ move:'Swung in a circle on a rope. When the rope is let go, it flies off in a straight line.',
+ params:[['w','Spin speed (rad/s)',1,6,0.1,3],['r','Rope length',60,150,1,110],['rel','Let go after (s)',2,10,0.5,5]],
+ init(o){ o.ang = 0; o.st = 0; o.tm = 0; o.x = 0; o.y = 0; o.vx = 0; o.vy = 0; },
+ step(o, dt, p){ o.tm += dt;
+   if(!o.st){ o.ang += p.w * dt; o.x = p.r * Math.cos(o.ang); o.y = p.r * Math.sin(o.ang); if(o.tm > p.rel){ o.st = 1; o.vx = -p.r * p.w * Math.sin(o.ang); o.vy = p.r * p.w * Math.cos(o.ang); o.sx = o.x; o.sy = o.y; } }
+   else { o.x += o.vx * dt; o.y += o.vy * dt; o.ang += p.w * dt; if(Math.abs(o.x) > 280 || Math.abs(o.y) > 280) this.init(o, p); }
+   o.read = o.st ? 'let go: flies off in a straight line' : `F = m v² / r = ${(p.w * p.w * p.r / 100).toFixed(1)} per kg`; },
+ draw(c, o, a, p){ hand(c, 0, 0); if(!o.st){ c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(o.x, o.y); c.stroke(); arrow(c, o.x * 0.75, o.y * 0.75, o.x * 0.35, o.y * 0.35, C.pink, 3 + p.w); }
+   else { c.setLineDash([5, 7]); c.strokeStyle = 'rgba(45,42,50,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(o.sx, o.sy); c.lineTo(o.x, o.y); c.stroke(); c.setLineDash([]); }
+   drawImg(c, a.img, o.x, o.y, 80, {rot:o.ang + Math.PI / 2}); }},
+
+{id:'proj', g:G4, name:'Projectile motion', f:'y = v₀t sinθ − ½gt²',
+ care:'Every launch needs a landing. Catching is the other half of the throw.',
+ move:'Tossed from one pair of hands, it arcs through the air and is caught by another.',
+ params:[['v0','Launch speed (m/s)',5,15,0.1,10],['ang','Launch angle (°)',15,75,1,50]],
+ init(o){ o.tt = 0; o.w = 0; o.pts = []; },
+ step(o, dt, p){ const S = 14, g = 9.81, th = p.ang * Math.PI / 180; const T = 2 * p.v0 * Math.sin(th) / g; o.R = p.v0 * p.v0 * Math.sin(2 * th) / g;
+   if(o.tt < T){ o.tt = Math.min(T, o.tt + dt); o.x = -170 + p.v0 * Math.cos(th) * o.tt * S; o.y = 120 - (p.v0 * Math.sin(th) * o.tt - 0.5 * g * o.tt * o.tt) * S; o.pts.push([o.x, o.y]); }
+   else { o.w += dt; if(o.w > 0.9) this.init(o, p); }
+   o.lx = -170 + o.R * S; o.read = `range = v₀² sin2θ / g = ${o.R.toFixed(1)} m`; },
+ draw(c, o, a, p){ ground(c, 150); hand(c, -170, 132); hand(c, o.lx ?? 0, 132);
+   c.setLineDash([4, 6]); c.strokeStyle = 'rgba(45,42,50,.3)'; c.lineWidth = 2; c.beginPath(); o.pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); c.setLineDash([]);
+   drawImg(c, a.img, o.x ?? -170, (o.y ?? 120) - 30, 75, {rot:o.tt * 4}); }},
+
+/* ===== machines ===== */
+{id:'lever', g:G5, name:'Lever', f:'F₁d₁ = F₂d₂',
+ care:'The fulcrum does no visible work, yet nothing lifts without it.',
+ move:'Rides one end of a seesaw while a push on the other end lifts it.',
+ params:[['F1','Effort F₁ (N)',5,100,1,45],['f','Fulcrum position',0.15,0.85,0.01,0.6],['W','Load F₂ (N)',10,100,1,50]],
+ init(o){ o.th = 0; o.Fe = 0; o.d1 = 0; o.d2 = 0; },
+ step(o, dt, p){ const L = 320; o.d2 = p.f * L; o.d1 = (1 - p.f) * L; o.Fe = p.F1 * (0.5 - 0.5 * Math.cos(o.t * 1.1));
+   const net = o.Fe * o.d1 - p.W * o.d2; const tg = clamp(net / (p.W * o.d2 + p.F1 * o.d1 + 1) * 1.2, -0.3, 0.3); o.th += (tg - o.th) * Math.min(1, dt * 5);
+   o.read = `F₁d₁ = ${(o.Fe * o.d1 / 100).toFixed(0)} vs F₂d₂ = ${(p.W * o.d2 / 100).toFixed(0)} N·m`; },
+ draw(c, o, a, p){ ground(c, 150); const px = -160 + p.f * 320;
+   c.fillStyle = C.green; c.beginPath(); c.moveTo(px, 112); c.lineTo(px - 24, 150); c.lineTo(px + 24, 150); c.closePath(); c.fill();
+   c.save(); c.translate(px, 106); c.rotate(o.th); c.fillStyle = C.mari; rr(c, -o.d2, -7, o.d1 + o.d2, 14, 6); c.fill();
+   drawImg(c, a.img, -o.d2 + 50, -7, 95, {ax:.5, ay:1}); arrow(c, o.d1 - 14, -7 - 30 - o.Fe * 0.9, o.d1 - 14, -9, C.pink, 3 + o.Fe / 12); c.restore(); }},
+
+{id:'pulley', g:G5, name:'Pulley and block and tackle', f:'F = W / n',
+ care:'Many strands make light work. Each extra strand shares the weight, though the work takes longer.',
+ move:'Hoisted on a block and tackle. More strands mean a gentler pull for longer.',
+ params:[['n','Supporting strands',1,6,1,4],['W','Load W (N)',20,200,1,100]],
+ init(o){ o.ph = 0; o.L = 0; },
+ step(o, dt, p){ o.ph += dt * 0.6; o.L = 60 * (0.5 - 0.5 * Math.cos(o.ph)); o.read = `F = W / n = ${p.W} / ${p.n} = ${(p.W / p.n).toFixed(0)} N · rope pulled ${p.n}× the lift`; },
+ draw(c, o, a, p){ c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(-120, -190); c.lineTo(120, -190); c.stroke();
+   const by = 10 - o.L; c.strokeStyle = C.pink; c.lineWidth = 3;
+   for(let i = 0; i < p.n; i++){ const x = p.n === 1 ? 0 : -24 + 48 * i / (p.n - 1); c.beginPath(); c.moveTo(x, -160); c.lineTo(x, by); c.stroke(); }
+   const hy = clamp(-60 + p.n * o.L * 0.9, -60, 175); c.beginPath(); c.moveTo(34, -160); c.lineTo(110, -160); c.lineTo(110, hy); c.stroke(); hand(c, 110, hy + 8);
+   c.fillStyle = '#D9CFC2'; c.strokeStyle = C.ink; c.lineWidth = 2.5; rr(c, -36, -178, 72, 28, 10); c.fill(); c.stroke(); rr(c, -32, by - 6, 64, 24, 9); c.fill(); c.stroke();
+   arrow(c, 136, hy - 30, 136, hy + 10, C.mari, 2 + 30 / p.n);
+   drawImg(c, a.img, 0, by + 18, 100, {ax:.5, ay:0}); }},
+
+{id:'fric', g:G5, name:'Friction', f:'Ff = μN',
+ care:'Without friction, nothing stays put. Care is the grip that keeps things from sliding away.',
+ move:'Gets a push. With friction it slides and stops; without it, it flails and slips off the edge.',
+ params:[['mu','Friction μ',0,1,0.01,0.3],['v0','Push speed',100,700,10,330]],
+ init(o, p){ o.x = -170; o.v = p.v0; o.st = 0; o.w = 0; o.y = 0; o.vy = 0; o.rot = 0; },
+ step(o, dt, p){ const g = 600;
+   if(o.st === 0){ o.v = Math.max(0, o.v - p.mu * g * dt); o.x += o.v * dt; o.rot = p.mu < 0.15 ? 0.3 * Math.sin(o.t * 13) * (1 - p.mu / 0.15) : 0;
+     if(p.mu > 0 && o.v > 0 && Math.random() < dt * p.mu * o.v / 8) emit(o, {x:o.x - 20, y:136, vx:-rnd(20, 60), vy:-rnd(10, 40), life:.6, size:rnd(2, 4), color:'#C9B79C'});
+     if(o.v <= 0){ o.st = 1; o.rot = 0; } if(o.x > 185) o.st = 2; }
+   else if(o.st === 1){ o.w += dt; if(o.w > 1.2) this.init(o, p); }
+   else { o.vy += g * dt; o.y += o.vy * dt; o.x += o.v * dt; o.rot += dt * 3; if(o.y > 330) this.init(o, p); }
+   o.read = `Ff = μN · stops after ${p.mu > 0 ? (p.v0 * p.v0 / (2 * p.mu * g) / 100).toFixed(1) + ' m' : 'never'}`; },
+ draw(c, o, a, p){ c.strokeStyle = 'rgba(45,42,50,.4)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-200, 140); c.lineTo(185, 140); c.lineTo(185, 210); c.stroke();
+   drawImg(c, a.img, o.x, 140 + o.y, 100, {ax:.5, ay:1, rot:o.rot}); }},
+
+{id:'capstan', g:G5, name:'Capstan equation', f:'Tload = Thold · e^(μθ)',
+ care:'Many small wraps hold more than one strong grip. An equation for relationships and looms.',
+ move:'Slides down until the rope wraps enough times, then a light hold keeps it safe.',
+ params:[['mu','Friction μ',0.05,0.5,0.01,0.25],['Th','Hold tension (N)',1,20,0.5,5],['load','Load (N)',20,600,5,200]],
+ init(o){ o.wr = 0; o.y = 0; o.hold = 0; o.cap = 0; },
+ step(o, dt, p){ o.wr = Math.min(5, o.wr + dt * 0.55); o.cap = p.Th * Math.exp(p.mu * TAU * o.wr);
+   if(o.cap < p.load){ o.y += 120 * (1 - o.cap / p.load) * dt; o.hold = 0; } else o.hold += dt;
+   if(o.y > 170 || o.hold > 2.5) this.init(o, p);
+   o.read = `holds ${p.Th} × e^(${p.mu}·${(TAU * o.wr).toFixed(1)}) = ${o.cap.toFixed(0)} N of ${p.load} N`; },
+ draw(c, o, a, p){ const px = -20, py = -110, r = 36; c.fillStyle = '#D9CFC2'; c.beginPath(); c.arc(px, py, r, 0, TAU); c.fill();
+   c.strokeStyle = C.pink; c.lineWidth = 6; const n = Math.floor(o.wr);
+   for(let i = 0; i < n; i++){ const off = (i - 2) * 8; c.beginPath(); c.moveTo(px - r + 3, py + off - 10); c.lineTo(px + r - 3, py + off + 10); c.stroke(); }
+   c.beginPath(); c.moveTo(px - r, py); c.lineTo(-175, py); c.stroke(); hand(c, -178, py);
+   c.beginPath(); c.moveTo(px + r, py); c.lineTo(px + r, -20 + o.y); c.stroke();
+   drawImg(c, a.img, px + r, -20 + o.y, 110, {ax:.5, ay:0}); txt(c, `${n} wraps`, px, py - r - 16, 13); }},
+
+{id:'gears', g:G5, name:'Gear ratio', f:'ωout / ωin = Nin / Nout',
+ care:'Slowing down can mean gaining strength.',
+ move:'Turns slowly and strongly on a big gear, driven by a small fast one.',
+ params:[['Ni','Input teeth',8,40,1,12],['No','Output teeth',8,60,1,36],['wi','Input speed (rad/s)',0.5,6,0.1,2]],
+ init(o){ o.ti = 0; o.wo = 0; },
+ step(o, dt, p){ o.ti += p.wi * dt; o.wo = p.wi * p.Ni / p.No; o.read = `ωout = ${p.wi.toFixed(1)} × ${p.Ni}/${p.No} = ${o.wo.toFixed(2)} rad/s · force × ${(p.No / p.Ni).toFixed(1)}`; },
+ draw(c, o, a, p){ const m = Math.min(5.5, 370 / (p.Ni + p.No + 4)); const r1 = p.Ni * m / 2, r2 = p.No * m / 2; const x1 = -r2, x2 = r1;
+   const to = Math.PI - Math.PI / p.No - o.ti * p.Ni / p.No;
+   gear(c, x1, 0, r1, p.Ni, o.ti, C.blue, m); gear(c, x2, 0, r2, p.No, to, C.green, m);
+   c.save(); c.translate(x1, 0); c.rotate(o.ti); c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(r1 * 0.7, 0); c.stroke(); c.restore();
+   drawImg(c, a.img, x2, 0, Math.min(r2 * 1.3, 130), {rot:to}); }},
+
+{id:'power', g:G5, name:'Power and torque', f:'P = τ ω',
+ care:'The same energy can arrive as a slow, strong hold or a quick, light touch.',
+ move:'Turns a crank: heavy and slow, or light and quick, at the same power.',
+ params:[['P','Power P',5,50,1,20],['tau','Torque τ',1,20,0.5,6]],
+ init(o){ o.ang = 0; },
+ step(o, dt, p){ o.w = p.P / p.tau; o.ang += Math.min(o.w, 20) * dt; o.read = `ω = P / τ = ${p.P} / ${p.tau} = ${o.w.toFixed(1)} rad/s`; },
+ draw(c, o, a, p){ const cx = 0, cy = 0, R = 120; c.fillStyle = '#F3EEE6'; c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill(); c.stroke();
+   const hx = Math.cos(o.ang) * R * 0.8, hy = Math.sin(o.ang) * R * 0.8; c.lineWidth = 8; c.strokeStyle = C.mari; c.beginPath(); c.moveTo(cx, cy); c.lineTo(hx, hy); c.stroke();
+   c.strokeStyle = C.pink; c.lineWidth = 2 + p.tau * 0.6; c.beginPath(); c.arc(cx, cy, R + 16, o.ang - 0.9, o.ang - 0.1); c.stroke();
+   drawImg(c, a.img, hx, hy, 80, {rot:o.ang + Math.PI / 2}); }},
+
+{id:'redund', g:G5, name:'Redundancy', f:'R = 1 − Π(1 − Rᵢ)',
+ care:'A web of care is more reliable than one caregiver.',
+ move:'Hangs from several supports that fail one by one, until the last one goes.',
+ params:[['n','Supports',1,6,1,4,1],['lam','Failure rate λ (per s)',0.05,1,0.01,0.25]],
+ ax(i, n){ return n === 1 ? 0 : -120 + 240 * i / (n - 1); },
+ init(o, p){ o.c = 0; o.f = []; for(let i = 0; i < p.n; i++) o.f.push(-Math.log(1 - Math.random()) / p.lam); o.fall = 0; o.y = 0; o.vy = 0; o.rot = 0; o.R = 1; },
+ step(o, dt, p){ if(o.f.length !== p.n) this.init(o, p); const prev = o.c; o.c += dt;
+   o.f.forEach((t, i) => { if(t > prev && t <= o.c){ const x = this.ax(i, p.n); for(let k = 0; k < 8; k++) emit(o, {x:x * 0.6, y:-70, vx:rnd(-80, 80), vy:rnd(-80, 20), g:300, life:.6, size:2.5, color:C.pink}); } });
+   const alive = o.f.filter(t => t > o.c).length;
+   if(!alive){ o.fall += dt; o.vy += 600 * dt; o.y += o.vy * dt; if(o.fall > 1.6) this.init(o, p); }
+   let sx = 0, cnt = 0; o.f.forEach((t, i) => { if(t > o.c){ sx += this.ax(i, p.n); cnt++; } }); const tr = cnt ? -sx / cnt / 400 : 0; o.rot += (tr - o.rot) * Math.min(1, dt * 3);
+   o.R = 1 - Math.pow(1 - Math.exp(-p.lam * o.c), p.n);
+   o.read = `${alive} of ${p.n} holding · R = 1 − (1 − e^(−λt))ⁿ = ${o.R.toFixed(2)}`; },
+ draw(c, o, a, p){ c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(-170, -190); c.lineTo(170, -190); c.stroke();
+   const [w, h] = dims(a.img, IMG); const cy = 20 + o.y, top = cy - h / 2;
+   o.f.forEach((t, i) => { const x = this.ax(i, p.n); const bx = x / 120 * w * 0.4;
+     if(t > o.c){ c.strokeStyle = C.ink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, -190); c.lineTo(bx, top + 4); c.stroke(); }
+     else { c.strokeStyle = C.pink; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, -190); c.quadraticCurveTo(x + 10, -170, x - 4, -150); c.stroke(); } });
+   drawImg(c, a.img, 0, cy, IMG, {rot:o.rot}); }},
+
+{id:'cog', g:G5, name:'Center of gravity', f:'x̄ = Σ mᵢxᵢ / Σ mᵢ',
+ care:'Aprons, slings and carrier bags are center of gravity designs.',
+ move:'Moves a bag from hand to hip to back to front, leaning to stay balanced.',
+ params:[['ratio','Bag weight ÷ body weight',0.1,1,0.01,0.4],['hold','Seconds per position',0.8,4,0.1,2]],
+ P:[{n:'hand', x:80, y:0.45}, {n:'hip', x:48, y:0.5}, {n:'back', x:-52, y:0.72}, {n:'front', x:44, y:0.72}],
+ init(o){ o.ph = 0; o.th = 0; o.bx = 80; o.by = 0.45; o.name = 'hand'; },
+ step(o, dt, p){ o.ph += dt / p.hold; const P = this.P; const i = Math.floor(o.ph) % 4, j = (i + 1) % 4, f = o.ph % 1; const k = f < 0.7 ? 0 : ease((f - 0.7) / 0.3);
+   o.bx = lerp(P[i].x, P[j].x, k); o.by = lerp(P[i].y, P[j].y, k); o.name = k < 0.5 ? P[i].n : P[j].n;
+   const tg = clamp(-Math.atan2(p.ratio * o.bx, 70 * (1 + p.ratio)), -0.5, 0.5); o.th += (tg - o.th) * Math.min(1, dt * 4);
+   o.read = `bag at ${o.name} · x̄ shift ${(p.ratio * o.bx / (1 + p.ratio)).toFixed(0)} before leaning`; },
+ draw(c, o, a, p){ ground(c, 150); const [w, h] = dims(a.img, 140); const bx = o.bx * w / 110, by = -o.by * h; const br = 14 + p.ratio * 16;
+   c.save(); c.translate(0, 150); c.rotate(o.th); c.drawImage(a.img, -w / 2, -h, w, h);
+   c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -h * 0.82); c.lineTo(bx, by - br); c.stroke();
+   c.fillStyle = C.mari; c.beginPath(); c.arc(bx, by, br, 0, TAU); c.fill(); c.stroke();
+   const gx = (p.ratio * bx) / (1 + p.ratio), gy = (-0.5 * h + p.ratio * by) / (1 + p.ratio);
+   c.fillStyle = C.pink; c.beginPath(); c.arc(gx, gy, 7, 0, TAU); c.fill(); c.restore();
+   const wx = gx * Math.cos(o.th) - gy * Math.sin(o.th), wy = 150 + gx * Math.sin(o.th) + gy * Math.cos(o.th);
+   c.setLineDash([5, 5]); c.strokeStyle = C.pink; c.lineWidth = 2; c.beginPath(); c.moveTo(wx, wy); c.lineTo(wx, 150); c.stroke(); c.setLineDash([]); }},
+
+{id:'bound', g:G5, name:'Boundary conditions', f:'EI y⁗ = q,   y(0) = 0,  y′(0) = 0',
+ care:'Boundaries are what make a solution possible. Firmness is part of care.',
+ move:'Becomes a beam under load. One clamp sags a lot; pins and clamps hold it firm.',
+ params:[['q','Load q',0,1,0.01,0.6],['sup','Supports: 0 one clamp, 1 two pins, 2 two clamps',0,2,1,0]],
+ init(o){ o.qt = 0; o.d = 0; },
+ step(o, dt, p){ o.qt = p.q * (0.5 - 0.5 * Math.cos(o.t * 1.2)); const s = Math.round(p.sup); const co = [1 / 8, 5 / 384, 1 / 384][s]; o.d = o.qt * 95 * (co / 0.125);
+   o.read = `max sag ${['qL⁴/8EI', '5qL⁴/384EI', 'qL⁴/384EI'][s]} → ${o.d.toFixed(1)} units`; },
+ draw(c, o, a, p){ const s = Math.round(p.sup), L = 300, x0 = -150; const bh = clamp(L * a.img.height / a.img.width, 40, 110);
+   const sh = [x => x * x * (6 - 4 * x + x * x) / 3, x => x * (1 - 2 * x * x + x * x * x) / 0.3125, x => 16 * x * x * (1 - x) * (1 - x)][s];
+   slicesH(c, a.img, x0, 0, L, bh, f => o.d * sh(f));
+   const wall = (x, dir) => { c.fillStyle = C.ink; c.fillRect(dir < 0 ? x - 14 : x, -bh / 2 - 30, 14, bh + 60); };
+   const pin = x => { c.fillStyle = C.green; c.beginPath(); c.moveTo(x, bh / 2); c.lineTo(x - 16, bh / 2 + 28); c.lineTo(x + 16, bh / 2 + 28); c.closePath(); c.fill(); };
+   if(s === 0) wall(x0, -1); else if(s === 1){ pin(x0); pin(x0 + L); } else { wall(x0, -1); wall(x0 + L, 1); }
+   for(let i = 1; i <= 6; i++){ const f = i / 7, x = x0 + L * f, y = -bh / 2 + o.d * sh(f); arrow(c, x, y - 20 - o.qt * 40, x, y - 4, C.pink, 2.5); } }},
+
+/* ===== heat ===== */
+{id:'gas', g:G6, name:'The ideal gas law', f:'P V = n R T',
+ care:'Heat in a closed space builds pressure. Room to expand is how pressure gets released.',
+ move:'Warms inside a cylinder. With the lid free it rises and swells; with the lid locked it shakes.',
+ params:[['lock','Lid: 0 free, 1 locked',0,1,1,0],['Tm','Hottest (K)',320,600,5,480]],
+ init(o){ o.T = 300; o.V = 1; o.P = 1; },
+ step(o, dt, p){ o.T = 300 + (p.Tm - 300) * (0.5 - 0.5 * Math.cos(o.t * 0.6)); if(p.lock){ o.V = 1; o.P = o.T / 300; } else { o.V = o.T / 300; o.P = 1; }
+   o.read = `T ${o.T.toFixed(0)} K · V × ${o.V.toFixed(2)} · P × ${o.P.toFixed(2)}`; },
+ draw(c, o, a, p){ const yp = 150 - 150 * o.V, sh = p.lock ? (o.P - 1) * 10 : 0, jx = rnd(-sh, sh);
+   c.strokeStyle = C.ink; c.lineWidth = 5; c.beginPath(); c.moveTo(-100, -170); c.lineTo(-100, 150); c.lineTo(100, 150); c.lineTo(100, -170); c.stroke();
+   c.fillStyle = 'rgba(255,122,89,' + (0.05 + (o.T - 300) / 1200) + ')'; c.fillRect(-97, yp, 194, 150 - yp);
+   const sz = 110 * (p.lock ? 1 : Math.sqrt(o.V)); drawImg(c, tint(a, C.warm, (o.T - 300) / 700), jx, 148, sz, {ax:.5, ay:1});
+   c.fillStyle = p.lock ? C.ink : C.blue; rr(c, -97 + jx, yp - 16, 194, 16, 4); c.fill(); if(p.lock){ c.fillStyle = C.mari; c.fillRect(-110, yp - 22, 14, 28); c.fillRect(96, yp - 22, 14, 28); } }},
+
+{id:'zeroth', g:G6, name:'The zeroth law', f:'TA = TC and TB = TC  ⇒  TA = TB',
+ care:'Two who never touch can come into balance through someone who holds both.',
+ move:'A middle bot holds a hot, fast bot and a cold, slow bot. All three settle to one shared tempo.',
+ params:[['k','Exchange rate',0.05,2,0.05,0.2],['gap','Starting difference',10,45,1,40,1]],
+ init(o, p){ o.A = 50 + p.gap; o.B = 50 - p.gap; o.C = 50; o.ph = [0, 0, 0]; o.w = 0; },
+ step(o, dt, p){ sub(dt, 1 / 120, h => { const qa = p.k * (o.A - o.C), qb = p.k * (o.B - o.C); o.A -= qa * h; o.B -= qb * h; o.C += (qa + qb) * h; });
+   [o.A, o.C, o.B].forEach((T, i) => o.ph[i] += dt * (0.6 + T / 18));
+   if(Math.abs(o.A - o.B) < 0.6){ o.w += dt; if(o.w > 2.5) this.init(o, p); }
+   o.read = `A ${o.A.toFixed(1)}° · middle ${o.C.toFixed(1)}° · B ${o.B.toFixed(1)}°`; },
+ draw(c, o, a, p){ ground(c, 140); const xs = [-135, 0, 135], Ts = [o.A, o.C, o.B]; const [w, h] = dims(a.img, 100);
+   c.strokeStyle = C.pink; c.lineWidth = 6; c.beginPath(); c.moveTo(-135 + w * 0.3, 140 - h * 0.45); c.lineTo(-w * 0.3, 140 - h * 0.45); c.moveTo(w * 0.3, 140 - h * 0.45); c.lineTo(135 - w * 0.3, 140 - h * 0.45); c.stroke();
+   Ts.forEach((T, i) => { const d = T - 50; const im = d >= 0 ? tint(a, C.warm, d / 70) : tint(a, '#5B9BD5', -d / 70); const b = Math.abs(Math.sin(o.ph[i]));
+     drawImg(c, im, xs[i], 140 - 8 * b, 100, {ax:.5, ay:1}); txt(c, `${T.toFixed(0)}°`, xs[i], 165, 16); }); }},
+
+{id:'first', g:G6, name:'The first law', f:'ΔU = Q − W',
+ care:'Every act of care is work drawn from somewhere. Without heat coming back in, the reserve runs down.',
+ move:'Lifts and carries while its energy drains. It slumps when empty and gets up only after warmth flows back in.',
+ params:[['W','Work given out',0,40,1,20],['Q','Heat coming in',0,40,1,12]],
+ init(o){ o.U = 100; o.sl = 0; o.ph = 0; o.lean = 0; },
+ step(o, dt, p){ if(!o.sl){ o.U += (p.Q - p.W) * 0.8 * dt; o.ph += dt * (0.5 + p.W / 10); if(o.U <= 0){ o.U = 0; o.sl = 1; } } else { o.U += p.Q * 0.8 * dt; if(o.U >= 60) o.sl = 0; }
+   o.U = clamp(o.U, 0, 100); o.lean += ((o.sl ? 1 : 0) - o.lean) * Math.min(1, dt * 3);
+   if(Math.random() < dt * p.Q * 0.5) emit(o, {x:-200, y:rnd(-20, 100), vx:rnd(120, 180), vy:rnd(-10, 10), life:1.3, size:rnd(3, 5), color:C.warm});
+   const Wn = o.sl ? 0 : p.W; o.read = `ΔU = Q − W = ${p.Q} − ${Wn} = ${p.Q - Wn} per s · U = ${o.U.toFixed(0)}`; },
+ draw(c, o, a, p){ ground(c, 140); bar(c, -140, -180, 280, 12, o.U / 100, o.U < 25 ? C.red : C.green, 'internal energy U'); const [w, h] = dims(a.img, IMG);
+   const lift = o.sl ? 0 : Math.sin(o.ph * Math.PI) ** 2;
+   drawImg(c, a.img, 0, 140, IMG, {ax:.5, ay:1, rot:o.lean * 0.35, sy:1 - o.lean * 0.12});
+   if(o.lean < 0.5){ const by = 140 - h - 14 - lift * 40; c.fillStyle = C.mari; c.strokeStyle = C.ink; c.lineWidth = 2.5; rr(c, -22, by - 22, 44, 30, 6); c.fill(); c.stroke(); } }},
+
+{id:'entropy', g:G6, name:'The second law', f:'ΔS ≥ 0',
+ care:'Everything falls apart unless someone keeps putting it back. Maintenance is endless.',
+ move:'Breaks into pieces that drift apart, while maintenance keeps pulling them home.',
+ params:[['grid','Pieces per side',3,12,1,7,1],['D','Disorder',0.1,3,0.05,1],['k','Maintenance',0,3,0.05,1]],
+ init(o, p){ o.tl = []; for(let i = 0; i < p.grid * p.grid; i++) o.tl.push({x:0, y:0}); o.spread = 0; },
+ step(o, dt, p){ if(o.tl.length !== p.grid * p.grid) this.init(o, p); let s = 0; const sd = Math.sqrt(2 * p.D * dt) * 28;
+   for(const q of o.tl){ q.x += -p.k * q.x * dt + sd * gauss(); q.y += -p.k * q.y * dt + sd * gauss(); q.x = clamp(q.x, -190, 190); q.y = clamp(q.y, -190, 190); s += q.x * q.x + q.y * q.y; }
+   o.spread = Math.sqrt(s / o.tl.length); o.read = `spread ${o.spread.toFixed(0)} · entropy grows like ln(spread) = ${Math.log(1 + o.spread).toFixed(2)}`; },
+ draw(c, o, a, p){ const [w, h] = dims(a.img, 190); const g = p.grid, iw = a.img.width, ih = a.img.height;
+   o.tl.forEach((q, i) => { const gx = i % g, gy = Math.floor(i / g); c.drawImage(a.img, iw * gx / g, ih * gy / g, iw / g, ih / g, -w / 2 + w * gx / g + q.x, -h / 2 + h * gy / g + q.y, w / g + 0.5, h / g + 0.5); }); }},
+
+{id:'third', g:G6, name:'The third law', f:'lim T→0  S = S₀',
+ care:'Perfect stillness and perfect order are unreachable. Some motion always remains.',
+ move:'Calms in steps, each tremble a fraction of the one before, but it never goes fully still.',
+ params:[['r','Share of T kept each step',0.3,0.9,0.01,0.5],['st','Seconds per cooling step',0.5,3,0.1,1.2]],
+ init(o){ o.T = 1; o.n = 0; o.tm = 0; o.hist = [1]; o.w = 0; },
+ step(o, dt, p){ o.tm += dt; if(o.n < 12){ if(o.tm > p.st){ o.tm = 0; o.n++; o.T *= p.r; o.hist.push(o.T); } } else { o.w += dt; if(o.w > 3) this.init(o, p); }
+   o.read = `step ${o.n} · T = ${o.T < 0.001 ? o.T.toExponential(1) : o.T.toFixed(3)} × T₀ · never zero`; },
+ draw(c, o, a, p){ const amp = 40 * o.T + 0.8; drawImg(c, a.img, rnd(-amp, amp), -30 + rnd(-amp, amp) * 0.5, IMG, {rot:rnd(-1, 1) * amp * 0.004});
+   const x0 = -170, y0 = 115, ww = 340, hh = 60; c.strokeStyle = 'rgba(45,42,50,.25)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, y0 + hh); c.lineTo(x0 + ww, y0 + hh); c.stroke();
+   c.fillStyle = C.blue; o.hist.forEach((T, i) => { c.beginPath(); c.arc(x0 + ww * i / 12, y0 + hh * (1 - Math.sqrt(T)), 5, 0, TAU); c.fill(); });
+   txt(c, 'absolute zero, never reached', x0 + ww - 90, y0 + hh + 15, 12); }},
+
+{id:'carnot', g:G6, name:'Carnot efficiency', f:'ηmax = 1 − Tc / Th',
+ care:'Some heat must always be released to a cooler place. Anything that works needs somewhere to rest.',
+ move:'Warms on the hot side, lifts a weight as it crosses, sheds heat on the cool side, and returns.',
+ params:[['Th','Hot side (K)',400,900,10,600],['Tc','Cold side (K)',250,400,5,300]],
+ init(o){ o.ph = 0; },
+ step(o, dt, p){ o.ph = (o.ph + dt / 4) % 1; o.eta = Math.max(0, 1 - p.Tc / p.Th); const q = Math.floor(o.ph * 4);
+   if(q === 0 && Math.random() < dt * 25) emit(o, {x:-185, y:rnd(-20, 100), vx:rnd(60, 100), vy:0, life:.8, size:4, color:C.warm});
+   if(q === 2 && Math.random() < dt * 25 * (1 - o.eta) * 1.5) emit(o, {x:140, y:rnd(-20, 100), vx:rnd(60, 100), vy:0, life:.8, size:4, color:C.blue});
+   o.read = `ηmax = 1 − ${p.Tc} / ${p.Th} = ${(o.eta * 100).toFixed(0)}% · heat let go ${((1 - o.eta) * 100).toFixed(0)}%`; },
+ draw(c, o, a, p){ ground(c, 140); c.fillStyle = 'rgba(242,155,184,.35)'; c.fillRect(-200, -120, 90, 260); c.fillStyle = 'rgba(127,179,230,.35)'; c.fillRect(110, -120, 90, 260);
+   txt(c, `hot ${p.Th} K`, -155, -135, 13); txt(c, `cold ${p.Tc} K`, 155, -135, 13);
+   const q = o.ph * 4, k = q < 1 ? 0 : q < 2 ? ease(q - 1) : q < 3 ? 1 : 1 - ease(q - 3); const x = lerp(-150, 150, k);
+   const warm = q < 1 ? q : q < 2 ? 1 : q < 3 ? 3 - q : 0; drawImg(c, tint(a, C.warm, warm * 0.4), x, 140, 100, {ax:.5, ay:1});
+   const lift = (q >= 1 ? 1 : 0) * Math.min(1, q >= 1 && q < 2 ? ease(q - 1) : 1) * o.eta * 150; const wy = 60 - (q >= 1 && q < 4 ? lift : 0);
+   c.fillStyle = C.mari; c.strokeStyle = C.ink; c.lineWidth = 2.5; rr(c, -18, wy - 24, 36, 24, 5); c.fill(); c.stroke(); c.setLineDash([4, 5]); c.beginPath(); c.moveTo(0, wy); c.lineTo(0, 60); c.stroke(); c.setLineDash([]);
+   bar(c, -110, -185, 220, 10, o.eta, C.green, 'share turned into work'); }},
+
+{id:'insul', g:G6, name:'Conduction and insulation', f:'q = −k dT/dx,   R = L/k',
+ care:'Wrapping, layering and sheltering are thermal technologies. Eunice Newton Foote belongs here.',
+ move:'Shivers in the cold. Each layer wrapped around it slows the shivering.',
+ params:[['layers','Layers',0,6,1,0],['dT','Temperature gap ΔT',5,40,1,30],['k','Conductivity k',0.2,2,0.05,1]],
+ init(o){ o.R = 1; o.q = 0; },
+ step(o, dt, p){ o.R = 0.5 + p.layers * 0.6 / p.k; o.q = p.dT / o.R;
+   if(Math.random() < dt * o.q * 0.5) emit(o, {x:rnd(-190, 190), y:-205, vy:rnd(40, 80), vx:rnd(-10, 10), life:5, size:rnd(2, 4), color:C.blue});
+   o.read = `q = ΔT / R = ${p.dT} / ${o.R.toFixed(2)} = ${o.q.toFixed(1)}`; },
+ draw(c, o, a, p){ const [w, h] = dims(a.img, 120); const cols = [C.pink, C.green, C.mari, C.blue];
+   for(let i = p.layers; i >= 1; i--){ c.fillStyle = cols[(i - 1) % 4]; rr(c, -w / 2 - 6 - i * 11, -h / 2 - 6 - i * 11, w + 12 + i * 22, h + 12 + i * 22, 18 + i * 6); c.fill(); }
+   const j = Math.min(10, o.q * 0.18); drawImg(c, tint(a, '#5B9BD5', clamp(o.q / 80, 0, 0.55)), rnd(-j, j), rnd(-j, j) * 0.4, 120); }},
+
+{id:'cool', g:G6, name:"Newton's law of cooling", f:'dT/dt = −h (T − Troom)',
+ care:'A caregiver can act as a heat sink, absorbing other people’s heat until both settle.',
+ move:'Starts hot and jittery, then cools and calms toward the room. Then it heats up again.',
+ params:[['h','Cooling rate h',0.1,2,0.05,0.5],['Te','Room temperature',0,30,1,20],['ev','Reheat every (s)',3,12,0.5,6]],
+ init(o){ o.T = 90; o.tm = 0; o.ph = 0; o.tr = []; o.hot = 1; },
+ step(o, dt, p){ o.T += -p.h * (o.T - p.Te) * dt; o.tm += dt; if(o.tm > p.ev){ o.tm = 0; o.T = 90; }
+   o.hot = clamp((o.T - p.Te) / (90 - p.Te + 1e-6), 0, 1); o.ph += dt * (1 + o.hot * 9);
+   if(Math.random() < dt * o.hot * 25) emit(o, {x:rnd(-40, 40), y:-70, vy:-rnd(30, 60), vx:rnd(-10, 10), life:1.2, size:rnd(2, 5), color:C.warm});
+   pushTrace(o, o.T, 240); o.read = `T = ${o.T.toFixed(1)}° · room ${p.Te}°`; },
+ draw(c, o, a, p){ drawImg(c, tint(a, C.warm, o.hot * 0.5), Math.sin(o.ph) * 30 * o.hot, -20, 120);
+   drawTrace(c, o.tr, -180, 120, 360, 60, 0, 100, C.warm, 240); const yE = 120 + 60 * (1 - p.Te / 100);
+   c.setLineDash([5, 5]); c.strokeStyle = C.blue; c.lineWidth = 2; c.beginPath(); c.moveTo(-180, yE); c.lineTo(180, yE); c.stroke(); c.setLineDash([]); }},
+
+{id:'hx', g:G6, name:'Counterflow heat exchanger', f:'q = U A ΔTlm',
+ care:'Meeting while moving in opposite directions lets warmth pass all along the way.',
+ move:'Two lines walk past each other. The warm line cools and the cool line warms as they pass.',
+ params:[['mode','0 opposite ways, 1 same way',0,1,1,0],['NTU','Size of the shared wall (NTU)',0.2,4,0.1,1.5],['sp','Walking speed',20,120,1,55],['cnt','Bots per line',3,8,1,5,1]],
+ init(o, p){ o.h = []; o.c = []; for(let i = 0; i < p.cnt; i++){ o.h.push(-210 + 420 * i / p.cnt); o.c.push(-210 + 420 * (i + 0.5) / p.cnt); } },
+ prof(p){ const N = p.NTU; if(p.mode){ return {h:f => 50 + 50 * Math.exp(-2 * N * f), c:f => 50 - 50 * Math.exp(-2 * N * f), eps:(1 - Math.exp(-2 * N)) / 2}; }
+   const e = N / (1 + N); return {h:f => 100 - 100 * e * f, c:f => 100 * e * (1 - f), eps:e}; },
+ step(o, dt, p){ if(o.h.length !== p.cnt) this.init(o, p); const d = p.sp * dt;
+   o.h = o.h.map(x => x + d > 215 ? x + d - 430 : x + d); o.c = o.c.map(x => { const nx = p.mode ? x + d : x - d; return nx > 215 ? nx - 430 : nx < -215 ? nx + 430 : nx; });
+   const pr = this.prof(p); o.read = `warm line leaves at ${pr.h(1).toFixed(0)}° · cool line leaves at ${(p.mode ? pr.c(1) : pr.c(0)).toFixed(0)}° · shares ${(pr.eps * 100).toFixed(0)}%`; },
+ draw(c, o, a, p){ const pr = this.prof(p); const f = x => clamp((x + 200) / 400, 0, 1); const tim = T => T >= 50 ? tint(a, C.warm, (T - 50) / 70) : tint(a, '#5B9BD5', (50 - T) / 70);
+   c.fillStyle = 'rgba(242,155,184,.18)'; c.fillRect(-200, -150, 400, 130); c.fillStyle = 'rgba(127,179,230,.18)'; c.fillRect(-200, 20, 400, 130);
+   c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(-200, 0); c.lineTo(200, 0); c.stroke();
+   arrow(c, -190, -165, -120, -165, C.warm, 3); if(p.mode) arrow(c, -190, 168, -120, 168, C.blue, 3); else arrow(c, 190, 168, 120, 168, C.blue, 3);
+   o.h.forEach(x => drawImg(c, tim(pr.h(f(x))), x, -30, 80, {ax:.5, ay:1})); o.c.forEach(x => drawImg(c, tim(pr.c(f(x))), x, 140, 80, {ax:.5, ay:1})); }},
+
+{id:'earth', g:G6, name:'Energy balance of the earth', f:'P = εσAT⁴',
+ care:'Care for the earth is a balance problem. Trap more heat than leaves, and everything warms.',
+ move:'Breathes sunlight in and heat out. Lower ε traps heat; it reddens, sweats and fans itself.',
+ params:[['eps','Emissivity ε (lower traps more heat)',0.4,1,0.01,0.8],['S','Sunlight absorbed (W/m²)',150,340,1,240]],
+ init(o, p){ o.T = 255; o.ph = 0; o.out = p.eps * 5.67e-8 * Math.pow(255, 4); },
+ step(o, dt, p){ const sig = 5.67e-8; sub(dt, 1 / 60, h => { o.out = p.eps * sig * Math.pow(o.T, 4); o.T += (p.S - o.out) / 10 * h; }); o.ph += dt * 2;
+   if(o.T > 280 && Math.random() < dt * (o.T - 280) * 0.4) emit(o, {x:rnd(-40, 40), y:rnd(-50, 10), vy:rnd(20, 60), g:200, life:1, size:3, color:C.blue});
+   o.read = `T = ${o.T.toFixed(0)} K (${(o.T - 273.15).toFixed(0)} °C) · in ${p.S} · out ${o.out.toFixed(0)} W/m²`; },
+ draw(c, o, a, p){ const hot = clamp((o.T - 250) / 60, 0, 1);
+   const nIn = Math.round(p.S / 60); for(let i = 0; i < nIn; i++){ const x = -185 + i * 22; arrow(c, x, -195, x + 60, -115, C.mari, 3); }
+   const nOut = Math.round(o.out / 60); for(let i = 0; i < nOut; i++){ const x = 60 + i * 24; arrow(c, x, -105, x + 50, -190, C.warm, 3); }
+   drawImg(c, tint(a, C.red, hot * 0.5), 0, 25, IMG, {sx:1 + 0.12 * Math.sin(o.ph)});
+   if(o.T > 285){ c.save(); c.translate(90, 10); c.rotate(Math.sin(o.t * 12) * 0.5); c.fillStyle = C.pink; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 30, -0.6, 0.6); c.closePath(); c.fill(); c.restore(); } }},
+
+{id:'hydro', g:G7, name:'Hydrostatic pressure', f:'P = ρ g h',
+ care:'The deeper you go, the more weight presses in from all sides. Support has to grow with depth.',
+ move:'Sinks slowly through water, squeezed more and more as it goes deeper, then rises and relaxes.',
+ params:[['dm','Deepest point',0.3,1,0.01,0.9],['rho','Fluid density',0.5,1.5,0.01,1]],
+ init(o){ o.d = 0; },
+ step(o, dt, p){ o.d = p.dm * (0.5 - 0.5 * Math.cos(o.t * 0.5)); o.read = `P = ρgh = ${(p.rho * 9.81 * o.d * 10).toFixed(0)} kPa at ${(o.d * 10).toFixed(1)} m`; },
+ draw(c, o, a, p){ const g = c.createLinearGradient(0, -170, 0, 200); g.addColorStop(0, 'rgba(127,179,230,.25)'); g.addColorStop(1, 'rgba(40,80,140,.55)'); c.fillStyle = g; c.fillRect(-200, -170, 400, 380);
+   const y = -110 + 250 * o.d, sq = 1 - 0.28 * p.rho * o.d, [w, h] = dims(a.img, 100); drawImg(c, a.img, 0, y, 100, {sx:sq, sy:sq});
+   const L = 8 + 45 * p.rho * o.d; for(let i = 0; i < 8; i++){ const an = i * TAU / 8, r0 = Math.max(w, h) * sq * 0.55; arrow(c, Math.cos(an) * (r0 + L), y + Math.sin(an) * (r0 + L), Math.cos(an) * r0, y + Math.sin(an) * r0, C.blue, 3); } }},
+
+{id:'buoy', g:G7, name:'Buoyancy', f:'Fb = ρfluid · g · V',
+ care:'Being held up is a balance between weight and support. Carry too much, and even water cannot hold you.',
+ move:'Floats and bobs at the waterline. Load it with bags and it rides lower, until it sinks.',
+ params:[['dens','Weight ÷ water it displaces',0.2,1.5,0.01,0.6],['wave','Waves',0,1,0.01,0.5]],
+ init(o){ o.s = 0.2; o.v = 0; },
+ step(o, dt, p){ const tg = p.dens > 1 ? 2.2 : p.dens; sub(dt, 1 / 120, h => { o.v += (6 * (tg - o.s) - 2.5 * o.v) * h; o.s += o.v * h; });
+   o.read = p.dens > 1 ? 'Fb is less than its weight · sinks' : `Fb = ρgV · rides ${(p.dens * 100).toFixed(0)}% under`; },
+ draw(c, o, a, p){ const wl = 10, [w, h] = dims(a.img, 115); const s1 = clamp(o.s, -0.2, 1), ex = clamp(o.s - 1, 0, 1.2) / 1.2 * (190 - h - wl);
+   const bob = p.wave * 6 * Math.sin(o.t * 2), yc = wl + s1 * h - h / 2 + ex + bob * (o.s < 1 ? 1 : 0.2);
+   drawImg(c, a.img, 0, yc, 115, {rot:p.wave * 0.08 * Math.sin(o.t * 1.6)}); const nb = Math.round((p.dens - 0.2) * 4);
+   c.fillStyle = C.mari; c.strokeStyle = C.ink; c.lineWidth = 2; for(let i = 0; i < nb; i++){ rr(c, (i % 2 ? 1 : -1) * (w / 2 + 4) - 9, yc - 10 + Math.floor(i / 2) * 18, 18, 16, 4); c.fill(); c.stroke(); }
+   c.fillStyle = 'rgba(127,179,230,.5)'; c.beginPath(); c.moveTo(-200, 200); for(let x = -200; x <= 200; x += 10) c.lineTo(x, wl + p.wave * 5 * Math.sin(x * 0.04 + o.t * 2)); c.lineTo(200, 200); c.closePath(); c.fill(); }},
+
+{id:'flow', g:G7, name:'Continuity of flow', f:'Q = A v',
+ care:'Under-resourced care systems are narrow pipes. They make people rush.',
+ move:'A stream of copies speeds up through the narrow part and slows once through.',
+ params:[['Q','Flow Q',20,200,1,80],['nw','Narrow width',20,150,1,50],['cnt','Copies',3,15,1,8,1]],
+ A(x, p){ const t = clamp((Math.abs(x) - 30) / 90, 0, 1); return p.nw + (160 - p.nw) * t * t * (3 - 2 * t); },
+ init(o, p){ o.b = []; for(let i = 0; i < p.cnt; i++) o.b.push({x:-220 + 440 * i / p.cnt, l:rnd(-0.8, 0.8)}); },
+ step(o, dt, p){ if(o.b.length !== p.cnt) this.init(o, p);
+   for(const q of o.b){ q.x += p.Q * 1.2 * 160 / this.A(q.x, p) * dt; if(q.x > 225){ q.x = -225; q.l = rnd(-0.8, 0.8); } }
+   o.read = `v = Q / A · wide ${(p.Q * 1.2).toFixed(0)} · narrow ${(p.Q * 1.2 * 160 / p.nw).toFixed(0)} units/s`; },
+ draw(c, o, a, p){ c.fillStyle = '#E4EFFA';
+   c.beginPath(); c.moveTo(-210, -205); for(let x = -210; x <= 210; x += 10) c.lineTo(x, -this.A(x, p) / 2 - 10); c.lineTo(210, -205); c.closePath(); c.fill();
+   c.beginPath(); c.moveTo(-210, 205); for(let x = -210; x <= 210; x += 10) c.lineTo(x, this.A(x, p) / 2 + 10); c.lineTo(210, 205); c.closePath(); c.fill();
+   for(const q of o.b) drawImg(c, a.img, q.x, q.l * this.A(q.x, p) / 2 * 0.75, 40); }},
+
+{id:'bern', g:G7, name:"Bernoulli's principle", f:'P + ½ρv² + ρgh = constant',
+ care:'Being held can come from flow itself. The fast stream keeps pulling the floating ball back to the center.',
+ move:'Floats in an upward stream of air. Nudged aside, it drifts back to center. Slow the air and it sinks.',
+ params:[['v','Air speed v (m/s)',4,12,0.1,8],['push','Side nudges',0,1,0.01,0.5]],
+ heq(v){ return Math.min(250, v * v / (2 * 9.81) * 35); },
+ init(o){ o.x = 0; o.y = 0; o.vx = 0; o.vy = 0; o.tm = 0; },
+ step(o, dt, p){ const yeq = -this.heq(p.v); o.tm += dt; if(o.tm > 2.5){ o.tm = 0; o.vx += (Math.random() < .5 ? -1 : 1) * p.push * 260; }
+   sub(dt, 1 / 240, h => { o.vx += (-9 * o.x - 2.2 * o.vx) * h; o.vy += (-12 * (o.y - yeq) - 3 * o.vy + rnd(-60, 60)) * h; o.x += o.vx * h; o.y += o.vy * h; });
+   o.read = `½ρv² = ${(0.5 * 1.2 * p.v * p.v).toFixed(0)} Pa · floats ${(p.v * p.v / (2 * 9.81)).toFixed(1)} m up`; },
+ draw(c, o, a, p){ const ny = 175; c.save(); c.setLineDash([10, 14]); c.lineDashOffset = -o.t * p.v * 25; c.lineWidth = 3;
+   for(let i = -4; i <= 4; i++){ c.strokeStyle = `rgba(127,179,230,${0.75 - Math.abs(i) * 0.12})`; c.beginPath(); c.moveTo(i * 7, ny); c.lineTo(i * 26, -205); c.stroke(); }
+   c.restore(); c.fillStyle = C.ink; rr(c, -34, ny, 68, 22, 6); c.fill();
+   drawImg(c, a.img, o.x, ny - 55 + o.y, 105, {rot:o.x / 150}); }},
+
+{id:'visc', g:G7, name:'Viscosity', f:'τ = μ du/dy',
+ care:'Thickness slows everything down, and it also cushions. Thick care takes time and holds.',
+ move:'Drops into a tall jar. In water it falls fast; in honey it sinks slowly and gently.',
+ params:[['L','Thickness (water to honey)',0,4,0.05,2]],
+ init(o){ o.y = -150; o.v = 0; o.w = 0; },
+ step(o, dt, p){ const vt = 900 / Math.pow(10, p.L * 0.45); if(o.y < 120){ o.v += (vt - o.v) * Math.min(1, dt * 6); o.y += o.v * dt; } else { o.w += dt; if(o.w > 0.8) this.init(o, p); }
+   const mu = Math.pow(10, p.L); o.read = `μ ≈ ${mu < 10 ? mu.toFixed(1) : mu.toFixed(0)} mPa·s (${mu < 3 ? 'water' : mu < 150 ? 'oil' : mu < 2000 ? 'syrup' : 'honey'}) · falls at ${o.v.toFixed(0)} units/s`; },
+ draw(c, o, a, p){ c.fillStyle = `rgba(245,180,55,${0.08 + p.L * 0.12})`; c.fillRect(-90, -120, 180, 300); c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(-90, -170); c.lineTo(-90, 180); c.lineTo(90, 180); c.lineTo(90, -170); c.stroke();
+   drawImg(c, a.img, 0, o.y, 85, {ax:.5, ay:.5}); }},
+
+{id:'reyn', g:G7, name:'Reynolds number', f:'Re = ρ v L / μ',
+ care:'The same flow can be calm or chaotic. Push care too fast or too big and it turns turbulent.',
+ move:'Drifts down a stream. Slow, it glides straight; fast, it tumbles through eddies.',
+ params:[['v','Flow speed',0.2,5,0.05,1.2],['Ls','Size',0.5,3,0.05,1],['mu','Thickness μ',0.5,3,0.05,1]],
+ init(o){ o.x = -200; o.y = 0; o.vy = 0; o.rot = 0; o.vr = 0; },
+ step(o, dt, p){ o.Re = 1500 * p.v * p.Ls / p.mu; o.tb = clamp((o.Re - 2300) / 5000, 0, 1); o.x += (40 + p.v * 45) * dt; if(o.x > 220) o.x = -220;
+   o.vy += (rnd(-1, 1) * 2400 * o.tb - 4 * o.y - 2 * o.vy) * dt; o.y = clamp(o.y + o.vy * dt, -120, 120); o.vr += (rnd(-1, 1) * 60 * o.tb - 3 * o.rot - 2 * o.vr) * dt; o.rot += o.vr * dt;
+   if(o.tb > 0 && Math.random() < dt * o.tb * 30) emit(o, {x:o.x - 30, y:o.y + rnd(-30, 30), vx:rnd(-40, 0), vy:rnd(-60, 60), life:.8, size:3, color:C.blue});
+   o.read = `Re = ${o.Re.toFixed(0)} · ${o.Re < 2300 ? 'smooth, laminar' : o.Re < 4000 ? 'in between' : 'turbulent'}`; },
+ draw(c, o, a, p){ c.strokeStyle = 'rgba(127,179,230,.7)'; c.lineWidth = 2.5; for(let i = 0; i < 7; i++){ const y0 = -150 + i * 50; c.beginPath();
+     for(let x = -200; x <= 200; x += 8){ const y = y0 + o.tb * 18 * Math.sin(x * 0.05 + o.t * 3 + i * 1.7) + o.tb * 10 * Math.sin(x * 0.13 - o.t * 5 + i); x === -200 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+   drawImg(c, a.img, o.x, o.y, 90, {rot:o.rot}); }},
+
+{id:'drag', g:G7, name:'Drag', f:'FD = ½ ρ v² CD A',
+ care:'Hurrying costs more than it seems. Double the speed, and the resistance is four times as large.',
+ move:'Runs into the wind, leaning harder as it speeds up. Opening its arms catches more wind.',
+ params:[['v','Speed (m/s)',0,20,0.1,8],['CdA','Shape and size (CdA)',0.2,1.5,0.01,0.6]],
+ init(o){ o.ph = 0; o.lean = 0; },
+ step(o, dt, p){ o.F = 0.5 * 1.2 * p.v * p.v * p.CdA; o.ph += dt * (2 + p.v * 0.8); o.lean += (clamp(o.F / 700 * 1.1, 0, 0.6) - o.lean) * Math.min(1, dt * 4);
+   if(Math.random() < dt * (4 + p.v * 3)) emit(o, {x:210, y:rnd(-150, 130), vx:-(80 + p.v * 30), vy:0, life:3, size:2.5, color:'#BFB2A0'});
+   o.read = `FD = ½ρv²CdA = ${o.F.toFixed(0)} N`; },
+ draw(c, o, a, p){ ground(c, 140); const [w, h] = dims(a.img, 115); const b = Math.abs(Math.sin(o.ph)) * 8 * Math.min(1, p.v / 4);
+   drawImg(c, a.img, 0, 140 - b, 115, {ax:.5, ay:1, rot:o.lean, sx:0.75 + 0.35 * p.CdA}); if(o.F > 2) arrow(c, w / 2 + 70, 140 - h / 2, w / 2 + 70 - Math.min(140, o.F / 2.5), 140 - h / 2, C.pink, 4); }},
+];
+
+const byId = {}; EQ.forEach(e => byId[e.id] = e);
+const groups = [...new Set(EQ.map(e => e.g))];
+
+/* short words for invention names */
+const SHORT = {work:'Holding', equil:'Balanced', eff:'Efficient', stress:'Pressed', load:'Load-Path', fos:'Safe', kt:'Rounded', buckle:'Buckling', springs:'Springy', thermal:'Growing',
+  torsion:'Twisting', poisson:'Stretching', hooke:'Springback', fatigue:'Tired', creep:'Creeping', tough:'Tough', hyst:'Remembering', weave:'Woven', newton:'Pushed', impulse:'Caught',
+  damp:'Damped', reson:'Resonant', pend:'Pendulum', angmom:'Spinning', pid:'Feedback', energy:'Swinging', momentum:'Passed-On', centri:'Orbiting', proj:'Launched', lever:'Lever',
+  pulley:'Pulley', fric:'Gripping', capstan:'Wrapped', gears:'Geared', power:'Cranked', redund:'Many-Stranded', cog:'Balancing', bound:'Bounded', gas:'Expanding', zeroth:'Settling',
+  first:'Spent', entropy:'Maintained', third:'Never-Still', carnot:'Resting', insul:'Insulated', cool:'Cooling', hx:'Exchanging', earth:'Earth-Balanced', hydro:'Deep-Water', buoy:'Floating',
+  flow:'Flowing', bern:'Air-Held', visc:'Honey-Slow', reyn:'Turbulent', drag:'Headwind'};
+
+/* ════ CARE MOVEMENTS: layered onto the object itself ════ */
+const CARE_GROUPS = [['tender','Tender','gentle, close, looking after'],['firm','Firm','boundaries, holding steady, saying no'],['attentive','Attentive','watching, listening, noticing'],['connective','Connective','mending, carrying, paying, letting go']];
+const P = {ink:'#0d2606', rose:'#e0578a', rosepink:'#f3a9c4', peony:'#f6c3d3', mari:'#e8a317', cobalt:'#2f5aa8', sky:'#c9dbf2', leaf:'#67a554', skin:'#f6d7c3', shell:'#fff0f4'};
+const CARE = [
+ {id:'rock', g:'tender', label:'Rock it', adj:'Rocked', line:'It is rocked side to side, slow and even, like a baby.', cue:'rock it in your arms like a baby',
+  fx(k, t){ const r = 0.2 * Math.sin(t * 2.2);
+    k.obj({rot:r, pivot:'b', under:(g, w, h, u) => { g.strokeStyle = P.rose; g.lineWidth = 5 * u; g.beginPath(); g.ellipse(w / 2, h * 0.82, w * 0.58, h * 0.2, 0, 0.1, Math.PI - 0.1); g.stroke(); }}); }},
+ {id:'hold', g:'tender', label:'Hold it close', adj:'Held', line:'It is held close and steady, the way you hold someone you love.', cue:'hug it to your chest and hold it close',
+  fx(k, t){ const q = 0.5 + 0.5 * Math.sin(t * 2.4);
+    k.obj({sx:1 - 0.06 * q, sy:1 + 0.03 * q, pivot:'b', over:(g, w, h, u) => { g.fillStyle = P.rosepink; g.strokeStyle = P.ink; g.lineWidth = 3 * u;
+      for(const s of [-1, 1]){ g.save(); g.translate(w / 2 + s * w * (0.5 - 0.06 * q), h * 0.55); g.rotate(s * -0.25); g.beginPath(); g.ellipse(-s * w * 0.18, 0, w * 0.26, h * 0.07, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); } }}); }},
+ {id:'rest', g:'tender', label:'Let it rest', adj:'Resting', line:'It is allowed to stop and breathe, slowly, until it is ready again.', cue:'lay it down and breathe slowly beside it for three breaths',
+  fx(k, t){ k.obj({sy:1 + 0.05 * Math.sin(t * 1.3), sx:1 + 0.02 * Math.sin(t * 1.3), pivot:'b', over:(g, w, h, u) => {
+      for(let i = 0; i < 3; i++){ const ph = (t * 0.45 + i / 3) % 1; g.globalAlpha = 1 - ph; g.fillStyle = P.cobalt; g.font = `900 ${(14 + ph * 16) * u}px Inter, sans-serif`; g.fillText('z', w * 0.7 + ph * w * 0.16, h * 0.05 - ph * h * 0.28); }
+      g.globalAlpha = 1; }}); }},
+ {id:'wrap', g:'tender', label:'Wrap it warm', adj:'Swaddled', line:'It is wrapped in something soft so it stays warm.', cue:'wrap it in a towel and keep it warm',
+  fx(k, t){ k.obj({sx:1 + 0.015 * Math.sin(t * 2), pivot:'b', over:(g, w, h, u) => { const top = h * 0.48;
+      g.fillStyle = 'rgba(246,195,211,.94)'; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(-w * 0.06, h + 2 * u);
+      for(let x = -w * 0.06; x <= w * 1.06; x += w / 20) g.lineTo(x, top + Math.sin(x / w * 9 + t * 2) * 4 * u); g.lineTo(w * 1.06, h + 2 * u); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = P.mari; g.lineWidth = 3 * u; for(const f of [0.65, 0.8]){ g.beginPath(); g.moveTo(-w * 0.02, h * f); g.lineTo(w * 1.02, h * f); g.stroke(); } }}); }},
+ {id:'soothe', g:'tender', label:'Pat and soothe', adj:'Soothed', line:'It is patted gently and hummed to when it is upset.', cue:'pat it gently while humming',
+  fx(k, t){ const ph = (t / 0.7) % 1, hit = Math.exp(-ph * 9);
+    k.obj({sy:1 - 0.05 * hit, pivot:'b', over:(g, w, h, u) => { const hy = -22 * u + 18 * u * (1 - Math.abs(Math.sin(ph * Math.PI)));
+      g.fillStyle = P.rosepink; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.ellipse(w * 0.5, hy, w * 0.16, h * 0.06, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      for(let i = 0; i < 2; i++){ const p2 = (t * 0.6 + i / 2) % 1; g.globalAlpha = 1 - p2; g.fillStyle = P.rose; g.font = `900 ${18 * u}px Inter, sans-serif`; g.fillText('♪', w * (0.1 + i * 0.7), -p2 * h * 0.3); }
+      g.globalAlpha = 1; }}); }},
+ {id:'boundary', g:'firm', label:'Set a boundary', adj:'Boundaried', line:'It moves to the edge of its space, stops, and says this far and no further.', cue:'walk to the edge of your space, stop, and hold up one hand',
+  fx(k, t){ const ph = t % 4; const m = ph < 1.4 ? ease(ph / 1.4) : ph < 3 ? 1 - 0.04 * Math.sin((ph - 1.4) * 9) * Math.exp(-(ph - 1.4) * 4) : 1 - ease((ph - 3) / 1); const lx = k.ox + k.ow * 1.13;
+    k.g.save(); k.g.setLineDash([8 * k.u, 7 * k.u]); k.g.strokeStyle = P.mari; k.g.lineWidth = 5 * k.u; k.g.beginPath(); k.g.moveTo(lx, k.oy - k.oh * 0.2); k.g.lineTo(lx, k.oy + k.oh); k.g.stroke(); k.g.restore();
+    k.obj({dx:m * k.ow * 0.11, pivot:'b'});
+    if(ph > 1.3 && ph < 3){ k.g.font = `${26 * k.u}px sans-serif`; k.g.fillText('✋', lx - 13 * k.u, k.oy - k.oh * 0.22); } }},
+ {id:'steady', g:'firm', label:'Hold steady', adj:'Steady', line:'It holds steady when it is pushed, feet planted, not budging.', cue:'plant your feet wide and do not budge',
+  fx(k, t){ const ph = t % 1.6, push = ph < 0.5 ? Math.sin(ph / 0.5 * Math.PI) : 0; const shake = push * Math.sin(t * 40) * 2.5 * k.u;
+    k.obj({dx:shake, rot:push * 0.03, pivot:'b', under:(g, w, h, u) => { g.strokeStyle = P.ink; g.lineWidth = 6 * u; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(w * 0.15, h); g.lineTo(-w * 0.05, h + 4 * u); g.moveTo(w * 0.85, h); g.lineTo(w * 1.05, h + 4 * u); g.stroke(); }});
+    if(push > 0.05){ const x0 = k.ox - k.ow * 0.16 + push * 6 * k.u, y = k.oy + k.oh * 0.5; k.g.fillStyle = P.rose; k.g.beginPath(); k.g.moveTo(x0 + 20 * k.u, y); k.g.lineTo(x0, y - 10 * k.u); k.g.lineTo(x0, y + 10 * k.u); k.g.closePath(); k.g.fill(); } }},
+ {id:'sayno', g:'firm', label:'Say no', adj:'No-Saying', line:'It can say no, out loud, and it does not apologize for it.', cue:'shake your head and say no, out loud',
+  fx(k, t){ const ph = t % 2.4, on = ph < 0.9;
+    k.obj({rot:on ? 0.16 * Math.sin(ph * 26) * (1 - ph / 0.9) : 0, pivot:'b', over:(g, w, h, u) => { if(!on) return;
+      g.fillStyle = '#fff'; g.strokeStyle = P.ink; g.lineWidth = 3 * u; const bx = w * 0.62, by = -h * 0.27, bw = w * 0.4, bh = h * 0.19; g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 10 * u) : g.rect(bx, by, bw, bh); g.fill(); g.stroke();
+      g.fillStyle = P.rose; g.font = `900 ${bh * 0.62}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('NO', bx + bw / 2, by + bh / 2); g.textAlign = 'start'; g.textBaseline = 'alphabetic'; }}); }},
+ {id:'shelter', g:'firm', label:'Shelter it', adj:'Sheltered', line:'It is kept under cover, out of the rain and harm.', cue:'hold the broom over it like a roof',
+  fx(k, t){ const g = k.g, u = k.u, cx = k.ox + k.ow / 2, cy = k.oy - k.oh * 0.08, R = k.ow * 0.62;
+    for(let i = 0; i < 14; i++){ const x = k.ox - k.ow * 0.3 + (i / 13) * k.ow * 1.6, sp = ((t * 0.9 + i * 0.37) % 1); const under = Math.abs(x - cx) < R * 0.95; const y = 0 + sp * (k.H);
+      if(under && y > cy - 4 * u) continue; g.fillStyle = P.cobalt; g.globalAlpha = 0.7; g.beginPath(); g.ellipse(x, y, 2.5 * u, 6 * u, 0, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = 1; k.obj({rot:-0.03, pivot:'b'});
+    g.fillStyle = P.cobalt; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(cx - R, cy); g.quadraticCurveTo(cx, cy - k.oh * 0.36, cx + R, cy); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy + k.oh * 0.12); g.stroke(); }},
+ {id:'watch', g:'attentive', label:'Watch over it', adj:'Watched', line:'It is watched over, so small changes are noticed before anyone says a word.', cue:'watch over it without looking away for three breaths',
+  fx(k, t){ k.obj({sx:1 - 0.1 * Math.abs(Math.sin(t * 0.9)), pivot:'b', over:(g, w, h, u) => { const ex = w / 2, ey = -h * 0.2, blink = (t % 3.2) < 0.15 ? 0.15 : 1;
+      g.fillStyle = '#fff'; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.ellipse(ex, ey, w * 0.2, h * 0.08 * blink, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      if(blink > 0.5){ g.fillStyle = P.cobalt; g.beginPath(); g.arc(ex + Math.sin(t * 1.4) * w * 0.09, ey, h * 0.045, 0, Math.PI * 2); g.fill(); } }}); }},
+ {id:'listen', g:'attentive', label:'Listen to it', adj:'Listening', line:'It is listened to first, and nothing is done until it asks.', cue:'lean in and listen to it',
+  fx(k, t){ const lean = 0.12 * (0.5 + 0.5 * Math.sin(t * 1.1));
+    k.obj({rot:lean, pivot:'b'});
+    const g = k.g, u = k.u, x = k.ox + k.ow * 0.92, y = k.oy + k.oh * 0.3; g.strokeStyle = P.rose; g.lineWidth = 4 * u;
+    for(let i = 0; i < 3; i++){ const ph = (t * 0.8 + i / 3) % 1; g.globalAlpha = 1 - ph; g.beginPath(); g.arc(x, y, (8 + ph * 20) * u, -0.7, 0.7); g.stroke(); } g.globalAlpha = 1; }},
+ {id:'mend', g:'connective', label:'Mend it', adj:'Mended', line:'It is mended, one stitch at a time, instead of thrown away.', cue:'sew an invisible stitch across it, slowly',
+  fx(k, t){ const pr = clamp((t % 3.4) / 2.6, 0, 1);
+    k.obj({pivot:'b', over:(g, w, h, u) => { const n = 12, x0 = w * 0.06, x1 = w * 0.94, y = h * 0.5; g.strokeStyle = P.rose; g.lineWidth = 3.5 * u; g.lineCap = 'round'; let tipx = x0, tipy = y;
+      for(let i = 0; i < n * pr; i++){ const xa = x0 + (x1 - x0) * i / n, xb = x0 + (x1 - x0) * (i + 0.7) / n; g.beginPath(); g.moveTo(xa, y - 7 * u); g.lineTo(xb, y + 7 * u); g.stroke(); tipx = xb; tipy = y + 7 * u; }
+      g.strokeStyle = '#8a929a'; g.lineWidth = 2.5 * u; g.beginPath(); g.moveTo(tipx, tipy); g.lineTo(tipx + 16 * u, tipy - 16 * u); g.stroke(); }}); }},
+ {id:'carry', g:'connective', label:'Carry it', adj:'Carried', line:'It is carried, so it can go where it needs to be.', cue:'carry it across the stage on your hip',
+  fx(k, t){ k.obj({dy:-7 * k.u * Math.abs(Math.sin(t * 3)), rot:0.05 * Math.sin(t * 3), pivot:'b', over:(g, w, h, u) => {
+      g.strokeStyle = P.ink; g.lineWidth = 5 * u; g.beginPath(); g.moveTo(w * 0.18, h * 0.12); g.quadraticCurveTo(w * 0.5, -h * 0.42, w * 0.82, h * 0.12); g.stroke();
+      g.fillStyle = P.rosepink; g.lineWidth = 3 * u; g.beginPath(); g.ellipse(w * 0.5, -h * 0.17, w * 0.13, h * 0.06, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }}); }},
+ {id:'pay', g:'connective', label:'Pay the carer', adj:'Fairly Paid', line:'Whoever cares for it is paid, every time.', cue:'drop one cent in the money box for whoever cared for it',
+  fx(k, t){ const ph = (t % 2.2) / 2.2, land = 0.55; const hop = ph > land ? Math.exp(-(ph - land) * 14) : 0;
+    k.obj({dy:-6 * k.u * hop, pivot:'b'});
+    const g = k.g, u = k.u; if(ph < land){ const y = lerp(0, k.oy + k.oh * 0.15, ease(ph / land)); g.fillStyle = P.mari; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.arc(k.ox + k.ow / 2, y, 12 * u, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = P.ink; g.font = `900 ${13 * u}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('¢', k.ox + k.ow / 2, y); g.textAlign = 'start'; g.textBaseline = 'alphabetic'; }
+    else { g.fillStyle = P.mari; g.font = `900 ${18 * u}px Inter, sans-serif`; g.globalAlpha = 1 - (ph - land) / (1 - land); g.fillText('✦', k.ox + k.ow * 0.8, k.oy - (ph - land) * 40 * u); g.fillText('✦', k.ox + k.ow * 0.05, k.oy - (ph - land) * 30 * u); g.globalAlpha = 1; } }},
+ {id:'letgo', g:'connective', label:'Let it go', adj:'Let-Go', line:'It is held only until it can do it on its own, then let go.', cue:'hold it out flat in both hands, then let it go',
+  fx(k, t){ const ph = (t % 4) / 4, up = Math.sin(ph * Math.PI) ** 2; const g = k.g, u = k.u;
+    k.obj({dy:-k.oh * 0.16 * up, pivot:'b'});
+    g.fillStyle = P.rosepink; g.strokeStyle = P.ink; g.lineWidth = 3 * u; const sep = up * k.ow * 0.1;
+    for(const s of [-1, 1]){ g.beginPath(); g.ellipse(k.ox + k.ow / 2 + s * (k.ow * 0.18 + sep), k.oy + k.oh + 2 * u, k.ow * 0.17, 7 * u, s * 0.1 * up, 0, Math.PI * 2); g.fill(); g.stroke(); } }}
+];
+const careById = {}; CARE.forEach(c => careById[c.id] = c);
+
+/* ════ SCENE ════ */
+function makeScene(objCanvas, eqId, params, careId){
+  const ow = objCanvas.width, oh = objCanvas.height;
+  const W = Math.round(ow * 1.36), H = Math.round(oh * 1.36);
+  const cc = document.createElement('canvas'); cc.width = W; cc.height = H;
+  const oy0 = H - oh - oh * 0.05; cc._pad = {t:oy0 / H, b:(oh * 0.05) / H, l:((W - ow) / 2) / W}; cc._zoom = 1.3;
+  const sc = {obj:objCanvas, cc, k:{g:cc.getContext('2d'), W, H, ow, oh, ox:(W - ow) / 2, oy:oy0, u:oh / 100}, proxy:{img:cc, _tc:null}, eq:eqId, care:careId || null, p:{}, o:{t:0}, ct:0};
+  const e = byId[eqId]; e.params.forEach(q => sc.p[q[0]] = q[5]); if(params) Object.keys(params).forEach(k => { if(k in sc.p) sc.p[k] = +params[k]; });
+  e.init(sc.o, sc.p); paintCare(sc); return sc;
+}
+function setEq(sc, eqId){ sc.eq = eqId; sc.p = {}; byId[eqId].params.forEach(q => sc.p[q[0]] = q[5]); sc.o = {t:0}; byId[eqId].init(sc.o, sc.p); }
+function resetScene(sc){ sc.o = {t:0}; byId[sc.eq].init(sc.o, sc.p); }
+function paintCare(sc){
+  const k = sc.k, g = k.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, k.W, k.H); g.lineJoin = 'round'; g.lineCap = 'round';
+  k.obj = (o = {}) => { const px = k.ox + k.ow / 2, py = o.pivot === 'c' ? k.oy + k.oh / 2 : k.oy + k.oh;
+    g.save(); g.translate(px + (o.dx || 0), py + (o.dy || 0)); g.rotate(o.rot || 0); g.scale(o.sx ?? 1, o.sy ?? 1); g.translate(-k.ow / 2, o.pivot === 'c' ? -k.oh / 2 : -k.oh);
+    if(o.under) { g.save(); o.under(g, k.ow, k.oh, k.u); g.restore(); }
+    g.drawImage(sc.obj, 0, 0, k.ow, k.oh);
+    if(o.over) { g.save(); o.over(g, k.ow, k.oh, k.u); g.restore(); }
+    g.restore(); };
+  const c = sc.care && careById[sc.care];
+  try{ if(c) c.fx(k, sc.ct); else k.obj({}); } catch(err){ console.error(err); k.obj({}); }
+}
+function step(sc, dt){ const e = byId[sc.eq]; sc.ct += dt; sc.o.t += dt; try{ e.step(sc.o, dt, sc.p); stepParts(sc.o, dt); } catch(err){ console.error(e.id, err); } }
+function draw(c, sc, w, h, opt = {}){
+  const e = byId[sc.eq]; paintCare(sc);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  if(opt.bg === null) c.clearRect(0, 0, w, h); else { c.fillStyle = opt.bg || '#fff0f4'; c.fillRect(0, 0, w, h); }
+  const lab = opt.labels ? Math.round(h * 0.15) : 0, s = Math.min(w / 420, (h - lab) / 420);
+  c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip(); c.translate(w / 2, lab + (h - lab) / 2); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
+  try{ e.draw(c, sc.o, sc.proxy, sc.p); drawParts(c, sc.o); } catch(err){ console.error(e.id, err); }
+  c.restore();
+  if(opt.labels){ const fs = Math.max(11, Math.round(h * 0.045)); c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = P.ink;
+    c.font = `900 ${fs}px Inter, system-ui, sans-serif`; c.fillText(e.name + (sc.care ? ' + ' + careById[sc.care].label.toLowerCase() : ''), fs * 0.8, fs * 0.6);
+    c.font = `600 ${Math.round(fs * 0.8)}px Inter, system-ui, sans-serif`; c.fillStyle = '#3a4a36'; c.fillText(`${e.f}    ${sc.o.read || ''}`, fs * 0.8, fs * 0.75 + fs * 1.15); }
+  c.restore();
+}
+function cueFor(eqId, careId, patent){
+  const e = byId[eqId], c = careById[careId];
+  return `Move like ${e.name}: ${e.move}` + (patent && patent.cue ? ` Use her prop: ${patent.cue}.` : '') + (c ? ` Then ${c.cue}.` : '');
+}
+return {EQ, byId, groups, SHORT, CARE, CARE_GROUPS, careById, makeScene, setEq, resetScene, step, draw, cueFor};
+})();
+
+
+/* ════ WORKER ID (shared with the other carebots) ════ */
+const WID_KEY='caretech_worker_id';
+function makeId(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return 'CARE-'+s;}
+let WID='';
+try{WID=new URLSearchParams(location.search).get('wid')||localStorage.getItem(WID_KEY)||'';}catch(e){}
+if(!WID||WID.length<3)WID=makeId();
+try{localStorage.setItem(WID_KEY,WID);}catch(e){}
+document.getElementById('widTop').textContent=WID;
+document.querySelectorAll('.widTxt').forEach(e=>e.textContent=WID);
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* ════ STATE ════ */
+const S={step:0,cat:'sc',pick:null,eq:null,care:null,feel:null,edited:false};
+const STEP_NAMES=['Hello','Patent','Equation','Care','See it','Done'];
+const GUIDE=[
+  ['Hello, worker '+WID+'!','Let’s set a patent by a woman in motion. You pick her invention, an equation, and a way of caring for it.'],
+  ['Pick a patent','Her invention becomes the object that moves. Santa Cruz, nature and carrying patents are all here. Tap one.'],
+  ['Pick an equation','Each one is real mechanical engineering, and each one is also about care. Watch the preview move as you tap.'],
+  ['Pick a movement of care','It is layered on top of the equation. Rock it, hold it steady, mend it, or let it go.'],
+  ['Here it is, moving!','Rename it if you like, change the numbers, then send it to the stage.'],
+  ['Sent to the stage','The performers just got your cue. The CEO in the room will be told to pay you.']
+];
+const CAT_LABEL={sc:'Santa Cruz',nature:'Nature',carry:'Carrying'};
+const CAT_COLOR={sc:'var(--peony)',nature:'var(--pale)',carry:'var(--sky)'};
+const GROUP_COLOR={'The idealizations':'#fbe0a6','Statics and structures':'var(--peony)','Materials':'var(--pale)','Dynamics':'var(--sky)','Machines':'#fbe0a6','Heat and energy':'var(--rosepink)','Fluids':'var(--ice)'};
+
+/* ════ STEPS + NAV ════ */
+function renderSteps(){document.getElementById('steps').innerHTML=STEP_NAMES.slice(1,5).map((n,i)=>{const k=i+1;return `<div class="step-dot ${S.step===k?'on':''} ${S.step>k?'done':''}"><b>${S.step>k?'✓':k}</b><span>${n}</span></div>`;}).join('');}
+function go(n){
+  S.step=n;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  document.getElementById('gTitle').textContent=GUIDE[n][0];document.getElementById('gText').textContent=GUIDE[n][1];
+  document.getElementById('navrow').style.display=(n>=1&&n<=3)?'flex':'none';
+  document.getElementById('tray').style.display=(n>=1&&n<=3)?'block':'none';
+  if(n===2)drawEq();if(n===3)drawCare();if(n===4)buildResult();
+  renderSteps();updateNext();renderTray();window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateNext(){
+  const b=document.getElementById('nextBtn'),h=document.getElementById('navHint');let ok=true,msg='';
+  if(S.step===1){ok=!!S.pick;msg=ok?'Nice pick!':'Tap a patent to pick it';}
+  if(S.step===2){ok=!!S.eq;msg=ok?'Watch it move':'Tap an equation';}
+  if(S.step===3){ok=!!S.care;msg=ok?'Lovely':'Tap a movement of care';}
+  b.disabled=!ok;h.textContent=msg;b.textContent=S.step===3?'See it move ✦':'Next →';
+}
+function next(){if(!document.getElementById('nextBtn').disabled)go(S.step+1);}
+function back(){go(Math.max(0,S.step-1));}
+
+/* ════ PATENT OBJECTS: her patent part, rendered with a clear background ════ */
+const OBJ={},OBJURL={};let oR=null,oS=null,oC=null;
+function trim(src){
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);
+  const d=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=-1,y1=-1;
+  for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++)if(d[(y*c.width+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(x1<0)return c;const p=6;x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(c.width-1,x1+p);y1=Math.min(c.height-1,y1+p);
+  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o;
+}
+function plate(cat,p){
+  const c=document.createElement('canvas');c.width=240;c.height=280;const x=c.getContext('2d');
+  x.fillStyle={sc:'#f6c3d3',nature:'#e4efdc',carry:'#c9dbf2'}[cat];x.strokeStyle='#0d2606';x.lineWidth=8;x.beginPath();x.roundRect?x.roundRect(6,6,228,268,28):x.rect(6,6,228,268);x.fill();x.stroke();
+  x.fillStyle='#0d2606';x.font='900 56px Inter, Arial, sans-serif';x.textAlign='center';x.fillText(p.who.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,3),120,130);
+  x.font='800 24px Inter, Arial, sans-serif';x.fillText(p.short,120,190);x.font='700 18px Inter, Arial, sans-serif';x.fillText(String(p.year),120,226);return c;
+}
+function objCanvas(cat,i){
+  const k=cat+':'+i;if(OBJ[k])return OBJ[k];let out=null;
+  if(window.Kit){try{
+    const T=THREE;
+    if(!oR){const c=document.createElement('canvas');c.width=c.height=380;oR=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});oR.setClearColor(0x000000,0);oR.setSize(380,380,false);
+      oS=new T.Scene();oS.add(new T.AmbientLight(0xffffff,.45));const d=new T.DirectionalLight(0xffffff,.65);d.position.set(3,5,6);oS.add(d);
+      oC=new T.PerspectiveCamera(32,1,.1,50);oC.position.set(0,.9,5.2);oC.lookAt(0,0,0);}
+    const g=Kit.part(cat,i);const box=new T.Box3().setFromObject(g);const size=box.getSize(new T.Vector3()),ctr=box.getCenter(new T.Vector3());
+    const sc=2.2/Math.max(size.x,size.y,size.z,.01);g.scale.setScalar(sc);g.position.set(-ctr.x*sc,-ctr.y*sc,-ctr.z*sc);
+    const w=new T.Group();w.add(g);w.rotation.set(.12,-.5,0);oS.add(w);oR.render(oS,oC);out=trim(oR.domElement);oS.remove(w);
+  }catch(e){console.warn(e);out=null;}}
+  if(!out)out=plate(cat,PATENTS[cat][i]);
+  return OBJ[k]=out;
+}
+function objURL(cat,i){const k=cat+':'+i;return OBJURL[k]||(OBJURL[k]=objCanvas(cat,i).toDataURL('image/png'));}
+
+/* ════ CARDS COLLECTED (shared with Care Inventor) ════ */
+const RTDB=FB_CONFIG.databaseURL;
+function cardKey(cat,p){return (cat+'|'+(p.id||p.title)).replace(/[.#$\[\]\/]/g,'_');}
+const ALL=[];['sc','nature','carry'].forEach(c=>PATENTS[c].forEach((p,i)=>ALL.push({cat:c,i,p,key:cardKey(c,p),no:ALL.length+1})));
+const BYKEY=Object.fromEntries(ALL.map(a=>[a.key,a]));
+const COL_KEY='caretech_inventor_cards_'+WID;
+let COL=new Set();try{COL=new Set(JSON.parse(localStorage.getItem(COL_KEY)||'[]'));}catch(e){}
+let FOUND={};
+function saveCol(){try{localStorage.setItem(COL_KEY,JSON.stringify([...COL]));}catch(e){}document.getElementById('albCount').textContent=COL.size+'/'+ALL.length;}
+async function loadFound(){try{const r=await fetch(RTDB+'/'+PICKS_PATH+'.json');const v=r.ok?await r.json():null;FOUND={};
+  Object.values(v||{}).forEach(d=>(d.cards||[]).forEach(k=>{(FOUND[k]=FOUND[k]||new Set()).add(d.workerId);if(d.workerId===WID)COL.add(k);}));saveCol();if(S.step===1)drawP();}catch(e){}}
+function foundBy(k){return FOUND[k]?FOUND[k].size:0;}
+function badgesHTML(cat,p){const k=cardKey(cat,p),own=COL.has(k),n=foundBy(k);
+  return `<div class="cbadges">${own?'<span class="cbadge own">✓ In your album</span>':'<span class="cbadge new">✦ New card</span>'}${n===0?'<span class="cbadge rare">Nobody has found this one yet</span>':n<=2?`<span class="cbadge rare">Rare · ${n} found</span>`:''}</div>`;}
+saveCol();loadFound();
+
+/* ════ STEP 1: PATENT ════ */
+let pFilter='All';
+function drawP(){
+  const list=PATENTS[S.cat];const groups=['All',...new Set(list.map(p=>p.group))];
+  document.getElementById('catTabs').innerHTML=['sc','nature','carry'].map(c=>`<button class="cat-tab ${c===S.cat?'on':''}" data-c="${c}" style="background:${CAT_COLOR[c]}">${CAT_LABEL[c]} · ${PATENTS[c].length}</button>`).join('');
+  document.getElementById('fP').innerHTML=(groups.length>2?groups.map(g=>`<button class="fchip ${g===pFilter?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join(''):'')+`<button class="fchip" data-r="1" style="background:var(--marigold)">🎲 Surprise me</button>`;
+  const gEl=document.getElementById('gP');
+  gEl.innerHTML=list.map((p,i)=>(pFilter==='All'||p.group===pFilter)?`
+    <div class="pcard ${S.pick&&S.pick.cat===S.cat&&S.pick.i===i?'sel':''}" data-i="${i}" role="button" tabindex="0">
+      <div class="ptop" style="background:${CAT_COLOR[S.cat]}"><span>${esc(p.group)}</span><span>${esc(p.year)}</span></div>
+      <div class="ppic" style="background:${CAT_COLOR[S.cat]}"><img data-o="${S.cat}:${i}" alt=""></div>
+      <div class="pbody">${badgesHTML(S.cat,p)}<h3>${esc(p.title)}</h3><div class="who">${esc(p.who)}</div><div class="blurb">${esc(p.blurb)}</div>
+        ${p.url?`<a class="plink" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">See the real patent ↗</a>`:''}
+        <span class="pick">${S.pick&&S.pick.cat===S.cat&&S.pick.i===i?'Picked':'Pick this'}</span></div>
+    </div>`:'').join('');
+  gEl.querySelectorAll('img[data-o]').forEach((im,j)=>{const [c,i]=im.dataset.o.split(':');setTimeout(()=>{try{im.src=objURL(c,+i);}catch(e){}},j*12);});
+}
+document.getElementById('catTabs').addEventListener('click',e=>{const b=e.target.closest('.cat-tab');if(!b)return;S.cat=b.dataset.c;pFilter='All';drawP();});
+document.getElementById('fP').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;
+  if(b.dataset.r){const c=['sc','nature','carry'][Math.floor(Math.random()*3)];S.cat=c;pFilter='All';const i=Math.floor(Math.random()*PATENTS[c].length);choosePatent(c,i);drawP();
+    const sel=document.querySelector('#gP .sel');if(sel)sel.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  pFilter=b.dataset.g;drawP();});
+function choosePatent(cat,i){S.pick={cat,i};SC=null;updateNext();renderTray();}
+document.getElementById('gP').addEventListener('click',e=>{const c=e.target.closest('.pcard');if(!c)return;choosePatent(S.cat,+c.dataset.i);drawP();});
+document.getElementById('gP').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const c=e.target.closest('.pcard');if(c){choosePatent(S.cat,+c.dataset.i);drawP();}}});
+
+/* ════ STEP 2: EQUATION ════ */
+let eFilter='All';
+function drawEq(){
+  const groups=['All',...MECH.groups];
+  document.getElementById('fE').innerHTML=groups.map(g=>`<button class="fchip ${g===eFilter?'on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('')+`<button class="fchip" data-r="1" style="background:var(--marigold)">🎲 Surprise me</button>`;
+  document.getElementById('gE').innerHTML=MECH.EQ.filter(e=>eFilter==='All'||e.g===eFilter).map(e=>`
+    <div class="pcard ${S.eq===e.id?'sel':''}" data-id="${e.id}" role="button" tabindex="0">
+      <div class="ptop" style="background:${GROUP_COLOR[e.g]||'#fff'}"><span>${esc(e.g)}</span></div>
+      <div class="pbody"><h3>${esc(e.name)}</h3><div class="formula">${esc(e.f)}</div><div class="blurb">${esc(e.care)}</div><div class="moves">Moves: ${esc(e.move)}</div>
+        <span class="pick">${S.eq===e.id?'Picked':'Pick this'}</span></div>
+    </div>`).join('');
+}
+document.getElementById('fE').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;
+  if(b.dataset.r){const pool=MECH.EQ.filter(x=>eFilter==='All'||x.g===eFilter);chooseEq(pool[Math.floor(Math.random()*pool.length)].id);drawEq();
+    const sel=document.querySelector('#gE .sel');if(sel)sel.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  eFilter=b.dataset.g;drawEq();});
+function chooseEq(id){S.eq=id;if(SC)MECH.setEq(SC,id);updateNext();renderTray();}
+document.getElementById('gE').addEventListener('click',e=>{const c=e.target.closest('.pcard');if(!c)return;chooseEq(c.dataset.id);drawEq();});
+document.getElementById('gE').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const c=e.target.closest('.pcard');if(c){chooseEq(c.dataset.id);drawEq();}}});
+
+/* ════ STEP 3: CARE ════ */
+function drawCare(){
+  document.getElementById('careCards').innerHTML=MECH.CARE_GROUPS.map(([k,l,sub])=>`<div class="cgroup cg-${k}"><div class="cgh"><b>${l}</b><span>${sub}</span></div>
+    <div class="carecards">${MECH.CARE.filter(c=>c.g===k).map(c=>`<button class="ccard ${S.care===c.id?'on':''}" data-c="${c.id}"><b>${esc(c.label)}</b><span>${esc(c.line)}</span></button>`).join('')}</div></div>`).join('');
+}
+document.getElementById('careCards').addEventListener('click',e=>{const b=e.target.closest('.ccard');if(!b)return;S.care=b.dataset.c;if(SC){SC.care=S.care;SC.ct=0;}drawCare();updateNext();renderTray();});
+
+/* ════ PREVIEW + LOOP ════ */
+let SC=null;
+function scene(){
+  if(!S.pick)return null;
+  if(!SC||SC._pk!==S.pick.cat+':'+S.pick.i){const keep=SC;SC=MECH.makeScene(objCanvas(S.pick.cat,S.pick.i),S.eq||'equil',keep&&keep.eq===S.eq?keep.p:null,S.care);SC._pk=S.pick.cat+':'+S.pick.i;}
+  if(S.eq&&SC.eq!==S.eq)MECH.setEq(SC,S.eq);
+  SC.care=S.care;return SC;
+}
+function renderTray(){
+  const el=document.getElementById('trayList');if(!el)return;const p=S.pick&&PATENTS[S.pick.cat][S.pick.i],e=S.eq&&MECH.byId[S.eq],c=S.care&&MECH.careById[S.care];
+  el.innerHTML=[[1,'var(--peony)',p?esc(p.title)+' <span style="font-weight:600;color:var(--muted)">by '+esc(p.who)+'</span>':'Patent: not picked yet',p],
+    [2,'#fbe0a6',e?esc(e.name)+' <span style="font-weight:600;color:var(--muted)">'+esc(e.f)+'</span>':'Equation: not picked yet',e],
+    [3,'var(--rosepink)',c?esc(c.label):'Care movement: not picked yet',c]].map(([n,col,t,on])=>`<li class="${on?'':'off'}"><b style="background:${col}">${n}</b><span>${t}</span></li>`).join('');
+}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const cv=S.step===4?document.getElementById('heroCv'):(S.step>=1&&S.step<=3)?document.getElementById('trayCv'):null;
+  if(cv){const x=cv.getContext('2d');const sc=scene();
+    if(sc&&S.eq){MECH.step(sc,dt);MECH.draw(x,sc,cv.width,cv.height,{labels:S.step===4});}
+    else{x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff0f4';x.fillRect(0,0,cv.width,cv.height);
+      if(sc){const o=sc.obj,s=Math.min(cv.width*.5/o.width,cv.height*.6/o.height);x.drawImage(o,cv.width/2-o.width*s/2,cv.height/2-o.height*s/2,o.width*s,o.height*s);}
+      x.fillStyle='#3a4a36';x.font='800 22px Inter, sans-serif';x.textAlign='center';x.fillText(sc?'Now pick an equation':'Pick a patent to begin',cv.width/2,cv.height-30);x.textAlign='start';}}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ════ STEP 4: RESULT ════ */
+function picked(){return{p:PATENTS[S.pick.cat][S.pick.i],e:MECH.byId[S.eq],c:MECH.careById[S.care]};}
+function autoName(){const {p,e,c}=picked();return `The ${c.adj} ${MECH.SHORT[e.id]||e.name} ${p.short}`.replace(/\s+/g,' ');}
+function howLines(){const {p,e}=picked();return[`It moves by ${e.name}: ${e.f}.`,`${e.care}`,`It starts from ${p.who}’s ${p.title} (${p.year}): ${p.idea}.`];}
+function careLines(){const {c}=picked();return[c.line,`Movement of care: ${c.label.toLowerCase()}, chosen by worker ${WID}.`];}
+function cue(){const {p}=picked();return MECH.cueFor(S.eq,S.care,p);}
+const nameEl=document.getElementById('invName');
+nameEl.addEventListener('input',()=>{S.edited=true;});
+nameEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nameEl.blur();}});
+function fmt(v,st){const d=st>=1?0:st>=0.1?1:st>=0.01?2:4;return (+v).toFixed(d);}
+function buildResult(){
+  const {p,e,c}=picked();const sc=scene();MECH.resetScene(sc);sc.ct=0;
+  if(!S.edited)nameEl.textContent=autoName();
+  document.getElementById('sheetNo').textContent='No. '+WID+'-'+String(Date.now()).slice(-4);
+  document.getElementById('srcChips').innerHTML=`<span class="ichip" style="background:${CAT_COLOR[S.pick.cat]}">${esc(p.title)} · ${esc(p.who)}</span><span class="ichip c-eq">${esc(e.name)}</span><span class="ichip c-care">${esc(c.label)}</span>`;
+  document.getElementById('howList').innerHTML=howLines().map(t=>`<li>${esc(t)}</li>`).join('');
+  document.getElementById('careList').innerHTML=careLines().map(t=>`<li class="care">${esc(t)}</li>`).join('');
+  document.getElementById('cueText').textContent=cue();
+  const box=document.getElementById('tuneBox');box.innerHTML='';
+  e.params.forEach(([k,label,mn,mx,st,def,rs])=>{const row=document.createElement('div');row.className='param';
+    row.innerHTML=`<span>${esc(label)}</span><input type="range" min="${mn}" max="${mx}" step="${st}" value="${sc.p[k]}"><span class="val">${fmt(sc.p[k],st)}</span>`;
+    const inp=row.querySelector('input'),v=row.querySelector('.val');inp.addEventListener('input',()=>{sc.p[k]=parseFloat(inp.value);v.textContent=fmt(sc.p[k],st);if(rs)MECH.resetScene(sc);});box.appendChild(row);});
+}
+function itText(){return[nameEl.textContent.trim(),...howLines(),...careLines(),'Stage cue: '+cue()];}
+
+/* ════ VOICE ════ */
+function voice(){const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='en-US'&&/zira|samantha|aria|jenny|michelle|jane|emma|female/i.test(x.name))||v.find(x=>x.lang==='en-US')||v[0];}
+function say(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.05;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u);}
+function speakIt(){say(itText().join(' '));}
+
+/* ════ EXTRA: 6 second video of the animation ════ */
+function saveClip(){
+  const cv=document.getElementById('heroCv'),btn=document.getElementById('clipBtn');
+  if(!cv.captureStream||!window.MediaRecorder){alert('This browser cannot record video. Chrome or Firefox will work.');return;}
+  const type=['video/webm;codecs=vp9','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));if(!type){alert('This browser cannot record video.');return;}
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:6e6}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  rec.onstop=()=>{const url=URL.createObjectURL(new Blob(ch,{type}));const a=document.createElement('a');a.href=url;a.download=('care-mechanics-'+WID+'-'+nameEl.textContent).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,80)+(type.includes('mp4')?'.mp4':'.webm');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);btn.disabled=false;btn.textContent='⬇ Save a 6 second video';};
+  btn.disabled=true;let n=6;btn.textContent='⏺ Recording '+n;rec.start();const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);rec.stop();}else btn.textContent='⏺ Recording '+n;},1000);
+}
+
+/* ════ SAVE ════ */
+function snap(){const c=document.createElement('canvas');c.width=640;c.height=480;const sc=scene();MECH.draw(c.getContext('2d'),sc,640,480,{labels:true});return c.toDataURL('image/jpeg',.8);}
+function objSmall(){const o=objCanvas(S.pick.cat,S.pick.i),s=Math.min(1,220/Math.max(o.width,o.height));const c=document.createElement('canvas');c.width=Math.round(o.width*s);c.height=Math.round(o.height*s);c.getContext('2d').drawImage(o,0,0,c.width,c.height);return c.toDataURL('image/png');}
+let lastRef=null;
+async function submitIt(){
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Sending…';
+  const {p,e,c}=picked();const sc=scene();const key=cardKey(S.pick.cat,p);const fresh=!COL.has(key),first=foundBy(key)===0;
+  const data={game:GAME_ID,workerId:WID,name:nameEl.textContent.trim()||autoName(),
+    patent:{cat:S.pick.cat,key,id:p.id,title:p.title,who:p.who,year:p.year,group:p.group,short:p.short},
+    eq:{id:e.id,name:e.name,f:e.f,group:e.g},params:{...sc.p},care:{id:c.id,label:c.label},
+    cue:cue(),first,lines:[...howLines(),...careLines()],obj:objSmall(),render:snap(),paid:0.01,
+    ts:db?firebase.database.ServerValue.TIMESTAMP:Date.now()};
+  let ok=false;
+  if(db){try{lastRef=db.ref(DB_PATH).push();await Promise.race([lastRef.set(data),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),8000))]);ok=true;}catch(err){console.warn(err);}}
+  if(!ok){try{const k='caretech_care_mechanics_offline';const a=JSON.parse(localStorage.getItem(k)||'[]');data.ts=Date.now();a.push(data);localStorage.setItem(k,JSON.stringify(a.slice(-6)));}catch(err){}}
+  COL.add(key);(FOUND[key]=FOUND[key]||new Set()).add(WID);saveCol();
+  if(db){db.ref(PICKS_PATH).push({workerId:WID,game:GAME_ID,cards:[key],firsts:first?[key]:[],ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});}
+  const a=BYKEY[key];
+  document.getElementById('reveal').innerHTML=`<h2>${fresh?'You found a new inventor!':'Your inventor card'}</h2>
+    <p style="color:var(--muted);font-size:15px;margin-top:6px">${first?'<b style="color:var(--hot)">First find!</b> Nobody had found her before you. ':''}Her cue is on stage now.</p>
+    <div class="icards" style="grid-template-columns:minmax(0,260px);justify-content:center">
+      <div class="icard ${a.cat} flip"><div class="ic-top"><span>${CAT_LABEL[a.cat]}</span><span>No. ${a.no}</span></div>
+        <div class="ic-pic"><img src="${objURL(a.cat,a.i)}" alt="" style="object-fit:contain;padding:12%"></div>
+        <div class="ic-body"><div class="ic-name">${esc(p.who)}</div><div class="ic-title">${esc(p.title)} · ${esc(p.year)}</div>
+          <div class="ic-cue"><b>Stage cue</b>${esc(data.cue)}</div></div>${fresh?'<div class="ic-new">NEW!</div>':''}</div></div>
+    <div class="progress"><i style="width:${COL.size/ALL.length*100}%"></i></div><div style="font-weight:900">${COL.size} of ${ALL.length} inventors in your album</div>`;
+  document.getElementById('doneName').textContent=data.name;
+  document.getElementById('savedNote').textContent=ok?'✓ Saved to the CAREtech board':'Saved on this device only (no connection)';
+  btn.disabled=false;btn.textContent='Send it to the stage ✦';
+  go(5);setTimeout(()=>say('Please pay worker number '+WID.split('').join(' ')+' one cent.'),500);
+}
+const FEEL=['fair','funny','insulting','normal','sad','unsurprised','angry','proud anyway'];
+document.getElementById('feelWords').innerHTML=FEEL.map(f=>`<button class="word" data-f="${f}">${f}</button>`).join('');
+document.getElementById('feelWords').onclick=e=>{const b=e.target.closest('.word');if(!b)return;document.querySelectorAll('#feelWords .word').forEach(x=>x.classList.toggle('on',x===b));S.feel=b.dataset.f;if(db&&lastRef)lastRef.child('feeling').set(S.feel).catch(()=>{});};
+function restart(){S.pick=null;S.eq=null;S.care=null;S.feel=null;S.edited=false;SC=null;lastRef=null;document.querySelectorAll('#feelWords .word').forEach(x=>x.classList.remove('on'));drawP();go(1);}
+
+drawP();go(0);
+</script>
+</body>
+</html>
