@@ -2305,7 +2305,7 @@ const SHORT = {work:'Holding', equil:'Balanced', eff:'Efficient', stress:'Presse
   flow:'Flowing', bern:'Air-Held', visc:'Honey-Slow', reyn:'Turbulent', drag:'Headwind'};
 
 /* ════ CARE MOVEMENTS: layered onto the object itself ════ */
-const CARE_GROUPS = [['tender','Tender','gentle, close, looking after'],['firm','Firm','boundaries, holding steady, saying no'],['attentive','Attentive','watching, listening, noticing'],['connective','Connective','mending, carrying, paying, letting go']];
+const CARE_GROUPS = [['tender','Tender','gentle, close, feeding, cleaning, comforting'],['firm','Firm','protecting, creating structures, boundaries, holding steady, saying no'],['attentive','Attentive','watching, listening, observing, recalibrating, trying to understand'],['connective','Connective','sharing, rethinking and redoing, mending, carrying, paying, letting go']];
 const P = {ink:'#0d2606', rose:'#e0578a', rosepink:'#f3a9c4', peony:'#f6c3d3', mari:'#e8a317', cobalt:'#2f5aa8', sky:'#c9dbf2', leaf:'#67a554', skin:'#f6d7c3', shell:'#fff0f4'};
 const CARE = [
  {id:'rock', g:'tender', label:'Rock it', adj:'Rocked', line:'It is rocked side to side, slow and even, like a baby.', cue:'rock it in your arms like a baby',
@@ -2330,6 +2330,31 @@ const CARE = [
       g.fillStyle = P.rosepink; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.ellipse(w * 0.5, hy, w * 0.16, h * 0.06, 0, 0, Math.PI * 2); g.fill(); g.stroke();
       for(let i = 0; i < 2; i++){ const p2 = (t * 0.6 + i / 2) % 1; g.globalAlpha = 1 - p2; g.fillStyle = P.rose; g.font = `900 ${18 * u}px Inter, sans-serif`; g.fillText('♪', w * (0.1 + i * 0.7), -p2 * h * 0.3); }
       g.globalAlpha = 1; }}); }},
+ {id:'feed', g:'tender', label:'Feed it', adj:'Fed', line:'It is fed, a little at a time, so it has what it needs to keep going.', cue:'offer it a spoonful you cannot see, slowly, three times',
+  fx(k, t){ const g = k.g, u = k.u, ph = (t % 1.8) / 1.8; const tx = k.ox + k.ow * 0.62, ty = k.oy + k.oh * 0.12, sx0 = k.W - 6 * u, sy0 = k.oy - k.oh * 0.05;
+    const m = ph < 0.5 ? ease(ph / 0.5) : ph < 0.65 ? 1 : 1 - ease((ph - 0.65) / 0.35), chomp = ph > 0.5 && ph < 0.65 ? Math.sin((ph - 0.5) / 0.15 * Math.PI) : 0;
+    k.obj({sy:1 - 0.06 * chomp, sx:1 + 0.03 * chomp, pivot:'b'});
+    const x = lerp(sx0, tx, m), y = lerp(sy0, ty, m);
+    g.strokeStyle = '#8a929a'; g.lineWidth = 5 * u; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 * u, y - 14 * u); g.stroke();
+    g.fillStyle = '#c0c8d0'; g.strokeStyle = P.ink; g.lineWidth = 2.5 * u; g.beginPath(); g.ellipse(x, y, 10 * u, 6 * u, -0.4, 0, Math.PI * 2); g.fill(); g.stroke();
+    if(ph < 0.5){ g.fillStyle = P.mari; g.beginPath(); g.arc(x, y - 4 * u, 5 * u, 0, Math.PI * 2); g.fill(); }
+    if(ph > 0.55 && ph < 0.9){ g.globalAlpha = 1 - (ph - 0.55) / 0.35; g.fillStyle = P.rose; g.font = `900 ${16 * u}px Inter, sans-serif`; g.fillText('♥', tx - 8 * u, ty - (ph - 0.55) * 60 * u); g.globalAlpha = 1; } }},
+ {id:'clean', g:'tender', label:'Clean it', adj:'Clean', line:'It is washed and wiped, gently, so it can start fresh.', cue:'wipe it gently with a towel, top to bottom',
+  fx(k, t){ const g = k.g, u = k.u;
+    for(let i = 0; i < 7; i++){ const ph = (t * 0.5 + i / 7) % 1, x = k.ox + k.ow * ((i * 0.37) % 1), y = k.oy + k.oh * (1 - ph * 1.25);
+      g.globalAlpha = 1 - ph; g.strokeStyle = P.cobalt; g.fillStyle = 'rgba(201,219,242,.6)'; g.lineWidth = 2 * u; g.beginPath(); g.arc(x, y, (4 + (i % 3) * 3) * u, 0, Math.PI * 2); g.fill(); g.stroke(); }
+    g.globalAlpha = 1;
+    k.obj({pivot:'b', over:(gg, w, h, uu) => { const cx = w * (0.5 + 0.38 * Math.sin(t * 2.6)), cy = h * (0.3 + 0.25 * (0.5 + 0.5 * Math.sin(t * 0.9)));
+      gg.fillStyle = P.rosepink; gg.strokeStyle = P.ink; gg.lineWidth = 3 * uu; gg.save(); gg.translate(cx, cy); gg.rotate(0.2 * Math.sin(t * 2.6));
+      gg.beginPath(); gg.roundRect ? gg.roundRect(-w * 0.13, -h * 0.07, w * 0.26, h * 0.14, 6 * uu) : gg.rect(-w * 0.13, -h * 0.07, w * 0.26, h * 0.14); gg.fill(); gg.stroke();
+      gg.strokeStyle = P.mari; gg.beginPath(); gg.moveTo(-w * 0.1, 0); gg.lineTo(w * 0.1, 0); gg.stroke(); gg.restore();
+      if(Math.sin(t * 2.6) > 0.9){ gg.fillStyle = P.mari; gg.font = `900 ${16 * uu}px Inter, sans-serif`; gg.fillText('✦', w * 0.85, h * 0.15); } }}); }},
+ {id:'comfort', g:'tender', label:'Comfort it', adj:'Comforted', line:'It is comforted, with a soft hand and a kind word, until it feels safe.', cue:'stroke it slowly and tell it, it will be okay',
+  fx(k, t){ const ph = (t % 2.4) / 2.4, lean = 0.06 * Math.sin(ph * Math.PI);
+    k.obj({rot:-lean, pivot:'b', over:(g, w, h, u) => { const hy = h * (0.1 + 0.6 * ease(ph)), hx = -w * 0.02 + 6 * u * Math.sin(ph * Math.PI);
+      g.fillStyle = P.rosepink; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.ellipse(hx, hy, w * 0.09, h * 0.12, 0.15, 0, Math.PI * 2); g.fill(); g.stroke();
+      for(let i = 0; i < 3; i++){ const p2 = (t * 0.45 + i / 3) % 1; g.globalAlpha = 1 - p2; g.fillStyle = P.rose; g.font = `900 ${(12 + p2 * 10) * u}px Inter, sans-serif`; g.fillText('♥', w * (0.55 + i * 0.15), h * 0.1 - p2 * h * 0.3); }
+      g.globalAlpha = 1; }}); }},
  {id:'boundary', g:'firm', label:'Set a boundary', adj:'Boundaried', line:'It moves to the edge of its space, stops, and says this far and no further.', cue:'walk to the edge of your space, stop, and hold up one hand',
   fx(k, t){ const ph = t % 4; const m = ph < 1.4 ? ease(ph / 1.4) : ph < 3 ? 1 - 0.04 * Math.sin((ph - 1.4) * 9) * Math.exp(-(ph - 1.4) * 4) : 1 - ease((ph - 3) / 1); const lx = k.ox + k.ow * 1.13;
     k.g.save(); k.g.setLineDash([8 * k.u, 7 * k.u]); k.g.strokeStyle = P.mari; k.g.lineWidth = 5 * k.u; k.g.beginPath(); k.g.moveTo(lx, k.oy - k.oh * 0.2); k.g.lineTo(lx, k.oy + k.oh); k.g.stroke(); k.g.restore();
@@ -2340,6 +2365,23 @@ const CARE = [
     k.obj({dx:shake, rot:push * 0.03, pivot:'b', under:(g, w, h, u) => { g.strokeStyle = P.ink; g.lineWidth = 6 * u; g.lineCap = 'round';
       g.beginPath(); g.moveTo(w * 0.15, h); g.lineTo(-w * 0.05, h + 4 * u); g.moveTo(w * 0.85, h); g.lineTo(w * 1.05, h + 4 * u); g.stroke(); }});
     if(push > 0.05){ const x0 = k.ox - k.ow * 0.16 + push * 6 * k.u, y = k.oy + k.oh * 0.5; k.g.fillStyle = P.rose; k.g.beginPath(); k.g.moveTo(x0 + 20 * k.u, y); k.g.lineTo(x0, y - 10 * k.u); k.g.lineTo(x0, y + 10 * k.u); k.g.closePath(); k.g.fill(); } }},
+ {id:'protect', g:'firm', label:'Protect it', adj:'Protected', line:'Something stands between it and harm, and takes the hit instead.', cue:'stand between it and the audience with your arms out',
+  fx(k, t){ const g = k.g, u = k.u, sx = k.ox - k.ow * 0.04, top = k.oy + k.oh * 0.12, bot = k.oy + k.oh * 0.92;
+    for(let i = 0; i < 3; i++){ const ph = (t * 0.8 + i / 3) % 1, y = lerp(top, bot, 0.2 + i * 0.3); const x = ph < 0.5 ? lerp(-6 * u, sx - k.ow * 0.12, ph / 0.5) : lerp(sx - k.ow * 0.12, -6 * u, (ph - 0.5) / 0.5);
+      g.fillStyle = P.rose; g.beginPath(); g.arc(x, y + (ph < 0.5 ? 0 : (ph - 0.5) * 30 * u), 5 * u, 0, Math.PI * 2); g.fill();
+      if(Math.abs(ph - 0.5) < 0.05){ g.fillStyle = P.mari; g.font = `900 ${14 * u}px Inter, sans-serif`; g.fillText('✦', sx - k.ow * 0.16, y); } }
+    k.obj({pivot:'b'});
+    g.fillStyle = P.cobalt; g.strokeStyle = P.ink; g.lineWidth = 3 * u; const L = sx - k.ow * 0.15, R2 = sx;
+    g.beginPath(); g.moveTo(L, top); g.lineTo(R2, top); g.lineTo(R2, bot - k.oh * 0.15); g.quadraticCurveTo(R2, bot, (L + R2) / 2, bot); g.quadraticCurveTo(L, bot, L, bot - k.oh * 0.15); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = P.sky; g.lineWidth = 3 * u; g.beginPath(); g.moveTo((L + R2) / 2, top + 6 * u); g.lineTo((L + R2) / 2, bot - 8 * u); g.stroke(); }},
+ {id:'structure', g:'firm', label:'Build a structure', adj:'Structured', line:'It is given a frame to lean on: routines, rules and supports that hold it up.', cue:'build a frame around it with the broom and your arms',
+  fx(k, t){ const g = k.g, u = k.u, pr = clamp((t % 6) / 4.5, 0, 1), x0 = k.ox - k.ow * 0.06, x1 = k.ox + k.ow * 1.06, y0 = k.oy - k.oh * 0.08, y1 = k.oy + k.oh;
+    const beams = [[x0, y1, x0, y0], [x1, y1, x1, y0], [x0, y0, x1, y0], [x0, (y0 + y1) / 2, x1, (y0 + y1) / 2], [x0, y1, x1, (y0 + y1) / 2], [x1, y1, x0, (y0 + y1) / 2]];
+    const n = pr * beams.length;
+    const drawB = (front) => beams.forEach((b, i) => { if(i >= n) return; if((i >= 2) !== front) return; const f = Math.min(1, n - i);
+      g.strokeStyle = i < 2 ? P.ink : i < 4 ? P.mari : P.cobalt; g.lineWidth = (i < 2 ? 7 : 5) * u; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(lerp(b[0], b[2], f), lerp(b[1], b[3], f)); g.stroke(); });
+    drawB(false); k.obj({pivot:'b'}); g.globalAlpha = 0.85; drawB(true); g.globalAlpha = 1;
+    if(pr >= 1){ g.fillStyle = P.mari; [[x0, y0], [x1, y0], [x0, (y0 + y1) / 2], [x1, (y0 + y1) / 2]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 5 * u, 0, Math.PI * 2); g.fill(); }); } }},
  {id:'sayno', g:'firm', label:'Say no', adj:'No-Saying', line:'It can say no, out loud, and it does not apologize for it.', cue:'shake your head and say no, out loud',
   fx(k, t){ const ph = t % 2.4, on = ph < 0.9;
     k.obj({rot:on ? 0.16 * Math.sin(ph * 26) * (1 - ph / 0.9) : 0, pivot:'b', over:(g, w, h, u) => { if(!on) return;
@@ -2361,11 +2403,49 @@ const CARE = [
     k.obj({rot:lean, pivot:'b'});
     const g = k.g, u = k.u, x = k.ox + k.ow * 0.92, y = k.oy + k.oh * 0.3; g.strokeStyle = P.rose; g.lineWidth = 4 * u;
     for(let i = 0; i < 3; i++){ const ph = (t * 0.8 + i / 3) % 1; g.globalAlpha = 1 - ph; g.beginPath(); g.arc(x, y, (8 + ph * 20) * u, -0.7, 0.7); g.stroke(); } g.globalAlpha = 1; }},
+ {id:'observe', g:'attentive', label:'Observe it', adj:'Observed', line:'It is studied closely and patiently, so its needs are understood before anyone acts.', cue:'study it closely through your hand shaped like a magnifying glass',
+  fx(k, t){ k.obj({pivot:'b', over:(g, w, h, u) => { const cx = w * (0.5 + 0.28 * Math.sin(t * 0.8)), cy = h * (0.45 + 0.18 * Math.sin(t * 1.6)), r = Math.min(w, h) * 0.2;
+      g.fillStyle = 'rgba(201,219,242,.45)'; g.strokeStyle = P.cobalt; g.lineWidth = 6 * u; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.strokeStyle = P.ink; g.lineWidth = 8 * u; g.beginPath(); g.moveTo(cx + r * 0.72, cy + r * 0.72); g.lineTo(cx + r * 1.5, cy + r * 1.5); g.stroke();
+      g.fillStyle = '#fff'; g.globalAlpha = .7; g.beginPath(); g.ellipse(cx - r * 0.35, cy - r * 0.35, r * 0.18, r * 0.1, -0.7, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }}); }},
+ {id:'recal', g:'attentive', label:'Recalibrate it', adj:'Recalibrated', line:'It is checked, adjusted a little, and checked again, until it is right for now.', cue:'stop, check it, adjust it a little, then check again',
+  fx(k, t){ const g = k.g, u = k.u, T = 4.4, ph = t % T, sgn = Math.floor(t / T) % 2 ? 1 : -1; const lv = [1, 0.55, 0.2, 0];
+    let f = 1; if(ph > 0.6){ const s = Math.min(2, Math.floor((ph - 0.6) / 0.9)), q = Math.min(1, ((ph - 0.6) % 0.9) / 0.5); f = lerp(lv[s], lv[s + 1], ease(q)); if(ph > 0.6 + 2.7) f = 0; }
+    const rot = sgn * 0.26 * f; k.obj({rot, pivot:'b'});
+    const cx = k.ox + k.ow / 2, cy = k.oy - k.oh * 0.12, w = k.ow * 0.5, h = 14 * u;
+    g.fillStyle = '#e4efdc'; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.roundRect ? g.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2) : g.rect(cx - w / 2, cy - h / 2, w, h); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(cx - 8 * u, cy - h / 2); g.lineTo(cx - 8 * u, cy + h / 2); g.moveTo(cx + 8 * u, cy - h / 2); g.lineTo(cx + 8 * u, cy + h / 2); g.stroke();
+    g.fillStyle = Math.abs(f) < 0.05 ? P.leaf : P.mari; g.beginPath(); g.arc(cx + rot / 0.26 * w * 0.38, cy, 5 * u, 0, Math.PI * 2); g.fill(); g.stroke(); }},
+ {id:'understand', g:'attentive', label:'Try to understand it', adj:'Understood', line:'Someone keeps asking and wondering until they understand what it needs.', cue:'tilt your head, ask it a question, and wait for the answer',
+  fx(k, t){ const ph = t % 4.2; k.obj({rot:0.08 * Math.sin(t * 1.5), pivot:'b', over:(g, w, h, u) => {
+      if(ph < 3.2){ const n = Math.min(3, Math.floor(ph / 0.9) + 1); for(let i = 0; i < n; i++){ g.fillStyle = [P.cobalt, P.rose, P.leaf][i]; g.font = `900 ${(20 + i * 4) * u}px Inter, sans-serif`; g.fillText('?', w * (0.2 + i * 0.28), -h * 0.06 - (i % 2) * h * 0.1 - Math.sin(t * 3 + i) * 3 * u); } }
+      else { const bx = w * 0.5, by = -h * 0.14; g.fillStyle = P.mari; g.strokeStyle = P.ink; g.lineWidth = 3 * u; g.beginPath(); g.arc(bx, by, 12 * u, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = '#c0c8d0'; g.fillRect(bx - 6 * u, by + 11 * u, 12 * u, 7 * u); g.strokeRect(bx - 6 * u, by + 11 * u, 12 * u, 7 * u);
+        g.strokeStyle = P.mari; g.lineWidth = 3 * u; for(let i = 0; i < 5; i++){ const a = -Math.PI / 2 + (i - 2) * 0.5; g.beginPath(); g.moveTo(bx + Math.cos(a) * 17 * u, by + Math.sin(a) * 17 * u); g.lineTo(bx + Math.cos(a) * 24 * u, by + Math.sin(a) * 24 * u); g.stroke(); } } }}); }},
  {id:'mend', g:'connective', label:'Mend it', adj:'Mended', line:'It is mended, one stitch at a time, instead of thrown away.', cue:'sew an invisible stitch across it, slowly',
   fx(k, t){ const pr = clamp((t % 3.4) / 2.6, 0, 1);
     k.obj({pivot:'b', over:(g, w, h, u) => { const n = 12, x0 = w * 0.06, x1 = w * 0.94, y = h * 0.5; g.strokeStyle = P.rose; g.lineWidth = 3.5 * u; g.lineCap = 'round'; let tipx = x0, tipy = y;
       for(let i = 0; i < n * pr; i++){ const xa = x0 + (x1 - x0) * i / n, xb = x0 + (x1 - x0) * (i + 0.7) / n; g.beginPath(); g.moveTo(xa, y - 7 * u); g.lineTo(xb, y + 7 * u); g.stroke(); tipx = xb; tipy = y + 7 * u; }
       g.strokeStyle = '#8a929a'; g.lineWidth = 2.5 * u; g.beginPath(); g.moveTo(tipx, tipy); g.lineTo(tipx + 16 * u, tipy - 16 * u); g.stroke(); }}); }},
+ {id:'share', g:'connective', label:'Share it', adj:'Shared', line:'It is shared, passed along so someone else can use it too.', cue:'hand it to someone near you, then take it back and pass it on',
+  fx(k, t){ const m = 0.5 - 0.5 * Math.cos(t * 1.6), g = k.g, u = k.u;
+    g.globalAlpha = 0.45 * m; k.obj({dx:k.ow * 0.14 * m, dy:-4 * u * m, pivot:'b'}); g.globalAlpha = 1;
+    k.obj({dx:-k.ow * 0.1 * m, pivot:'b'});
+    if(m > 0.3){ const y = k.oy - k.oh * 0.08; g.strokeStyle = P.leaf; g.lineWidth = 4 * u; g.beginPath(); g.arc(k.ox + k.ow / 2, y + k.oh * 0.1, k.ow * 0.18, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+      g.fillStyle = P.leaf; const ex = k.ox + k.ow / 2 + Math.cos(Math.PI * 1.85) * k.ow * 0.18, ey = y + k.oh * 0.1 + Math.sin(Math.PI * 1.85) * k.ow * 0.18;
+      g.beginPath(); g.moveTo(ex + 8 * u, ey + 4 * u); g.lineTo(ex - 4 * u, ey - 6 * u); g.lineTo(ex - 6 * u, ey + 8 * u); g.closePath(); g.fill(); } }},
+ {id:'redo', g:'connective', label:'Rethink and redo it', adj:'Redone', line:'It is allowed to go back, rethink, and try again a different way.', cue:'do it once, undo it, rethink, and try it again a different way',
+  fx(k, t){ const g = k.g, u = k.u, ph = t % 4; let dx = 0, dy = 0, rot = 0, ghost = false;
+    if(ph < 1.2){ const q = ease(ph / 1.2); dx = k.ow * 0.12 * q; rot = 0.12 * q; }
+    else if(ph < 1.7){ const q = ease((ph - 1.2) / 0.5); dx = k.ow * 0.12 * (1 - q); rot = 0.12 * (1 - q); ghost = true; }
+    else if(ph < 2.2){ }
+    else if(ph < 3.4){ const q = (ph - 2.2) / 1.2; dy = -k.oh * 0.12 * Math.sin(q * Math.PI); rot = -0.08 * Math.sin(q * Math.PI); }
+    if(ghost){ g.globalAlpha = 0.3; k.obj({dx:k.ow * 0.12, rot:0.12, pivot:'b'}); g.globalAlpha = 1; }
+    k.obj({dx, dy, rot, pivot:'b'});
+    const cx = k.ox + k.ow * 0.85, cy = k.oy - k.oh * 0.12;
+    if(ghost){ g.strokeStyle = P.rose; g.lineWidth = 5 * u; g.beginPath(); g.arc(cx, cy, 12 * u, -0.3, Math.PI * 1.5); g.stroke(); g.fillStyle = P.rose; g.beginPath(); g.moveTo(cx + 14 * u, cy - 2 * u); g.lineTo(cx + 6 * u, cy - 12 * u); g.lineTo(cx + 18 * u, cy - 12 * u); g.closePath(); g.fill(); }
+    else if(ph >= 1.7 && ph < 2.2){ g.fillStyle = '#fff'; g.strokeStyle = P.ink; g.lineWidth = 3 * u; for(const [x, y, r] of [[cx - 16 * u, cy + 10 * u, 3], [cx - 8 * u, cy + 2 * u, 5], [cx + 6 * u, cy - 10 * u, 14]]){ g.beginPath(); g.arc(x, y, r * u, 0, Math.PI * 2); g.fill(); g.stroke(); }
+      g.fillStyle = P.cobalt; g.font = `900 ${14 * u}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('hmm', cx + 6 * u, cy - 10 * u); g.textAlign = 'start'; g.textBaseline = 'alphabetic'; } }},
  {id:'carry', g:'connective', label:'Carry it', adj:'Carried', line:'It is carried, so it can go where it needs to be.', cue:'carry it across the stage on your hip',
   fx(k, t){ k.obj({dy:-7 * k.u * Math.abs(Math.sin(t * 3)), rot:0.05 * Math.sin(t * 3), pivot:'b', over:(g, w, h, u) => {
       g.strokeStyle = P.ink; g.lineWidth = 5 * u; g.beginPath(); g.moveTo(w * 0.18, h * 0.12); g.quadraticCurveTo(w * 0.5, -h * 0.42, w * 0.82, h * 0.12); g.stroke();
