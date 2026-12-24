@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>✦ CAREtech · Carebot 39 · Mother in the Machine</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--hot:#ff2d6b;--candy:#ff85b3;--blush:#ffb3cf;--cream:#fff5f8;--maroon:#6f001e;--bg:#1a0012;--color:#bf004d;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--cream);font-family:'Quicksand',sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;}
+body{min-height:100vh;overflow:hidden;user-select:none;-webkit-user-select:none;}
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 10% 15%,rgba(180,0,50,.4) 0%,transparent 55%),
+  radial-gradient(ellipse 60% 70% at 90% 85%,rgba(120,0,30,.35) 0%,transparent 55%),
+  linear-gradient(160deg,#220008,#180008 45%,#120005);}
+#scene{position:fixed;inset:0;z-index:10;touch-action:none;}
+#scene canvas{display:block;width:100%!important;height:100%!important;}
+.back-link{position:fixed;top:14px;left:18px;z-index:100;font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,180,210,.5);text-decoration:none;padding:6px 14px;border-radius:999px;background:rgba(10,0,6,.6);border:1px solid rgba(255,60,120,.2);}
+.back-link:hover{color:var(--cream);border-color:var(--hot);}
+.chip{position:fixed;top:14px;right:18px;z-index:100;padding:6px 14px;border-radius:999px;border:1px solid var(--color);color:var(--color);background:rgba(255,45,107,.12);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+
+/* one line of text at a time */
+#say{position:fixed;top:13vh;left:50%;transform:translateX(-50%);z-index:60;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(22px,4vw,42px);letter-spacing:-.01em;text-align:center;white-space:nowrap;color:var(--cream);text-shadow:0 0 24px rgba(255,45,107,.6);opacity:0;transition:opacity .6s;pointer-events:none;}
+#say.on{opacity:1}
+
+/* floating words */
+.word{position:fixed;z-index:50;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(14px,2vw,20px);color:var(--cream);padding:8px 16px;border-radius:999px;background:rgba(255,45,107,.18);border:1.5px solid rgba(255,130,180,.6);box-shadow:0 0 18px rgba(255,45,107,.35);cursor:pointer;white-space:nowrap;transition:left .7s cubic-bezier(.5,0,.4,1),top .7s cubic-bezier(.5,0,.4,1),transform .7s,opacity .7s;animation:bob 3.2s ease-in-out infinite;}
+.word:hover{background:rgba(255,45,107,.38)}
+.word b{color:var(--candy)}
+.word.gone{transform:scale(.2);opacity:0;pointer-events:none}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* hold ring */
+#ring{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:60;width:86px;height:86px;opacity:0;transition:opacity .5s;pointer-events:none}
+#ring.on{opacity:1}
+#ring circle{fill:none;stroke-width:7}
+
+/* end choices */
+#ask{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:70;display:none;gap:12px}
+#ask.on{display:flex}
+.btn{font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:11px 26px;border-radius:999px;cursor:pointer;border:1.5px solid rgba(255,100,160,.7);background:rgba(255,45,107,.16);color:var(--blush);white-space:nowrap;}
+.btn:hover{background:rgba(255,45,107,.34);color:var(--cream)}
+.btn.hot{background:linear-gradient(135deg,#ff2d6b,#c4005a);color:var(--cream);box-shadow:0 4px 20px rgba(255,45,107,.5)}
+#end{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:70;display:none;gap:10px}
+#end.on{display:flex}
+.need{position:fixed;z-index:65;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;font-size:30px;display:flex;align-items:center;justify-content:center;background:rgba(255,245,248,.92);border:3px solid var(--hot);box-shadow:0 0 22px rgba(255,45,107,.6);cursor:pointer;animation:pop .35s ease-out;transition:transform .2s,opacity .3s}
+.need::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(255,133,179,.7);clip-path:inset(0 0 0 0);animation:fuse var(--life) linear forwards}
+.need.ok{transform:scale(1.5);opacity:0}.need.miss{transform:scale(.4);opacity:0;filter:grayscale(1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes fuse{from{opacity:1}to{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.word{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<a class="back-link" href="caretech-bots-only.html">← All Carebots</a>
+<div class="chip">bot game 39 · mother in the machine</div>
+
+<div id="scene"></div>
+<div id="say"></div>
+<svg id="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" stroke="rgba(255,130,180,.2)"/><circle id="ringFill" cx="43" cy="43" r="36" stroke="#ff2d6b" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 43 43)"/></svg>
+<div id="ask"><button class="btn" data-a="you">you</button><button class="btn" data-a="machine">the machine</button></div>
+<div id="end">
+  <button class="btn" id="again">↺</button>
+  <a class="btn hot" href="caretech-bots-only.html">all bots →</a>
+</div>
+
+<script>
+/* ══ CAREBOT 39 · MOTHER IN THE MACHINE ══════════════════════
+   In the Mother of All Demos, the HITs are now bot games. This page is bot game 39.
+   1. REVEAL  tap the computing words; each one pushes the mother off the tile.
+   2. CARE    needs pop up around her (food, water, sleep, comfort). Tend each before it fades;
+              every one tended brings her back, every one missed lets her slip.
+   3. ASK     who cared?
+   All on-screen text lives in TEXT and WORDS below.
+   ════════════════════════════════════════════════════════════ */
+const TEXT = {
+  start:   'tap the words',
+  reveal1: 'the word stays.',
+  reveal2: 'the mother leaves.',
+  care:    'take care of her',
+  cared:   'care is attention.',
+  ask:     'who cared?',
+  you:     'you did.',
+  machine: 'it can’t. you did.'
+};
+const WORDS = [['mother','board'],['daughter','board'],['parent',' node'],['child',' node'],['parent',' process'],['orphan',' process']];
+const TILE_COLOR = 0xbf004d, BOT_IDX = 38;
+
+const sayEl = document.getElementById('say');
+function say(t, ms){ sayEl.classList.remove('on'); setTimeout(()=>{ sayEl.textContent = t; if(t) sayEl.classList.add('on'); }, ms===0?0:350); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ── three.js scene (same look as the carebot tiles) ── */
+const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const host = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({antialias:!isMobile, alpha:true});
+renderer.setClearColor(0x000000,0); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(44,1,0.1,100);
+function resize(){ const W=innerWidth,H=innerHeight; renderer.setSize(W,H); camera.aspect=W/H; camera.updateProjectionMatrix(); }
+resize(); addEventListener('resize', resize);
+scene.add(new THREE.AmbientLight(0x3a0a20,2.5));
+const sun=new THREE.DirectionalLight(0xffb3cf,2.2); sun.position.set(6,18,10); scene.add(sun);
+const rim=new THREE.DirectionalLight(0xff2d6b,1.2); rim.position.set(-10,6,-8); scene.add(rim);
+const sGeo=new THREE.BufferGeometry(), sPos=new Float32Array(900);
+for(let i=0;i<900;i++) sPos[i]=(Math.random()-.5)*(i%3===1?20:60);
+sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));
+scene.add(new THREE.Points(sGeo,new THREE.PointsMaterial({color:0xffb3cf,size:0.10,transparent:true,opacity:0.7})));
+
+const TW=3.4,TD=2.8,TH=0.55;
+function addM(g,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;}
+const bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d), sp=(r)=>new THREE.SphereGeometry(r,10,10), cy=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,8);
+function mk(c,ei=0){const m=new THREE.MeshLambertMaterial({color:c,transparent:true});if(ei){m.emissive=new THREE.Color(c);m.emissiveIntensity=ei;}return m;}
+function face(g,y,z){const e=mk(0xffffff,1.2);[-0.17,0.17].forEach(x=>addM(g,sp(0.065),e,x,y,z));addM(g,bx(0.26,0.055,0.045),mk(0xff2d6b,0.8),0,y-0.18,z);}
+
+// carebot 39 (type 8)
+function carebot(col){
+  const g=new THREE.Group(), hm=mk(col), bm=mk(new THREE.Color(col).lerp(new THREE.Color(0x080002),0.62));
+  const hc=new THREE.Color(col).lerp(new THREE.Color(0xff85b3),0.52), hair=mk(hc,0.14);
+  addM(g,sp(0.36),hm,0,1.0,0); addM(g,cy(0.045,0.28,0.56),hair,0,1.50,0);
+  addM(g,bx(0.11,0.66,0.13),hair,-0.38,0.84,0); addM(g,bx(0.11,0.66,0.13),hair,0.38,0.84,0);
+  addM(g,sp(0.075),mk(0xff2d6b,0.8),0,1.82,0); face(g,1.02,0.35);
+  addM(g,bx(0.70,0.50,0.42),bm,0,0.54,0); addM(g,bx(0.18,0.44,0.18),bm,-0.46,0.54,0); addM(g,bx(0.18,0.44,0.18),bm,0.46,0.54,0);
+  addM(g,bx(0.20,0.36,0.20),bm,-0.18,0.16,0); addM(g,bx(0.20,0.36,0.20),bm,0.18,0.16,0);
+  return g;
+}
+// the mother: a soft human figure, bigger, warm
+function mother(){
+  const g=new THREE.Group(), skin=mk(0xffb3cf,0.15), dress=mk(0xff85b3,0.1), hair=mk(0x6f001e,0.1);
+  addM(g,sp(0.30),skin,0,1.62,0); addM(g,sp(0.33),hair,0,1.70,-0.06);
+  addM(g,cy(0.20,0.46,0.95),dress,0,0.82,0);
+  const a1=addM(g,cy(0.07,0.07,0.62),skin,-0.30,1.02,0.10); a1.rotation.z=0.35;
+  const a2=addM(g,cy(0.07,0.07,0.62),skin,0.30,1.02,0.10); a2.rotation.z=-0.35;
+  addM(g,cy(0.08,0.08,0.36),skin,-0.12,0.18,0); addM(g,cy(0.08,0.08,0.36),skin,0.12,0.18,0);
+  const e=mk(0x3a0010);[-0.1,0.1].forEach(x=>addM(g,sp(0.035),e,x,1.65,0.27));
+  const m=addM(g,new THREE.TorusGeometry(0.07,0.018,5,10,Math.PI),mk(0xff2d6b,0.6),0,1.56,0.27); m.rotation.x=Math.PI;
+  return g;
+}
+const tile=new THREE.Group(); scene.add(tile);
+addM(tile,bx(TW,TH,TD),mk(0x0d0006),0,TH/2,0);
+const cap=mk(TILE_COLOR,0.12); addM(tile,bx(TW,0.07,TD),cap,0,TH+0.035,0);
+
+// tile label: name only
+const cv=document.createElement('canvas'); cv.width=512; cv.height=256; const c2=cv.getContext('2d');
+c2.fillStyle='rgba(8,0,5,0.82)'; c2.fillRect(0,0,512,256);
+c2.textAlign='center'; c2.font='bold 20px Nunito,sans-serif'; c2.fillStyle='#bf004d'; c2.fillText('CAREBOT-39',256,40);
+c2.font='900 30px Nunito,sans-serif'; c2.fillStyle='#fff5f8'; c2.fillText('MOTHER IN THE MACHINE',256,84);
+const label=new THREE.Mesh(new THREE.PlaneGeometry(TW-0.1,TD-0.1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
+label.rotation.x=-Math.PI/2; label.position.y=TH+0.075; tile.add(label);
+
+const bot=carebot(new THREE.Color(TILE_COLOR)); bot.scale.setScalar(0.82); scene.add(bot);
+const mom=mother(); mom.scale.setScalar(0.62); scene.add(mom);
+const glow=new THREE.PointLight(0xff2d6b,0,8); scene.add(glow);
+// orbiting "words" inside the machine
+const orbiters=[];
+function addOrbiter(){ const o=new THREE.Mesh(sp(0.08),mk(0xff85b3,1)); o.userData.a=Math.random()*6.28; o.userData.r=1.9+Math.random()*0.5; scene.add(o); orbiters.push(o); }
+// hearts
+const hCanvas=document.createElement('canvas'); hCanvas.width=hCanvas.height=64; const hc2=hCanvas.getContext('2d');
+hc2.fillStyle='#ff2d6b'; hc2.font='54px serif'; hc2.textAlign='center'; hc2.fillText('♥',32,50);
+const hTex=new THREE.CanvasTexture(hCanvas), hearts=[];
+function heart(x,y,z){ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:hTex,transparent:true})); s.position.set(x,y,z); s.scale.setScalar(0.35); s.userData.v=0.012+Math.random()*0.01; scene.add(s); hearts.push(s); }
+function setOpacity(g,o){ g.traverse(m=>{ if(m.material) m.material.opacity=o; }); }
+
+/* ── orbit (drag) ── */
+let sph={theta:0.2,phi:0.78,radius:isMobile?8:8.5}, drag=false, pm={x:0,y:0};
+host.addEventListener('pointerdown',e=>{ if(state==='care') return; drag=true; pm={x:e.clientX,y:e.clientY}; });
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{ if(!drag) return; sph.theta-=(e.clientX-pm.x)*0.007; sph.phi=Math.max(0.3,Math.min(1.25,sph.phi+(e.clientY-pm.y)*0.006)); pm={x:e.clientX,y:e.clientY}; });
+
+/* ── game state ── */
+let state='reveal', pushed=0, momX=0.55, momY=0, momFall=0, holding=false, care=0, done=false;
+const ringFill=document.getElementById('ringFill'), ring=document.getElementById('ring');
+let wordEls=[];
+
+function toScreen(v){ const p=v.clone().project(camera); return {x:(p.x+1)/2*innerWidth, y:(1-p.y)/2*innerHeight}; }
+
+function start(){
+  state='reveal'; pushed=0; momX=0.55; momY=0; momFall=0; care=0; done=false; clearNeeds(); needTimer=0; holding=false;
+  orbiters.forEach(o=>scene.remove(o)); orbiters.length=0;
+  setOpacity(mom,1); glow.intensity=0;
+  document.getElementById('ask').classList.remove('on'); document.getElementById('end').classList.remove('on');
+  ring.classList.remove('on'); ringFill.style.strokeDashoffset=226;
+  wordEls.forEach(w=>w.remove()); wordEls=[];
+  const spots=[[.12,.30],[.80,.28],[.08,.62],[.84,.60],[.22,.82],[.70,.84]];
+  WORDS.forEach(([a,b],i)=>{
+    const el=document.createElement('button'); el.className='word';
+    el.innerHTML='<b>'+a+'</b>'+b;
+    el.style.left=(spots[i][0]*innerWidth)+'px'; el.style.top=(spots[i][1]*innerHeight)+'px';
+    el.style.animationDelay=(i*0.4)+'s';
+    el.onclick=()=>take(el); document.body.appendChild(el); wordEls.push(el);
+  });
+  say(TEXT.start,0);
+}
+
+function take(el){
+  if(el.classList.contains('gone') || state!=='reveal') return;
+  const c=toScreen(new THREE.Vector3(0,TH,0));
+  el.style.left=(c.x-el.offsetWidth/2)+'px'; el.style.top=(c.y-el.offsetHeight/2)+'px'; el.classList.add('gone');
+  setTimeout(addOrbiter,650);
+  pushed++;
+  if(pushed===WORDS.length) setTimeout(reveal,900);
+}
+
+async function reveal(){
+  state='falling'; say('',0);
+  await wait(1600); say(TEXT.reveal1);
+  await wait(2200); say(TEXT.reveal2);
+  await wait(2600);
+  state='care'; say(TEXT.care); ring.classList.add('on');
+}
+
+/* ── CARE GAME: needs pop up; tend each one before it fades ── */
+const NEEDS=['🍼','💧','🌙','🤍','🧸','🍲'];
+let needTimer=0, needs=[];
+function needAt(){ const v=new THREE.Vector3(momX, Math.max(tile.position.y+TH+0.6, tile.position.y+TH+0.04+momY+1.0), -0.1); const p=v.clone().project(camera); return {x:(p.x+1)/2*innerWidth+(Math.random()-.5)*220, y:(1-p.y)/2*innerHeight-60+(Math.random()-.5)*120}; }
+function spawnNeed(){
+  const life=Math.max(1600,3200-care*1400);
+  const el=document.createElement('button'); el.className='need'; el.textContent=NEEDS[Math.floor(Math.random()*NEEDS.length)];
+  const at=needAt(); el.style.left=Math.max(40,Math.min(innerWidth-40,at.x))+'px'; el.style.top=Math.max(90,Math.min(innerHeight-140,at.y))+'px';
+  el.style.setProperty('--life',life+'ms');
+  const n={el,t:setTimeout(()=>{ if(!el.isConnected) return; el.classList.add('miss'); care=Math.max(0,care-0.07); setTimeout(()=>el.remove(),300); },life)};
+  el.onpointerdown=ev=>{ ev.stopPropagation(); if(state!=='care') return; clearTimeout(n.t); el.classList.add('ok'); care=Math.min(1,care+0.13); for(let i=0;i<4;i++) careHeart(); setTimeout(()=>el.remove(),250); };
+  document.body.appendChild(el); needs.push(n);
+}
+function careHeart(){ heart(momX+(Math.random()-.5)*0.6, tile.position.y+TH+1+momY, (Math.random()-.5)*0.6); }
+function clearNeeds(){ needs.forEach(n=>{clearTimeout(n.t); n.el.remove();}); needs=[]; }
+
+async function cared(){
+  state='cared'; clearNeeds(); ring.classList.remove('on');
+  say(TEXT.cared);
+  await wait(2600); say(TEXT.ask); document.getElementById('ask').classList.add('on');
+}
+document.querySelectorAll('#ask .btn').forEach(b=>b.onclick=async()=>{
+  document.getElementById('ask').classList.remove('on');
+  try{ const k='cb39-answers', a=JSON.parse(localStorage.getItem(k)||'[]'); a.push({who:b.dataset.a,t:Date.now()}); localStorage.setItem(k,JSON.stringify(a)); }catch(_){}
+  say(TEXT[b.dataset.a]);
+  await wait(1800); document.getElementById('end').classList.add('on');
+});
+document.getElementById('again').onclick=()=>start();
+
+/* ── animate ── */
+let t=0;
+const xF=0.28+(BOT_IDX%7)*0.07, zF=0.21+(BOT_IDX%5)*0.09, xP=(BOT_IDX*2.39)%6.28, zP=(BOT_IDX*1.73)%6.28;
+function frame(){
+  requestAnimationFrame(frame); t+=0.016;
+  camera.position.set(sph.radius*Math.sin(sph.phi)*Math.sin(sph.theta), sph.radius*Math.cos(sph.phi)+1.2, sph.radius*Math.sin(sph.phi)*Math.cos(sph.theta));
+  camera.lookAt(0,1,0);
+  const ty=Math.sin(t*1.1)*0.06; tile.position.y=ty;
+  const top=ty+TH+0.04;
+
+  // the mother: pushed toward the edge by each word, then off
+  if(state==='reveal'){ const target=0.55+pushed*0.17; momX+=(target-momX)*0.05; momY=0; }
+  else if(state==='falling'){ momX+=( TW/2+0.6-momX)*0.04; if(momX>TW/2) { momFall+=0.004; momY-=momFall; } setOpacity(mom,Math.max(0,1+momY/2.5)); }
+  else if(state==='care'){
+    needTimer-=16; if(needTimer<=0){ spawnNeed(); needTimer=850+Math.random()*450; } care=Math.max(0,care-0.0005);
+    ringFill.style.strokeDashoffset=226*(1-care);
+    const outX=TW/2+0.6, inX=0.55;
+    momX=outX+(inX-outX)*care; momY=-2.5*(1-care);
+    setOpacity(mom,Math.min(1,0.15+care));
+    glow.intensity=care*4;
+    if(care>=0.97 && !done){ done=true; cared(); }
+  }
+  else { momX+=(0.55-momX)*0.1; momY=0; setOpacity(mom,1); glow.intensity=4; if(Math.random()<0.05) heart(momX,top+1.2,0); }
+  mom.position.set(momX, top+momY, -0.1);
+  mom.rotation.z = state==='falling' ? Math.min(1.2,(momX-TW/2)*1.2) : 0;
+
+  // the carebot roams; once she is back it stays at her side
+  if(state==='cared'){ bot.position.x+=((momX-0.75)-bot.position.x)*0.05; bot.position.z+=(0.2-bot.position.z)*0.05; bot.rotation.y=Math.PI/2; }
+  else { const hx=TW/2*0.5, hz=TD/2*0.6; bot.position.x=Math.sin(t*xF+xP)*hx-0.4; bot.position.z=Math.cos(t*zF+zP)*hz;
+    bot.rotation.y=Math.atan2(Math.cos(t*xF+xP)*xF, -Math.sin(t*zF+zP)*zF); }
+  bot.position.y=top; bot.scale.setScalar(0.82*(1+Math.sin(t*1.4)*0.05));
+  glow.position.set(momX,top+1.6,0.8);
+
+  orbiters.forEach((o,i)=>{ o.userData.a+=0.012; o.position.set(Math.cos(o.userData.a)*o.userData.r, top+0.4+Math.sin(t*2+i)*0.15, Math.sin(o.userData.a)*o.userData.r*0.8); });
+  for(let i=hearts.length-1;i>=0;i--){ const h=hearts[i]; h.position.y+=h.userData.v; h.material.opacity-=0.008; if(h.material.opacity<=0){ scene.remove(h); hearts.splice(i,1); } }
+  renderer.render(scene,camera);
+}
+frame(); start();
+</script>
+</body>
+</html>
