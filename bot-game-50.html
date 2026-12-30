@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAREtech · Bot Game 50 · Become the Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbe6ec;--ink:#0d2606;--ink2:#3a4a36;--berry:#8c1b4c;--rose:#c93f74;--pink:#e0578a;--wine:#49091d;--navy:#14284b;--cobalt:#2f5aa8;--sky:#c9dbf2;--green:#2c671a;--leaf:#67a554;--pale:#e4efdc;--marigold:#e8a317;--orange:#c05839;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fbe6ec;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:700;min-height:100vh}
+button,input{font:inherit;color:inherit}
+.top{background:var(--navy);color:#fff0f4;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;border-bottom:3px solid var(--ink);font-size:13px}
+.top a{color:#fff0f4;text-decoration:none;font-weight:900}.top a:first-child{font-size:17px}.top a span{color:var(--marigold)}.top b{background:#fff0f4;color:var(--ink);border-radius:8px;padding:6px 12px}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.step{display:none}.step.on{display:block}
+h1{font-weight:900;font-size:clamp(27px,4.4vw,48px);line-height:1.04;letter-spacing:-.03em;margin-bottom:8px;text-wrap:balance}
+p{font-size:16px;line-height:1.4}
+#deal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+#deal button{border:3px solid var(--ink);border-radius:20px;background:#c9dbf2;box-shadow:0 6px 0 var(--ink);aspect-ratio:1/1.18;max-height:56vh;width:100%;overflow:hidden;cursor:pointer;padding:0;transition:transform .15s;animation:deal .5s both}
+#deal button:nth-child(2){animation-delay:.12s}#deal button:nth-child(3){animation-delay:.24s}@keyframes deal{from{opacity:0;transform:translateY(-40px) rotate(-8deg)}}
+#deal button:hover,#deal button:focus-visible{transform:translateY(-5px) rotate(-1deg)}
+.two[hidden]{display:none!important}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start}
+#pic{border:3px solid var(--ink);border-radius:22px;background:#c9dbf2;box-shadow:0 6px 0 var(--ink);height:min(66vh,540px);overflow:hidden}#pic svg{width:100%;height:100%;display:block}
+#code{background:var(--navy);border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);padding:16px 18px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:600;font-size:clamp(15px,1.7vw,18px);line-height:1.45;color:#fff0f4;margin-bottom:14px}
+#code div{margin:0 0 .55em;overflow-wrap:break-word;opacity:0}#code div.on{opacity:1}#code i{font-style:normal;color:#f7e2a8}#code q{quotes:none;color:#ff9d8a}#code q::before,#code q::after{content:"'"}#code .c{color:#8fc3e8}
+label{font-weight:900;font-size:17px;display:block;margin-top:14px}
+input{width:100%;font-weight:800;font-size:16px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:10px 12px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{border:2.5px solid var(--ink);border-radius:999px;background:#fff;font-weight:800;font-size:15px;padding:9px 15px;cursor:pointer}.chips button[aria-pressed=true]{background:var(--marigold)}
+.btn{border:2.5px solid var(--ink);border-radius:999px;background:var(--marigold);font-weight:900;font-size:17px;padding:11px 24px;box-shadow:0 4px 0 var(--ink);cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn.w{background:#fff;font-size:14px;padding:8px 16px}.btn:disabled{opacity:.4;cursor:default}
+.go{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+@media(max-width:760px){main{padding-top:14px}#deal{gap:9px}#deal button{border-radius:14px}.two{grid-template-columns:1fr;gap:16px}#pic{height:30vh}}
+@media(prefers-reduced-motion:reduce){#deal button{animation:none}}
+</style></head><body>
+<!-- path -->
+<script>
+/* THE GAMEPATH THROUGH THE GAMES. This player's own browser remembers the games they finished, so it still knows
+   after they scan another code. After every ORDER_EVERY games, "next game" goes to Orders for the CEO (02).
+   The player first dresses the CEO in Become the Bot (50), then directs the CEO to do a robot's work (the short part of 46), then gives the order. 02 and 50 do not count, and they are skipped everywhere else in the order. */
+const ORDER_EVERY=3, SYS=49;
+const GAMEPATH=(()=>{
+  const K='botgames-path', pad=n=>String(n).padStart(2,'0'), file=n=>'bot-game-'+pad(n)+'.html';
+  // before there were 49 games, Human Computers was 01. Old lists kept in this browser move up by five, once.
+  try{ if(!localStorage.getItem('botgames-49')){ const d=JSON.parse(localStorage.getItem('botgames-done')||'[]'); localStorage.setItem('botgames-done',JSON.stringify(d.map(n=>pad(+n+5)))); localStorage.setItem('botgames-49','1'); } }catch(_){}
+  let mem={since:0,recent:[],played:[],last:'',orders:0};
+  const get=()=>{ try{ mem=Object.assign(mem,JSON.parse(localStorage.getItem(K)||'{}')); }catch(_){} return mem; }, put=()=>{ try{ localStorage.setItem(K,JSON.stringify(mem)); }catch(_){} };
+  return { get,
+    due(){ return get().since>=ORDER_EVERY; },
+    finish(n){ n=pad(n); if(n==='02'||n==='50') return; get(); mem.since++; mem.recent=mem.recent.filter(x=>x!==n).concat(n).slice(-ORDER_EVERY); if(!mem.played.includes(n)) mem.played.push(n); mem.last=n; put(); },
+    dress(){ get(); mem.dressed=1; put(); },
+    work(){ get(); mem.worked=1; put(); },
+    order(){ get(); mem.since=0; mem.dressed=0; mem.worked=0; mem.orders++; put(); },
+    next(){ get(); if(mem.since>=ORDER_EVERY) return mem.dressed?(mem.worked?{file:file(2),order:true}:{file:file(46)+'?ceo=1',order:true,work:true}):{file:file(50),order:true,dress:true};
+      const from=+mem.last||0, all=[]; for(let i=1;i<=SYS;i++){ const n=(from+i-1)%SYS+1; if(n!==2) all.push(n); }
+      const n=all.find(x=>!mem.played.includes(pad(x)))||all[0]; return {file:file(n),order:false}; } };
+})();
+</script>
+<!-- /path -->
+
+<div class="top"><a href="all-games.html">CARE<span>tech</span></a><b>50 · become the bot</b></div>
+<main>
+  <section class="step on" data-s="0"><h1>which bot should the CEO become?</h1><p>pick one. then send the CEO the code.</p><div id="deal"></div>
+    <p style="font-size:14px">this game’s bot is Margaret Wrighton. she patented an <a style="color:var(--berry)" href="https://patents.google.com/patent/US1743587A" target="_blank" rel="noopener">elastic barrette</a> in 1930.</p></section>
+  <div class="two" id="two" hidden><div id="pic"></div><div>
+    <section class="step" data-s="1"><h1>CEO, run this.</h1><div id="code" aria-live="off"></div>
+      <label for="own">look again. add a line the code missed.</label><input id="own" maxlength="60" autocomplete="off" placeholder="only if you want to">
+      <div class="go"><button class="btn" id="coded" type="button">next</button><button class="btn w" id="back" type="button">pick again</button></div></section>
+    <section class="step" data-s="2"><h1>this machine is coded female.</h1><p>what told you? the CEO will take that off last.</p><div class="chips" id="cues"></div>
+      <label for="callMe">what should the CEO call you?</label><input id="callMe" maxlength="20" autocomplete="off" placeholder="a first name, or make one up. everyone will see it.">
+      <div class="go"><button class="btn" id="send" type="button" disabled>send it to the CEO</button></div></section>
+    <section class="step" data-s="3"><h1 id="doneH">the CEO is becoming the bot.</h1><p id="doneP">now give that bot some work to do.</p>
+      <div class="go"><a class="btn" href="bot-game-46.html?ceo=1">pick the work</a></div></section>
+  </div></div>
+</main>
+<script src="botgames-config.js"></script>
+<script>
+/* BECOME THE BOT (game 50). It comes right before Orders for the CEO (02).
+   Three of the pictures are dealt at random. Bots already used in the last few hours come up last. The player picks one,
+   the game writes the code that turns the CEO into it, and the player can add a line.
+   PICTURES: images/female-robot-01.png, -02.png and so on, as many as there are up to MAX. The code for each is in ROBOTS. */
+/* one entry for each picture, images/female-robot-NN.png. size: the picture's own width and height. crop: the part to show (x, y, width, height), so the robot is what you see.
+   face, wig, outfit, body: what the CEO does. A picture with no entry here still works, with the lines in ANY_ROBOT. */
+const ROBOTS={
+'01':{size:[1154,976],face:'no smile. show nothing.',wig:'a white helmet. long blond hair out the back.',outfit:'put on blue mirrored goggles. wear white. go black at the waist.',body:'raise your right hand. open the fingers. hold the wave. say: welcome.'},
+'02':{size:[1024,980],crop:[320,80,470,900],face:'goggles down. look at no one.',wig:'a white helmet. hair down your back.',outfit:'white shin guards. white shoes. blue tape for the lights.',body:'bend one arm up. stand as if a frame on wheels is holding you.'},
+'03':{size:[970,1008],crop:[150,0,530,950],face:'eyes to the side. lips apart. almost say it.',wig:'a straight brown bob. thin bangs.',outfit:'a table, up to your shoulders. you end there.',body:'turn only your head. you have no arms.'},
+'04':{size:[1154,992],crop:[392,0,762,800],face:'chin down. eyebrows up. half a word on your lips.',wig:'long, straight, ash blond. add two small black clips.',outfit:'a black shirt. a blue lanyard.',body:'lean in. turn one hand up, as if explaining it again.'},
+'05':{size:[1162,942],face:'lift your eyebrows in the middle. pull your mouth down. look away.',wig:'a brown bob. straight bangs.',outfit:'a smock with a collar.',body:'lower your head. hold it until someone feels sorry.'},
+'06':{size:[1042,934],face:'eyes wide. eyebrows high. mouth open: oh.',wig:'a brown bob. brush the bangs flat.',outfit:'a pale smock with blue leaves.',body:'face front. keep your shoulders still. do not blink.'},
+'07':{size:[1304,1010],face:'frown and plead at the same time. open your mouth.',wig:'brown bangs, down to the eyebrows.',outfit:'long paper lashes. thick eyebrows.',body:'lean in too close. stay there.'},
+'08':{size:[1054,904],face:'one eyebrow up. eyes wide. show a few teeth.',wig:'no wig. a clear bowl on the back of your head.',outfit:'black shoulder pads.',body:'tip your head to one side. ask: what are your dreams for the future?'},
+'09':{size:[956,910],face:'look to the side. lips apart. be about to give an order.',wig:'long silver hair, dark at the top.',outfit:'a black t-shirt. gray tubes on both arms.',body:'arms straight down. be the CEO.'},
+'10':{size:[732,504],crop:[240,0,492,504],face:'look down. press your lips together. be disappointed in the floor.',wig:'no wig. a silver swim cap. draw circles on it.',outfit:'gray face paint. a black collar.',body:'bend your neck. only your neck.'},
+'11':{size:[520,498],crop:[95,30,180,380],face:'show nothing.',wig:'a black bob. heavy bangs.',outfit:'put on sunglasses. a long dark dress. metal arms.',body:'stand behind a table. let your arms hang. wait to be adjusted.'},
+'12':{size:[405,513],crop:[44,63,332,330],face:'look out of a small window.',wig:'a gray box. put a curly wire on top.',outfit:'a cardboard box, painted silver. silver hose on both arms.',body:'hold a dustpan and brush.'},
+'13':{size:[946,864],face:'show your teeth. do not call it a smile.',wig:'no wig. a clear bowl with wires in it.',outfit:'foil behind your ears.',body:'turn your head. lift your chin. hold it too long.'},
+'14':{size:[1722,1350],face:'look to one side. pull an interesting face.',wig:'a black bob. heavy bangs. every hair the same length.',outfit:'put on sunglasses.',body:'line up your head with your shoulders. keep them there.'},
+'15':{size:[438,454],face:'a very small smile. eyes front.',wig:'long purple hair, swept to one side.',outfit:'a black top with silver studs.',body:'stand tall. let the hair do the moving.'},
+'16':{size:[499,495],crop:[120,105,330,360],face:'none. you have no head.',wig:'none.',outfit:'red shorts. gray legs. white shoes.',body:'lean forward. run in place. small, fast steps.'},
+'17':{size:[686,666],crop:[112,120,560,546],face:'look down, to the side. frown a little.',wig:'no wig. a silver swim cap.',outfit:'gray metal shoulders. a round speaker on your chest.',body:'drop your head. keep your shoulders level. wait for a question.'},
+'18':{size:[892,810],face:'big smile. eyes wide. look at someone who is not there.',wig:'no wig. a clear bowl with wires in it.',outfit:'a navy t-shirt.',body:'turn your head first. leave the rest of you behind.'},
+'19':{size:[818,556],at:'xMaxYMin',face:'half a smile. look past everyone.',wig:'no wig. a clear plastic cap.',outfit:'put on big amber sunglasses.',body:'stand in front. find two people to look the same way as you.'}
+};
+const ANY_ROBOT={face:'copy the face. hold it.',wig:'find that hair, or something like it.',outfit:'wear what the bot wears.',body:'stand the way it stands.'};
+const robotNo=f=>(String(f||'').match(/^female-robot-(\d\d)\.png$/)||[])[1]||'';
+/* draws the picture cut to the robot, so captions and people nearby stay out. fill: fill the whole card. w and h are needed only for a picture with no entry above */
+let robotPicN=0;
+function robotPic(f,src,w,h,fill){ const r=ROBOTS[robotNo(f)]||{}, S=r.size||[w||1000,h||1000], c=r.crop||[0,0,S[0],S[1]], id='rp'+(++robotPicN); return `<svg viewBox="${c.join(' ')}" preserveAspectRatio="${fill?(r.at||'xMidYMin')+' slice':'xMidYMid meet'}" role="img" aria-label="the bot to become" style="width:100%;height:100%;display:block"><clipPath id="${id}"><rect x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}"/></clipPath><image href="${src}" width="${S[0]}" height="${S[1]}" clip-path="url(#${id})"/></svg>`; }
+
+const MAX=40, HOURS=5, PARTS=['face','wig','outfit','body'], CUES=[['face','the face'],['wig','the hair'],['outfit','the outfit'],['body','the body language'],['','the job it was given'],['','the name it was given'],['','nothing. people just assume.']];
+const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), clean=(v,n)=>String(v||'').replace(/[<>{}\[\]\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+const store={get(k){try{return localStorage.getItem(k)||'';}catch(_){return '';}},set(k,v){try{localStorage.setItem(k,v);}catch(_){}}};
+/* a drawn bot, for when no pictures are there yet */
+const DRAWN='<svg viewBox="0 0 200 300" role="img" aria-label="a drawn bot with rolled hair, a headset and a long skirt"><g stroke="#0d2606" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M86 232 V276 h-14 M114 232 V276 h14" fill="none" stroke-width="9"/><path d="M76 152 H124 L150 236 H50Z" fill="#2f5aa8"/><path d="M70 108 H130 L124 154 H76Z" fill="#c93f74"/><path d="M70 114 Q40 130 48 168 M130 114 Q164 118 158 84" fill="none" stroke-width="9"/><path d="M92 92 h16 v16 h-16Z" fill="#c9ced6"/><path d="M62 62 Q58 22 100 22 Q142 22 138 62 Q142 88 128 92 H72 Q58 88 62 62Z" fill="#8c1b4c"/><circle cx="84" cy="24" r="13" fill="#8c1b4c"/><circle cx="116" cy="24" r="13" fill="#8c1b4c"/><path d="M74 56 Q100 40 126 56 V76 Q122 94 100 94 Q78 94 74 76Z" fill="#fff8f3"/><circle cx="89" cy="66" r="4" fill="#0d2606"/><circle cx="111" cy="66" r="4" fill="#0d2606"/><path d="M84 58 l-5 -4 M116 58 l5 -4" /><path d="M92 81 Q100 87 108 81" fill="none" stroke="#c93f74"/><path d="M136 66 v14 q-6 10 -20 8" fill="none"/><circle cx="87" cy="126" r="4" fill="#e8a317"/><circle cx="100" cy="126" r="4" fill="#e8a317"/><circle cx="113" cy="126" r="4" fill="#e8a317"/></g></svg>';
+const DB=(typeof BOTGAMES_DB==='string'&&BOTGAMES_DB)?BOTGAMES_DB.replace(/\/$/,''):'', DIRS=['images/','https://care-tech.org/images/'], file=n=>'female-robot-'+String(n).padStart(2,'0')+'.png';
+const probe=(n,d=0)=>new Promise(r=>{ const i=new Image(); i.onload=()=>r({f:file(n),src:i.src,w:i.naturalWidth,h:i.naturalHeight}); i.onerror=()=>d+1<DIRS.length?probe(n,d+1).then(r):r(null); i.src=DIRS[d]+file(n); });
+const shuffle=L=>L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+// how often each bot was used in the last few hours. no internet: every bot counts as new
+async function used(){ if(!DB) return {}; const c={}; try{ const ctl=new AbortController(); setTimeout(()=>ctl.abort(),2500); const r=await fetch(DB+'/ceoOrders.json?orderBy='+encodeURIComponent('"$key"')+'&limitToLast=120',{signal:ctl.signal}); Object.values(await r.json()||{}).forEach(o=>{ if(o&&o.kind==='costume'&&o.img&&Date.now()-o.ts<HOURS*3600e3) c[o.img]=(c[o.img]||0)+1; }); }catch(_){} return c; }
+let pic=null, dealt=[], cue='', typing=[];
+const show=(p,fill)=>p.src?robotPic(p.f,p.src,p.w,p.h,fill):DRAWN;
+// the pictures are large, so only the ones that are dealt are loaded: try them in order until three open
+async function deal(){ const c=await used(), last=store.get('caretech_becomebot'); const known=Object.keys(ROBOTS).map(Number), extra=Array.from({length:MAX},(_,i)=>i+1).filter(n=>!known.includes(n));
+  const order=shuffle(known).sort((a,b)=>((c[file(a)]||0)+(file(a)===last?.5:0))-((c[file(b)]||0)+(file(b)===last?.5:0))); const more=(await Promise.all(extra.slice(0,3).map(n=>probe(n)))).filter(Boolean);
+  dealt=more.length&&Math.random()<.4?[shuffle(more)[0]]:[];
+  for(let i=0;i<order.length&&dealt.length<3;i+=3) dealt=dealt.concat((await Promise.all(order.slice(i,i+3).map(n=>probe(n)))).filter(Boolean)); dealt=shuffle(dealt.slice(0,3));
+  if(!dealt.length) dealt=[{f:'',src:''}];
+  $('deal').innerHTML=dealt.map((p,i)=>`<button type="button" data-i="${i}" aria-label="bot ${i+1}">${show(p,true)}</button>`).join(''); }
+const lines=()=>{ const r=ROBOTS[robotNo(pic.f)]||ANY_ROBOT; return PARTS.map(k=>({part:k,what:r[k]})); };
+const step=n=>{ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n)); $('two').hidden=n===0; scrollTo(0,0); };
+$('deal').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; pic=dealt[+b.dataset.i]; $('pic').innerHTML=show(pic); $('own').value='';
+  $('code').innerHTML='<div class="c">// become this bot</div>'+lines().map(l=>`<div><i>${l.part}</i>(<q>${esc(l.what)}</q>);</div>`).join(''); step(1); typing.forEach(clearTimeout); typing=[...$('code').children].map((d,i)=>setTimeout(()=>d.classList.add('on'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:150+i*420)); };
+$('back').onclick=()=>step(0); $('coded').onclick=()=>step(2);
+$('cues').innerHTML=CUES.map(c=>`<button type="button" aria-pressed="false">${c[1]}</button>`).join('');
+$('cues').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; cue=b.textContent; [...$('cues').children].forEach(x=>x.setAttribute('aria-pressed',x===b)); $('send').disabled=false; };
+$('callMe').value=clean(store.get('caretech_callme'),20);
+$('send').onclick=()=>{ $('send').disabled=true; const me=clean($('callMe').value,20), own=clean($('own').value,60); if(me) store.set('caretech_callme',me); if(pic.f) store.set('caretech_becomebot',pic.f);
+  // it goes to the same place as the orders, marked kind:'costume', and the board keeps the two apart
+  const rec={game:'become-the-bot',kind:'costume',sys:49,workerId:store.get('caretech_worker_id')||'someone',img:pic.f,wear:[...lines(),...(own?[{part:'human',what:own}]:[])],last:/^nothing/.test(cue)?'':cue,why:cue,ts:Date.now(),...(me?{callMe:me}:{})};
+  const done=ok=>{ if(!ok){ $('doneH').textContent='the CEO did not get this one.'; $('doneP').textContent='there may be no internet. you can still keep going.'; } GAMEPATH.dress(); step(3); };
+  if(!DB) return done(false); fetch(DB+'/ceoOrders.json',{method:'POST',body:JSON.stringify(rec)}).then(r=>done(r.ok)).catch(()=>done(false)); };
+deal();
+</script></body></html>
