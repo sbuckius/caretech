@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>CAREtech · Bot Moves</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--paper:#fbe6ec;--ink:#0d2606;--ink2:#3a4a36;--berry:#8c1b4c}*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:500;padding:32px 16px 60px;overflow-x:hidden}main{max-width:1000px;margin:auto}
+h1{font-weight:900;font-size:clamp(32px,6vw,54px);letter-spacing:-.03em;line-height:1}.sub{font-weight:700;font-size:17px;margin:12px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.cell{font:inherit;color:inherit;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:34px 12px 14px;cursor:pointer;text-align:center}
+.cell b{display:block;font-weight:900;font-size:16px;line-height:1.2}.cell small{font-weight:700;font-size:12px;color:var(--ink2)}
+/* the bot's picture on the opening cards. It floats and breathes all the time, and every bot also
+   has its own move (BOT_MOVES below). --float is how far it drifts up, --beat is the seconds for one breath. */
+.bgBot{--float:8px;--beat:3.6s;display:none;position:relative;width:max-content;max-width:100%;margin:0 auto 12px;padding:10px 0 12px}
+.bgBot.on{display:block}
+.bgBot::after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:12px;border-radius:50%;background:var(--ink);opacity:.18;animation:botShade var(--beat) ease-in-out infinite}
+.bgBot .botFloat{position:relative;z-index:1;animation:botFloat var(--beat) ease-in-out infinite}
+.bgBot .botMove{transform-origin:50% 100%}
+.bgBot img{display:block;margin:0 auto;max-width:min(300px,72vw);max-height:min(280px,36vh);width:auto;height:auto;transform-origin:50% 100%;animation:botBreathe var(--beat) ease-in-out infinite;cursor:pointer;-webkit-user-drag:none}
+#bgIntro{overflow-y:auto}
+#bgIntro .bgCard{margin:auto}
+@media (max-width:560px){#bgIntro{padding-top:98px}#bgIntro .bgCard{padding:16px 18px 18px}.bgBot{padding-top:6px;margin-bottom:8px}.bgBot img{max-height:21vh}}
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--float)*-1))}}
+@keyframes botBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(.992,1.018)}}
+@keyframes botShade{0%,100%{transform:scaleX(1);opacity:.18}50%{transform:scaleX(.86);opacity:.11}}
+@media (prefers-reduced-motion:reduce){.bgBot::after,.bgBot .botFloat,.bgBot img{animation:none}}
+.bgBot img{max-height:120px!important;max-width:120px!important}</style></head><body>
+<main><h1>bot moves</h1><p class="sub">every game bot, its move, and the protagonist bot that made it. tap a bot to see it again.</p><div class="grid" id="g"></div></main>
+<script>
+const MAKERS=["the Eunice Newton Foote bot", "a Hello Girl bot", "a Little Old Lady bot", "a Refrigerator Lady bot", "the Lady with the Lamp bot", "a Human Computer bot", "the Eunice Newton Foote bot", "the Lady with the Lamp bot", "a Human Computer bot", "a Little Old Lady bot", "a Human Computer bot", "a Typewriter bot", "a Refrigerator Lady bot", "the Lady with the Lamp bot", "the Grandma COBOL bot", "the Lady with the Lamp bot", "the Rope Mother bot", "a Hello Girl bot", "a Little Old Lady bot", "a Refrigerator Lady bot", "a Hello Girl bot", "a Little Old Lady bot", "the Eunice Newton Foote bot", "a Kilogirl bot", "the Grandma COBOL bot", "a Typewriter bot", "a Refrigerator Lady bot", "a Refrigerator Lady bot", "a Kilogirl bot", "the Eunice Newton Foote bot", "a Hello Girl bot", "a Typewriter bot", "a Typewriter bot", "a Little Old Lady bot", "a Kilogirl bot", "the Eunice Newton Foote bot", "a Little Old Lady bot", "the Eunice Newton Foote bot", "the Rope Mother bot", "the Grandma COBOL bot", "a Kilogirl bot", "the Grandma COBOL bot", "the Rope Mother bot", "the Eunice Newton Foote bot", "a Human Computer bot", "the Rope Mother bot", "a Hello Girl bot", "a Hello Girl bot", "a Typewriter bot"], NAMES=["Mary Carion", "Mary Dehling", "Martha Kellogg", "Anna Gill", "Mabel Smith", "Mary Winter", "Jennie Stevens", "Mary Phelps Jacob", "Margaret Wise", "Mary Magdalene Lamy", "Sarah Ann Ayres", "Emma Sherwood", "Anna Zellner", "Ruth Hall Chatfield", "Agnes Juelson", "Josephine Cochrane", "Margaret Knight", "Evelyn Berezin", "Helen Blanchard", "Edith Clarke", "Beulah Louise Henry", "Elna de Neergaard", "Mary Anderson", "Anna Keichline", "Rose O’Neill", "Charlotte Bridgwood", "Hertha Ayrton", "Elizabeth Moss", "Lizzie Magie", "Mária Telkes", "Bessie Blount Griffin", "Anna Connelly", "Stephanie Kwolek", "Sarah Boone", "Mary Kenner", "Patricia Bath", "Marie Van Brittan Brown", "Letitia Geer", "Marion Donovan", "Anna Johnson", "Anna Stelter", "Bertha Leibbrandt", "Elizabeth Janneson", "Louise King", "Carrie Averill", "Emily Duncan", "Ann Tsukamoto", "Daisy Wunschow", "Alice Wilt"], TITLES=["Care Inventor", "Orders for the CEO", "Cut-Up Song", "Shelter Maker", "Doll Maker", "Human Computers", "Women Inventors · Surprise", "Pretty in Pink", "Katherine Johnson", "Core Rope Memory", "Abramowitz and Stegun", "IBM 29 Card Punch", "Visual Gender Bias", "Mother in the Machine", "Technology Work", "Replacement Cost", "Work and Automation", "Women and AI · Media Framing", "Threads", "Miss Honeywell", "Career Coach", "Weaving Diverse Data", "Women Inventors", "Paid Work", "Who Looks Like a CEO", "Machine Workers", "Presentation Labor", "Kitchen Computer", "Girl Hours", "Woman as Inventor", "I Am a Human", "Scan to Work", "Worker ID", "The Apron", "Who Does the Work", "Inventrix", "Head Camera", "Patent Words", "CEO Robot Human", "The Chair", "Please Leave", "Just Become a CEO", "She Trained the Machine", "Voice and Visibility", "The Skill Overlap", "Robot Instructions", "Headlines", "Name Them Back", "The Gate"];
+const BOT_MOVES={
+'01':['tilts its head, gets an idea',2.4,[[],[0,0,-11],[0,0,-11],[0,0,9],[0,0,9],[0,-26,0,.95,1.1],[]]],
+'02':['a deep bow',2.4,[[],[0,4,0,1.03,.78,-16],[0,4,0,1.03,.78,-16],[],[0,-5],[]]],
+'03':['snip, snip',1.5,[[],[-3,0,-2,.9,1.05,11],[3,0,2,.9,1.05,-11],[-3,0,-2,.9,1.05,11],[3,0,2,.9,1.05,-11],[]]],
+'04':['knock, knock',1.8,[[],[13,0,5],[3,0,1],[13,0,5],[3,0,1],[0,0,0],[0,-7,0,.97,1.04],[]]],
+'05':['rag doll flop',2.8,[[],[8,6,24],[8,6,24],[-8,5,-20],[-8,5,-20],[0,-6],[]]],
+'06':['counts to three',2.2,[[],[0,3,5],[],[0,3,5],[],[0,3,5],[],[0,-6]]],
+'07':['surprise pop',1.5,[[],[0,0,0,1.12,.72],[0,0,0,1.12,.72],[0,-34,0,.9,1.16],[0,0,0,1.06,.93],[]]],
+'08':['twirl',1.7,[[],[0,-6,0,.1,1],[0,-10,0,-1,1],[0,-6,0,-.1,1],[]]],
+'09':['rocket lift',2.2,[[],[0,0,0,1.08,.88],[1,0,0,1.08,.88],[-1,0,0,1.08,.88],[0,-40,0,.94,1.08],[0,-34],[]]],
+'10':['rope swing',2.6,[[],[0,0,8],[0,0,-7],[0,0,5],[0,0,-3],[]],'50% -20%'],
+'11':['page turn',1.9,[[],[0,0,0,.92,1,-12],[0,0,0,1,1,4],[]]],
+'12':['punch, punch, punch',1.5,[[],[0,0,0,1.1,.86],[0,-5],[0,0,0,1.1,.86],[0,-5],[0,0,0,1.14,.8],[]]],
+'13':['looks both ways',2.6,[[],[-16,0,-3],[-16,0,-3],[16,0,3],[16,0,3],[]]],
+'14':['rocks the baby',3.4,[[],[-9,0,-5],[9,0,5],[-9,0,-5],[9,0,5],[]]],
+'15':['dusting shimmy',1.2,[[],[-6],[6],[-6],[6],[-6],[6],[]]],
+'16':['big sigh',3,[[],[0,0,0,.96,1.08],[0,0,0,.96,1.08],[0,0,0,1.07,.88],[0,0,0,1.05,.9],[]]],
+'17':['wind-up toy',2.4,[[],[0,0,3],[0,0,6],[0,0,9],[0,0,6],[0,0,3],[],[0,0,-3],[0,0,-6],[0,0,-3],[]],'50% 100%','steps(1,end)'],
+'18':['heartbeat',1.6,[[],[0,0,0,1.07,1.07],[],[0,0,0,1.1,1.1],[],[]],'50% 55%'],
+'19':['loom shuttle',2.4,[[],[-30],[30],[-30],[30],[]]],
+'20':['curtsy',2.2,[[],[0,0,-6,1.04,.9],[0,0,-6,1.04,.9],[0,0,2],[]]],
+'21':['pep-talk hops',1.6,[[],[0,-24,0,.96,1.05],[0,0,0,1.08,.92],[0,-24,0,.96,1.05],[0,0,0,1.08,.92],[]]],
+'22':['weaves a figure eight',3,[[],[14,-10,3],[24,0,4],[14,8,2],[],[-14,-10,-3],[-24,0,-4],[-14,8,-2],[]]],
+'23':['has an idea',2.4,[[],[0,0,-11],[0,0,-11],[0,0,-9],[0,-28,0,1.04,1.04],[]]],
+'24':['penguin waddle',2.4,[[],[-8,0,-7],[],[8,0,7],[],[-8,0,-7],[],[8,0,7],[]],'50% 100%','ease-out'],
+'25':['deep bow',2.6,[[],[0,0,20,1,.94],[0,0,20,1,.94],[0,0,-3],[]]],
+'26':['marches in place',2,[[],[-4,-9,-3],[],[4,-9,3],[],[-4,-9,-3],[],[4,-9,3],[]],'50% 100%','ease-in-out'],
+'27':['ta-da',1.8,[[],[0,0,0,.7,.7],[0,-8,0,1.14,1.14],[0,-8,0,1.14,1.14],[]],'50% 80%'],
+'28':['makes biscuits like a cat',4.8,[[],[-7,2,-5,1.07,.91,5],[-1,-2,0,.98,1.03],[7,2,5,1.07,.91,-5],[1,-2,0,.98,1.03],[-7,2,-5,1.07,.91,5],[-1,-2,0,.98,1.03],[7,2,5,1.07,.91,-5],[1,-2,0,.98,1.03],[-7,2,-5,1.07,.91,5],[-1,-2,0,.98,1.03],[7,2,5,1.07,.91,-5],[1,-2,0,.98,1.03],[]]],
+'29':['skips along',2.2,[[],[-14,-18,-5],[-26,0],[-12,-18,5],[],[14,-18,5],[26,0],[12,-18,-5],[]]],
+'30':['cartwheel',1.9,[[],[0,0,-14],[0,-16,180],[0,0,374],[0,0,360]],'50% 50%'],
+'31':['gets shy',3,[[],[0,0,-3,.78,.78],[0,0,3,.78,.78],[0,0,-3,.78,.78],[]]],
+'32':['gets scanned',2.2,[[],[0,0,0,1,.55],[0,0,0,1,1.1],[0,0,0,1,.8],[]],'50% 0%'],
+'33':['peekaboo',2.4,[[],[0,0,0,1.2,.1],[0,0,0,1.2,.1],[0,0,0,1.1,.35],[0,0,0,1.2,.1],[0,0,0,.94,1.1],[]]],
+'34':['swishes its apron',1.7,[[],[0,0,0,1,1,10],[0,0,0,1,1,-10],[0,0,0,1,1,7],[0,0,0,1,1,-4],[]]],
+'35':['sleepy nod',3.6,[[],[0,0,6,1,.97],[0,0,12,1,.94],[0,0,14,1,.93],[0,-8,-2,1,1.03],[]]],
+'36':['tinker, tinker, ping',2,[[],[-2,0,-1],[2,0,1],[-2,0,-1],[2,0,1],[-2,0,-1],[2,0,1],[0,-22,0,.95,1.08],[]]],
+'37':['zooms in for a look',2.4,[[],[0,0,0,1.22,1.22],[0,0,0,1.18,1.18],[0,0,0,1.22,1.22],[]],'50% 25%'],
+'38':['typewriter ding',2.2,[[-24],[-14],[-4],[6],[16],[24,0,3],[-26,0,-2],[-24]],'50% 100%','steps(1,end)'],
+'39':['double take',1.9,[[],[12,0,5],[],[],[-18,-6,-9,1.05,1.05],[-18,-6,-9,1.05,1.05],[]]],
+'40':['sits down for a second',3,[[],[0,0,0,1.06,.76],[0,0,0,1.06,.78],[0,0,0,1.06,.76],[0,-4,0,.98,1.04],[]]],
+'41':['tiptoes away and back',3.2,[[],[12,-4,2,.92,.92],[24,0,-2,.84,.84],[36,-4,2,.76,.76],[36,0,0,.76,.76],[14,-3,-2,.9,.9],[]]],
+'42':['stands extra tall',2.2,[[],[0,0,0,.9,1.2],[0,0,2,.9,1.2],[0,0,-2,.9,1.2],[]]],
+'43':['copycat',2.8,[[],[-10,0,-9],[],[],[10,0,9],[],[]]],
+'44':['calls out loud',1.9,[[],[0,0,7,1.05,1.05],[0,0,4],[0,0,9,1.09,1.09],[0,0,5],[0,0,11,1.13,1.13],[]]],
+'45':['puppy sniff',2.4,[[],[-8,4,-12],[-10,1,-14],[-8,4,-12],[-10,1,-14],[-8,4,-12],[]],'70% 100%'],
+'46':['tiny glitch',1.8,[[],[9,0,0,1.05,.97],[-7,0,0,.97,1.03,6],[4,-6],[-10,0,-3],[6,0,0,1.04,1],[],[]],'50% 100%','steps(1,end)'],
+'47':['front-page spin',1.9,[[],[0,0,0,.15,.15],[0,0,360,.6,.6],[0,0,720,1.08,1.08],[0,0,720]],'50% 50%'],
+'48':['gives a hug',2.6,[[],[0,0,0,1.16,.98],[0,0,0,.86,1.03],[0,0,3,.86,1.03],[0,0,-3,.86,1.03],[]]],
+'49':['opens like a gate',2.6,[[],[0,0,0,1,1,0,-62],[0,0,0,1,1,0,-62],[0,0,0,1,1,0,10],[]],'0% 50%']
+};
+function botMove(el,num){ const m=BOT_MOVES[num]; if(!m||!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches) return null;
+  el.style.transformOrigin=m[3]||'50% 100%';
+  return el.animate(m[2].map(([x=0,y=0,turn=0,w=1,h=1,slant=0,door=0])=>({transform:`perspective(700px) translate(${x}px,${y}px) rotate(${turn}deg) rotateY(${door}deg) skewX(${slant}deg) scale(${w},${h})`,easing:m[4]||'ease-in-out'})),{duration:m[1]*1000}); }
+
+const COL=['#67a554','#e0578a','#2f5aa8','#e8a317','#c05839'];
+const stand=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="150" viewBox="0 0 120 150"><g stroke="#0d2606" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M60 18V6M42 128v18M78 128v18M22 78l-14 22M98 78l14 22" fill="none"/><rect x="28" y="18" width="64" height="46" rx="16" fill="${COL[i%5]}"/><rect x="22" y="70" width="76" height="60" rx="16" fill="${COL[(i+1+Math.floor(i/5))%5]}"/></g><circle cx="48" cy="40" r="5"/><circle cx="72" cy="40" r="5"/><path d="M50 51q10 7 20 0" fill="none" stroke="#0d2606" stroke-width="3"/><path d="M60 108c-14-9-9-19 0-12 9-7 14 3 0 12z" fill="#fff0f4"/></svg>`);
+TITLES.forEach((t,i)=>{ const n=String(i+1).padStart(2,'0'), c=document.createElement('button'); c.className='cell';
+  c.innerHTML='<div class="bgBot on"><div class="botFloat"><div class="botMove"><img alt=""></div></div></div><b>'+NAMES[i]+'</b><small>'+BOT_MOVES[n][0]+'<br>made by '+MAKERS[i]+'<br>'+n+' · '+t+'</small>';
+  const im=c.querySelector('img'), m=c.querySelector('.botMove'); im.onerror=()=>{ im.onerror=null; im.src=stand(i); }; im.src='images/bot_'+n+'.png';
+  let a=null; const go=()=>{ if(a) a.cancel(); a=botMove(m,n); }; c.onclick=go; document.getElementById('g').appendChild(c);
+  setTimeout(function again(){ go(); setTimeout(again,BOT_MOVES[n][1]*1000+2600); },600+(i%6)*250); });
+</script></body></html>

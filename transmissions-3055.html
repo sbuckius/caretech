@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAREtech · Transmissions to 3055</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d2606;--shell:#fff0f4;--blush:#fbe6ec;--hot:#c93f74;--berry:#8c1b4c;--navy:#14284b;--marigold:#e8a317;--muted:#3a4a36}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--blush);background-image:radial-gradient(rgba(201,63,116,.18) 1.5px,transparent 1.5px);background-size:22px 22px;min-height:100vh}
+header{background:var(--navy);color:var(--shell);padding:14px clamp(14px,3vw,30px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:var(--shell);font-weight:900;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,34px)}
+h1{font-weight:900;font-size:clamp(28px,5vw,58px);letter-spacing:-.02em;line-height:1.02}
+.lede{font-weight:700;font-size:clamp(14px,1.6vw,18px);color:var(--muted);margin:10px 0 24px;max-width:760px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.tx{background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px;cursor:pointer;transition:transform .15s}
+.tx:hover{transform:translateY(-3px) rotate(-.5deg)}
+.tx canvas{width:100%;height:auto;display:block;border-radius:12px}
+.tx b{display:block;font-weight:900;font-size:17px;margin-top:8px}
+.tx small{display:block;font-weight:700;font-size:13px;color:var(--muted)}
+.empty{font-weight:800;font-size:18px;color:var(--muted);padding:40px 0}
+#big{position:fixed;inset:0;background:rgba(20,40,75,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:9;padding:18px}
+#big.on{display:flex}
+#big canvas{max-height:78vh;width:auto;max-width:92vw;border-radius:16px}
+#big p{color:var(--shell);font-weight:800;text-align:center;max-width:760px}
+.btn{font:inherit;font-weight:900;font-size:14px;padding:8px 16px;border-radius:12px;border:2.5px solid var(--ink);background:var(--marigold);color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer;text-decoration:none}
+</style>
+</head>
+<body>
+<header><a href="caretech-game-board.html">CARE<span style="color:var(--marigold)">tech</span> · Transmissions to 3055</a><span style="font-weight:800">2026 → 3055</span></header>
+<main class="wrap">
+  <h1>The work of the humans</h1>
+  <p class="lede">Every CAREtech performance ends by packing what the audience, the CEO and the bots made together into an apron carrier bag, and sending it to 3055. Each one is its own transmission. This is all of them.</p>
+  <div class="grid" id="grid"><div class="empty">listening for transmissions…</div></div>
+</main>
+<div id="big"><canvas id="bigC"></canvas><p id="bigP"></p><ul id="bigA" style="color:#fff0f4;font-weight:700;max-width:760px;max-height:22vh;overflow:auto;margin:0;padding-left:1.2em;line-height:1.5"></ul><span style="display:flex;gap:10px"><button class="btn" id="bigSave">save image</button><button class="btn" onclick="document.getElementById('big').classList.remove('on')">close</button></span></div>
+<script src="botgames-config.js"></script>
+<script>
+/* drawApron(canvas, snap): renders one transmission as an apron carrier bag.
+   snap = {num, name, venue, date, counts:{drawings,human,antagonist,directions,games}, drawings:[{game,c:[{c,p}]}], bots:[icons]} */
+function drawApron(cv, snap){
+  const W=cv.width=900, H=cv.height=1120, x=cv.getContext('2d');
+  const INK='#0d2606', PAL=['#f3a9c4','#f7e2a8','#c9dbf2','#d7ead0','#f6c3d3','#f1cdbd'];
+  x.fillStyle='#fff0f4'; x.fillRect(0,0,W,H);
+  // ties and neck loop
+  x.lineCap='round'; x.lineJoin='round';
+  x.strokeStyle=INK; x.lineWidth=22; x.beginPath(); x.arc(450,140,120,Math.PI*1.05,Math.PI*1.95); x.stroke();
+  x.strokeStyle='#e8a317'; x.lineWidth=14; x.beginPath(); x.arc(450,140,120,Math.PI*1.05,Math.PI*1.95); x.stroke();
+  [[-1,0],[1,0]].forEach(([sd])=>{ x.strokeStyle=INK; x.lineWidth=20; x.beginPath(); x.moveTo(450+sd*280,470); x.bezierCurveTo(450+sd*390,480,450+sd*360,600,450+sd*420,700); x.stroke();
+    x.strokeStyle='#e8a317'; x.lineWidth=12; x.stroke(); });
+  // apron body
+  const body=new Path2D(); body.moveTo(300,110); body.lineTo(600,110); body.lineTo(610,450); body.lineTo(760,470);
+  body.quadraticCurveTo(790,800,740,1060); body.quadraticCurveTo(450,1090,160,1060); body.quadraticCurveTo(110,800,140,470); body.lineTo(290,450); body.closePath();
+  x.fillStyle=INK; x.save(); x.translate(0,10); x.fill(body); x.restore();
+  x.fillStyle='#fbe6ec'; x.fill(body);
+  // patches: one per drawing, clipped into the apron
+  x.save(); x.clip(body);
+  const D=(snap.drawings||[]), cols=6, cw=W/cols, ch=cw*0.8, rows=Math.ceil(H/ch);
+  let k=0;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const px=c*cw, py=r*ch+(c%2?ch/3:0);
+    x.fillStyle=PAL[(r*cols+c)%PAL.length]; x.fillRect(px,py,cw,ch);
+    const d=D.length?D[k++%D.length]:null;
+    if(d&&d.c){ d.c.forEach(st=>{ const p=st.p||[]; if(p.length<4) return; x.beginPath(); x.moveTo(px+8+p[0]*(cw-16),py+8+p[1]*(ch-16));
+      for(let i=2;i<p.length;i+=2) x.lineTo(px+8+p[i]*(cw-16),py+8+p[i+1]*(ch-16)); x.strokeStyle=INK; x.lineWidth=5; x.stroke(); x.strokeStyle=st.c||'#c93f74'; x.lineWidth=3; x.stroke(); }); }
+    x.setLineDash([7,6]); x.strokeStyle='rgba(13,38,6,.45)'; x.lineWidth=2; x.strokeRect(px+3,py+3,cw-6,ch-6); x.setLineDash([]);
+  }
+  x.restore();
+  x.lineWidth=7; x.strokeStyle=INK; x.stroke(body);
+  // bib label
+  x.fillStyle='#fff'; x.strokeStyle=INK; x.lineWidth=5; x.beginPath(); x.roundRect?x.roundRect(318,150,264,250,22):x.rect(318,150,264,250); x.fill(); x.stroke();
+  x.fillStyle=INK; x.textAlign='center'; x.textBaseline='middle';
+  x.font='900 26px Inter,system-ui,sans-serif'; x.fillText('transmission '+String(snap.num||1).padStart(2,'0'),450,190);
+  x.font='800 19px Inter,system-ui,sans-serif'; x.fillStyle='#8c1b4c';
+  const nm=(snap.name||'the work of the humans'); x.fillText(nm.length>24?nm.slice(0,23)+'\u2026':nm,450,226);
+  x.fillStyle=INK; x.font='700 16px Inter,system-ui,sans-serif';
+  x.fillText((snap.venue?snap.venue+' \u00b7 ':'')+(snap.date||'').slice(0,10),450,256);
+  const C=snap.counts||{};
+  x.font='800 15px Inter,system-ui,sans-serif';
+  [(C.drawings||0)+' drawings and '+(C.answers||0)+' answers',(C.human||0)+' times done like a human',(C.felt||0)+' of '+(C.directions||0)+' directions finished by feel',(C.games||0)+' game-HITs played'].forEach((l,i)=>x.fillText(l,450,296+i*24));
+  // pockets
+  [[230,760],[670,760]].forEach(([cx,cy],i)=>{ x.fillStyle='#fff'; x.strokeStyle=INK; x.lineWidth=5; x.beginPath(); x.roundRect?x.roundRect(cx-95,cy-70,190,150,18):x.rect(cx-95,cy-70,190,150); x.fill(); x.stroke();
+    x.setLineDash([6,6]); x.beginPath(); x.moveTo(cx-80,cy-50); x.lineTo(cx+80,cy-50); x.stroke(); x.setLineDash([]);
+    x.fillStyle=INK; x.font='900 15px Inter,system-ui,sans-serif';
+    if(i===0){ x.fillText('the bots who spoke',cx,cy-20); const old={"2600": "Eunice", "1faa2": "Rope Mother", "1f9f5": "Little Old Lady", "270f": "Human Computer", "23f3": "Kilogirl", "1f9ca": "Refrigerator Lady", "260e": "Hello Girl", "2328": "Typewriter", "1fa94": "Lady with the Lamp", "1f4be": "Grandma COBOL"}, who=(snap.bots||[]).map(b=>old[String(b||' ').codePointAt(0).toString(16)]||b), few=who.length>4?who.slice(0,3).concat('and '+(who.length-3)+' more'):who; x.font='700 14px Inter,system-ui,sans-serif'; few.forEach((b,j)=>x.fillText(b,cx,cy+4+j*19)); }
+    else { x.fillText('care vs. interference',cx,cy-20); x.font='900 26px Inter,system-ui,sans-serif'; x.fillStyle='#c93f74'; x.fillText((C.human||0)+' to '+(C.antagonist||0),cx,cy+25); } });
+  // hem stitches: gold for each human choice, grey for each antagonist let in
+  const n=Math.min(80,(C.human||0)+(C.antagonist||0)); for(let i=0;i<n;i++){ const t=(i+0.5)/Math.max(n,1), sx=190+t*520, sy=1040+Math.sin(t*Math.PI)*12;
+    x.strokeStyle=i<(C.human||0)?'#e8a317':'#8a8a96'; x.lineWidth=6; x.beginPath(); x.moveTo(sx-6,sy-8); x.lineTo(sx+6,sy+8); x.stroke(); }
+  const ans=(snap.answers||[]).slice(-4); x.textAlign='left'; x.font='italic 700 14px Inter,system-ui,sans-serif'; x.fillStyle='#8c1b4c';
+  ans.forEach((o,i)=>{ const t=String(o.a||''); x.fillText('\u201c'+(t.length>34?t.slice(0,33)+'\u2026':t)+'\u201d',18,240+i*24); }); x.textAlign='center';
+  // patent parts: the bots made this apron by stitching women's patents together
+  x.strokeStyle=INK; x.lineWidth=2; for(let i=0;i<5;i++){ x.beginPath(); x.moveTo(626+i*22,808); x.lineTo(626+i*22,832); x.stroke(); }
+  const PARTS=[['1',300,200,'the bib','Sarah Boone, ironing board, 1892'],['2',150,700,'the pockets','Margaret Knight, square bottom bag, 1871'],['3',790,640,'the ties','Mary Phelps Jacob, brassiere, 1914'],['4',760,830,'the rinse pocket','Josephine Cochrane, dishwasher, 1886']];
+  PARTS.forEach(([k,px,py])=>{ x.fillStyle='#fff'; x.strokeStyle=INK; x.lineWidth=3; x.beginPath(); x.arc(px,py,17,0,Math.PI*2); x.fill(); x.stroke();
+    x.fillStyle=INK; x.font='700 19px Georgia,serif'; x.fillText(k,px,py+1); });
+  x.textAlign='left'; x.fillStyle=INK; x.font='900 15px Inter,system-ui,sans-serif'; x.fillText('made in 3055 from patents by women',18,28);
+  PARTS.forEach(([k,,,part,src],i)=>{ x.font='700 13px Georgia,serif'; x.fillText(k+'  '+part,18,52+i*36); x.font='600 12px Inter,system-ui,sans-serif'; x.fillStyle='#8c1b4c'; x.fillText(src,34,68+i*36); x.fillStyle=INK; });
+  x.font='italic 700 12px Inter,system-ui,sans-serif'; x.fillText('it sings. it is almost right.',18,200); x.textAlign='center';
+  x.fillStyle=INK; x.font='900 22px Inter,system-ui,sans-serif'; x.fillText('made by humans together \u00b7 sent from 2026 to 3055',450,1100);
+}
+
+(async()=>{
+  const DB=(typeof BOTGAMES_DB==='string'&&BOTGAMES_DB)?BOTGAMES_DB.replace(/\/$/,''):'';
+  let all=[]; try{ all=JSON.parse(localStorage.getItem('transmissions-3055')||'[]'); }catch(_){}
+  if(DB){ try{ const j=await (await fetch(DB+'/transmissions.json',{cache:'no-store'})).json(); if(j) Object.values(j).forEach(t=>all.push(t)); }catch(_){} }
+  const seen=new Set(); all=all.filter(t=>{ const k=t.date+'-'+t.num; if(seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>(b.end||0)-(a.end||0));
+  const grid=document.getElementById('grid'); grid.innerHTML='';
+  if(!all.length){ grid.innerHTML='<div class="empty">no transmissions yet. the first one is sent at the end of the first performance.</div>'; return; }
+  all.forEach(t=>{ const c=document.createElement('div'); c.className='tx'; const cv=document.createElement('canvas'); drawApron(cv,t);
+    c.appendChild(cv); c.insertAdjacentHTML('beforeend','<b>Transmission '+String(t.num).padStart(2,'0')+'</b><small>'+(t.name||'')+(t.venue?' · '+t.venue:'')+'</small><small>'+new Date(t.date).toLocaleDateString()+'</small>');
+    c.onclick=()=>{ drawApron(document.getElementById('bigC'),t); const C=t.counts||{};
+      document.getElementById('bigP').textContent='Transmission '+String(t.num).padStart(2,'0')+(t.name?': '+t.name:'')+'. '+C.drawings+' drawings by humans, '+(C.answers||0)+' answers, '+C.human+' times done like a human, '+C.antagonist+' times an antagonist got in, '+C.directions+' directions sent to the CEO, '+(C.felt||0)+' of them finished by feel, not by count, '+C.games+' game-HITs played.';
+      document.getElementById('bigSave').onclick=()=>{ const a=document.createElement('a'); a.href=document.getElementById('bigC').toDataURL('image/png'); a.download='transmission-'+String(t.num).padStart(2,'0')+'.png'; a.click(); };
+      const ul=document.getElementById('bigA'); ul.innerHTML=''; (t.answers||[]).forEach(o=>{ const li=document.createElement('li'); li.textContent=o.q+'  '+o.a; ul.appendChild(li); });
+      document.getElementById('big').classList.add('on'); };
+    grid.appendChild(c); });
+})();
+</script>
+</body>
+</html>

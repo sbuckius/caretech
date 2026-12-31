@@ -16,7 +16,7 @@
     --line:2.5px solid var(--ink); --shadow:0 6px 0 var(--ink);
   }
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-  html { font-family:'Inter',system-ui,sans-serif; font-weight:500; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; scroll-behavior:smooth; scroll-padding-top:70px; }
+  html { font-family:'Inter',system-ui,sans-serif; font-weight:500; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; scroll-behavior:smooth; scroll-padding-top:var(--bar,70px); }
   body { min-height:100vh; padding-bottom:80px; overflow-x:hidden; }
   a { color:inherit; }
 
@@ -56,8 +56,11 @@
 
   /* STICKY SECTION NAV */
   .snav { position:sticky;top:0;z-index:50;background:var(--navy);border-top:var(--line);border-bottom:var(--line);margin-bottom:56px; }
-  .snav-inner { max-width:1140px;margin:0 auto;padding:10px clamp(12px,3vw,40px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none; }
-  .snav-inner::-webkit-scrollbar { display:none; }
+  .snav-inner { max-width:1140px;margin:0 auto;padding:10px clamp(12px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px; }
+  .snav a:focus-visible { outline:3px solid var(--marigold);outline-offset:2px; }
+  /* phones and tablets: one row to swipe. small windows with a mouse: every option shows, and the bar scrolls away. */
+  @media (max-width:820px) { .snav { position:static; } }
+  @media (max-width:820px) and (pointer:coarse) { .snav { position:sticky; } .snav-inner { flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--marigold) transparent; } .snav a { min-height:44px; } }
   .snav a { flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:transparent;border:2px solid var(--sky);color:var(--paper);text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap; }
   .snav a b { color:var(--marigold);font-weight:900; }
   .snav a:hover, .snav a.on { background:var(--marigold);color:var(--ink);border-color:var(--ink); }
@@ -3844,6 +3847,17 @@ const SECTIONS = [
       ],
       "date": "Apr 30, 1935",
       "note": "Huntington Park, California. Filed August 20, 1931. An inner tub rocks inside an outer tub and pushes air into the water, while the dirt falls out through openings in the bottom."
+     },
+     {
+      "number": "US330626",
+      "url": "https://patents.google.com/patent/US330626A",
+      "year": 1885,
+      "title": "Combined Washing-Machine and Teeter or Seesaw",
+      "women": [
+       "Sarah Sewell"
+      ],
+      "date": "Nov 17, 1885",
+      "note": "Mark Centre, Ohio. Filed February 8, 1883. A seesaw with a hanging seat at each end, joined to a washing machine. As children ride up and down, the drum turns and washes the family's clothes. She wrote that it gives them amusement and puts their effort to use at the same time."
      }
     ]
    },
@@ -7332,6 +7346,12 @@ const SECTIONS = [
     '<div class="count-chip"><div class="count-num" style="font-size:16px;padding-top:4px">' + Math.min(...years) + '–' + Math.max(...years) + '</div><div class="count-lab">Years</div></div>' +
     '<div class="count-chip"><div class="count-num">' + toFind + '</div><div class="count-lab">Still to Fill In</div></div>';
 
+  // Leave room for the options bar, however many lines it takes
+  const snavBar = nav.parentNode;
+  const room = () => document.documentElement.style.setProperty('--bar', (getComputedStyle(snavBar).position === 'sticky' ? snavBar.offsetHeight : 0) + 14 + 'px');
+  room(); addEventListener('resize', room);
+  if (document.fonts) document.fonts.ready.then(room);
+
   // Sections are drawn by script, so jump to a #link once they exist
   if (location.hash) {
     const target = document.getElementById(location.hash.slice(1));
@@ -7341,7 +7361,11 @@ const SECTIONS = [
   // Nav highlight
   const links = [...nav.querySelectorAll('a')];
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+    if (e.isIntersecting) links.forEach(l => {
+      const on = l.getAttribute('href') === '#' + e.target.id;
+      l.classList.toggle('on', on);
+      if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = l.offsetLeft - (nav.clientWidth - l.offsetWidth) / 2;
+    });
   }), { rootMargin: '-40% 0px -55% 0px' });
   SECTIONS.forEach(s => io.observe(document.getElementById(s.id)));
 

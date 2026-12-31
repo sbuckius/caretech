@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CAREtech · Care Answers</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbe6ec;--ink:#0d2606;--ink2:#3a4a36;--berry:#8c1b4c;--marigold:#e8a317}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:700;padding:32px 16px 60px}
+main{max-width:860px;margin:auto}
+h1{font-weight:900;font-size:clamp(30px,5.6vw,52px);letter-spacing:-.03em;line-height:1.02}
+#sum{font-size:17px;margin:12px 0 22px}
+.row{display:grid;grid-template-columns:90px 1fr 92px;gap:12px;align-items:center;margin-bottom:12px;font-weight:900;font-size:18px}
+.bar{height:34px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;width:0;transition:width .5s}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+h2{font-weight:900;font-size:24px;margin:32px 0 12px}
+#words,.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.w{background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:14px;overflow-wrap:anywhere;font-size:16px;line-height:1.35}
+.w small{display:block;color:var(--berry);font-size:12px;margin-top:8px}
+button{font:inherit;font-weight:900;font-size:15px;color:var(--ink);padding:10px 20px;border-radius:999px;background:var(--marigold);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;margin-top:28px}
+</style></head><body><main>
+<h1>should our technologies be built with CARE?</h1><p id="sum" aria-live="polite">gathering answers…</p><div id="bars"></div>
+<h2>in their words</h2><div id="words"></div><h2>what does someone need to know to take care of you?</h2><p>some care is for everyone. much of it depends on the person.</p><br><div id="know" class="wg"></div><button id="csv">download the answers</button></main>
+<script src="botgames-config.js"></script>
+<script>
+const to49=r=>r&&r.game&&!r.sys&&/^\d+$/.test(r.game)?{...r,game:String(+r.game+5).padStart(2,'0'),sys:49}:r;   // saved before games 01 to 05 joined: old number + 5
+const DB=(typeof BOTGAMES_DB==='string'&&BOTGAMES_DB)?BOTGAMES_DB.replace(/\/$/,''):'', K=[['yes','yes','#67a554'],['no','no','#c05839'],['unsure','not sure','#8fb0e0']]; let all=[], know=[];
+const get=async p=>{ const r=await fetch(DB+'/'+p+'.json',{cache:'no-store'}); if(!r.ok) throw r.status; return Object.values(await r.json()||{}); };
+async function load(){
+  let L=[], shared=false; try{ L=JSON.parse(localStorage.getItem('botgames-care')||'[]'); }catch(_){}
+  if(DB) for(const p of ['careAnswers','humanAnswers']) try{ L=L.concat(await get(p)); shared=true; }catch(_){}
+  const had=new Set(); know=L.filter(r=>{ if(!r||r.kind!=='know'||!r.more) return false; const k=r.t+'|'+r.more; if(had.has(k)) return false; had.add(k); return true; }).sort((a,b)=>b.t-a.t); const kn=document.getElementById('know'); kn.textContent=know.length?'':'nothing written yet.'; know.forEach(r=>{ const d=document.createElement('div'); d.className='w'; d.textContent=r.more; kn.appendChild(d); });
+  const seen=new Set(); all=L.map(to49).filter(r=>{ if(!r||r.kind!=='care'||!K.some(k=>k[0]===r.v)) return false; const k=[r.t,r.game,r.v,r.more].join('|'); if(seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>b.t-a.t);
+  document.getElementById('sum').textContent=(all.length?all.length+(all.length===1?' answer':' answers'):'no answers yet')+(shared?'':'. showing this browser only: the shared database did not answer')+'.';
+  document.getElementById('bars').innerHTML=K.map(([k,l,c])=>{ const n=all.filter(r=>r.v===k).length, p=all.length?Math.round(n/all.length*100):0; return `<div class="row"><span>${l}</span><div class="bar"><i style="width:${p}%;background:${c}"></i></div><span>${n} · ${p}%</span></div>`; }).join('');
+  const W=document.getElementById('words'); W.innerHTML=''; const said=all.filter(r=>r.more); if(!said.length) W.textContent='nothing written yet.';
+  said.forEach(r=>{ const d=document.createElement('div'), s=document.createElement('small'); d.className='w'; d.textContent=r.more; s.textContent=K.find(k=>k[0]===r.v)[1]+' · game '+r.game; d.appendChild(s); W.appendChild(d); });
+}
+document.getElementById('csv').onclick=()=>{ const q=v=>{ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+[['time','game','answer','in their words'],...all.map(r=>[new Date(r.t).toISOString(),r.game,r.a,r.more]),...know.map(r=>[new Date(r.t).toISOString(),r.game,r.q,r.more])].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})); a.download='care-answers.csv'; a.click(); };
+load(); setInterval(load,20000);
+</script></body></html>
