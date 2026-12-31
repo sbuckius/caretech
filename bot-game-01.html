@@ -85,6 +85,7 @@ a{color:inherit}
 .pcard{position:relative;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
 .pcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
 .pcard .ptop{padding:10px 14px;border-bottom:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pcard .ppic{height:170px;border-bottom:2.5px solid var(--ink);display:grid;place-items:center;overflow:hidden}.pcard .ppic img{height:170px;width:170px}.pcard .ppic img:not([src]){visibility:hidden}
 .pcard .pbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pcard h3{font-size:17px;font-weight:900;letter-spacing:-.015em;line-height:1.2}
 .pcard .who{font-size:13px;font-weight:700;color:var(--berry)}
@@ -601,7 +602,7 @@ const GAME_ID='care-inventor';
 let db=null;
 try{ if(window.firebase){firebase.initializeApp(FB_CONFIG);db=firebase.database();} }catch(e){db=null;}
 
-const PATENTS={"sc": [{"id": "USD36527S", "title": "Design for a Pipe-Rack", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "A rack that keeps small things in their place.", "url": "https://patents.google.com/patent/USD36527S", "short": "Rack", "idea": "a rack that keeps small things in their place", "kind": "rack", "cue": "hang the towels over the rolling desk, one by one"}, {"id": "USD36528S", "title": "Design for a Holder for Smokers' Articles", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "Little cups that keep small things safe.", "url": "https://patents.google.com/patent/USD36528S", "short": "Keeper", "idea": "little cups that keep small things safe", "kind": "cups", "cue": "set three small things on the rolling desk in a neat row"}, {"id": "US981388A", "title": "Hot-Water Holder", "who": "Bertha A. Deans & Martha J. Songer", "year": 1911, "group": "Santa Cruz County", "blurb": "A holder that keeps water hot.", "url": "https://patents.google.com/patent/US981388A", "short": "Warmer", "idea": "a holder that keeps water hot", "kind": "bottle", "cue": "hold a towel to your chest like a hot water bottle"}, {"id": "US1174590A", "title": "Steam-Cooker", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "Gentle cooking with steam.", "url": "https://patents.google.com/patent/US1174590A", "short": "Steamer", "idea": "gentle cooking with steam", "kind": "pot", "cue": "stir the air above the money box like a steaming pot"}, {"id": "", "title": "Process of Manufacturing Bread from Whole Grain", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "The steam-cooker patent cites an earlier whole-grain food application filed January 2, 1915.", "url": "", "short": "Bread", "idea": "bread baked from whole grain", "kind": "loaf", "cue": "knead a towel like bread dough on the ironing board"}, {"id": "USD51054S", "title": "Design for an Emblem", "who": "Harriet E. Blanks", "year": 1917, "group": "Santa Cruz County", "blurb": "An emblem people wear to show they belong.", "url": "https://patents.google.com/patent/USD51054S", "short": "Badge", "idea": "an emblem people wear to show they belong", "kind": "badge", "cue": "pin the sunglasses to your shirt like a badge and stand proud"}, {"id": "", "title": "Process of Treating Grain for Beverages", "who": "Bertha Leibbrandt", "year": 1918, "group": "Santa Cruz County", "blurb": "A warm drink made from grain.", "url": "", "short": "Brew", "idea": "a warm drink made from grain", "kind": "mug", "cue": "offer a warm drink you cannot see to someone in the audience"}, {"id": "US1290257A", "title": "Stocking-Drying Device", "who": "Elizabeth M. Limerick", "year": 1918, "group": "Santa Cruz County", "blurb": "A rack that dries stockings.", "url": "https://patents.google.com/patent/US1290257A", "short": "Dryer", "idea": "a rack that dries stockings", "kind": "dryrack", "cue": "drape the towels over the ironing board to dry"}, {"id": "", "title": "Doll's Eyes", "who": "Mabel P. Smith", "year": 1919, "group": "Santa Cruz County", "blurb": "Doll eyes that open and close.", "url": "", "short": "Eyes", "idea": "doll eyes that open and close", "kind": "eyes", "cue": "put on the sunglasses, take them off, and blink slowly at the audience"}, {"id": "US1359430A", "title": "Bed Attachment", "who": "Mary E. Richards", "year": 1920, "group": "Santa Cruz County", "blurb": "An add-on that makes a bed work better.", "url": "https://patents.google.com/patent/US1359430A", "short": "Bed", "idea": "an add-on that makes a bed work better", "kind": "bed", "cue": "lie down next to the ironing board for three breaths"}, {"id": "", "title": "Artificial Flower", "who": "Jennie E. Stevens", "year": 1922, "group": "Santa Cruz County", "blurb": "A flower that never wilts.", "url": "", "short": "Bloom", "idea": "a flower that never wilts", "kind": "flower", "cue": "hold the broom upright like a flower that never wilts"}, {"id": "US1521723A", "title": "Faucet", "who": "Mary Tytler", "year": 1923, "group": "Santa Cruz County", "blurb": "A faucet that lets water flow when you need it.", "url": "https://patents.google.com/patent/US1521723A", "short": "Faucet", "idea": "a faucet that lets water flow when you need it", "kind": "faucet", "cue": "tip watering can 1 slowly: drip, drip, drip"}, {"id": "", "title": "False-Tooth Holder", "who": "Jennie E. Stevens", "year": 1923, "group": "Santa Cruz County", "blurb": "A safe place to keep false teeth.", "url": "", "short": "Smile", "idea": "a safe place to keep false teeth", "kind": "teeth", "cue": "smile wide at the audience and hold it"}, {"id": "US1606662A", "title": "Transferring Composition", "who": "Emily C. Pawla & Edith W. Pawla", "year": 1925, "group": "Santa Cruz County", "blurb": "A mixture that moves a picture from one surface to another.", "url": "https://patents.google.com/patent/US1606662A", "short": "Transfer", "idea": "a mixture that moves a picture from one surface to another", "kind": "transfer", "cue": "press a towel onto the rolling desk and peel it off slowly"}, {"id": "", "title": "Holder for Thread, Cord, Tape, Etc.", "who": "Mildred N. Anderson", "year": 1926, "group": "Santa Cruz County", "blurb": "A holder that keeps thread, cord and tape untangled.", "url": "", "short": "Spool", "idea": "a holder that keeps thread, cord and tape untangled", "kind": "spool", "cue": "wind the vacuum cord around your arm"}, {"id": "USD75922S", "title": "Design for a Cover for Toilets", "who": "Alice Little", "year": 1928, "group": "Santa Cruz County", "blurb": "A cover that keeps a toilet tidy.", "url": "https://patents.google.com/patent/USD75922S", "short": "Cover", "idea": "a cover that keeps a toilet tidy", "kind": "lid", "cue": "open and close the typewriter cover like a lid"}, {"id": "US2092987A", "title": "Tooth Cleanser", "who": "Kate M. Remington", "year": 1937, "group": "Santa Cruz County", "blurb": "A cleanser for teeth.", "url": "https://patents.google.com/patent/US2092987A", "short": "Brush", "idea": "a cleanser for teeth", "kind": "brush", "cue": "scrub the typewriter keys with the broom"}, {"id": "US2456847A", "title": "Saw Stabilizer for Saw Filing Machines", "who": "Lulu Mae Underwood", "year": 1948, "group": "Santa Cruz County", "blurb": "A spring pawl holds the saw still while each tooth is filed, then lets it advance.", "url": "https://patents.google.com/patent/US2456847A", "short": "Steady", "idea": "a brace that holds a saw steady while it is sharpened", "kind": "saw", "cue": "hold the broom steady with both hands while someone else pushes on it"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Santa Cruz County", "blurb": "A ceiling rig of spring cord reels that holds a dog steady on the grooming table and lets go if it jumps.", "url": "https://patents.google.com/patent/US3580222A", "short": "Calm", "idea": "spring cords from the ceiling that hold a pet still and calm", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US774466A", "title": "Acetylene-Gas Machine", "who": "Eliza P. Clough", "year": 1904, "group": "Nearby: San José", "blurb": "A machine that makes gas for light.", "url": "https://patents.google.com/patent/US774466A", "short": "Lamp", "idea": "a machine that makes gas for light", "kind": "lamp", "cue": "hold watering can 2 up high like a lamp that lights the room"}, {"id": "US855722A", "title": "Hat-Fastener", "who": "Bertha Mulcahy", "year": 1906, "group": "Nearby: San José", "blurb": "A fastener that keeps a hat on in the wind.", "url": "https://patents.google.com/patent/US855722A", "short": "Pin", "idea": "a fastener that keeps a hat on in the wind", "kind": "hatpin", "cue": "put on the wig and hold it on in a strong wind"}, {"id": "USD54766S", "title": "Design for a Doll", "who": "Daisy Ostenberg", "year": 1920, "group": "Nearby: San José", "blurb": "A doll to hold and love.", "url": "https://patents.google.com/patent/USD54766S", "short": "Doll", "idea": "a doll to hold and love", "kind": "doll", "cue": "cradle the wig like a doll"}], "nature": [{"id": "US743801A", "title": "Window-Cleaning Device", "who": "Mary Anderson", "year": 1903, "group": "Clouds, Rain & Weather", "blurb": "The first windshield wiper: a lever inside the streetcar swings a rubber blade across the glass to clear snow, ice and sleet.", "url": "https://patents.google.com/patent/US743801A", "short": "Wiper", "idea": "a blade that clears snow, ice and sleet from glass", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Clouds, Rain & Weather", "blurb": "A rainproof cover that fits over a hat and its trimmings, then turns inside out and cinches into a handbag big enough for overshoes.", "url": "https://patents.google.com/patent/US919984A", "short": "Rain", "idea": "a rain cover that turns into a bag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "", "title": "Electric Storm Windshield Cleaner", "who": "Charlotte Bridgwood", "year": 1917, "group": "Clouds, Rain & Weather", "blurb": "The first automatic wiper, driven by electric rollers rather than a hand lever, made for driving through rain.", "url": "", "short": "Storm", "idea": "wipers that clear the rain on their own", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US971503", "title": "Sunshade", "who": "Cora I. Howard", "year": 1910, "group": "Solar & Sun", "blurb": "A shade against direct sun.", "url": "https://patents.google.com/patent/US971503A", "short": "Shade", "idea": "a shade against the hot sun", "kind": "umbrella", "cue": "hold the broom over someone’s head like a sunshade"}, {"id": "US1239910", "title": "Head-Covering (Sun Visor)", "who": "Margaret M. Sutton", "year": 1917, "group": "Solar & Sun", "blurb": "A visor worn on the head to keep sun off the face and eyes.", "url": "https://patents.google.com/patent/US1239910A", "short": "Visor", "idea": "a visor that keeps the sun off your face", "kind": "visor", "cue": "shade your eyes with one hand and look far away"}, {"id": "US1962818", "title": "Sun Shield for the Nose", "who": "Ethel H. Hoffman", "year": 1934, "group": "Solar & Sun", "blurb": "A small shield that keeps the sun off the nose.", "url": "https://patents.google.com/patent/US1962818A", "short": "Sunny", "idea": "a tiny shield that keeps sun off your nose", "kind": "nose", "cue": "cover your nose with the sunglasses"}, {"id": "US3986969A", "title": "Thermal Energy Storage", "who": "Mária Telkes", "year": 1976, "group": "Solar & Sun", "blurb": "Sodium sulfate decahydrate, Glauber's salt, melts as it soaks up the day's heat and gives it back as it sets again at night.", "url": "https://patents.google.com/patent/US3986969A", "short": "Warmth", "idea": "salt that saves the sun's warmth for later", "kind": "crystals", "cue": "gather sunlight in your hands and save it in the money box"}, {"id": "US4011190A", "title": "Selective Black Particles for Solar Receivers", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Dark particles made to drink in sunlight and hold on to it.", "url": "https://patents.google.com/patent/US4011190A", "short": "Solar", "idea": "dark particles that drink in sunlight", "kind": "particles", "cue": "scatter dark seeds nobody can see across the stage"}, {"id": "US4034736A", "title": "Solar Air Heater", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Upright slats arranged like a venetian blind catch the sun and warm the air moving between them.", "url": "https://patents.google.com/patent/US4034736A", "short": "Sunbeam", "idea": "slats that catch sunlight to warm the air", "kind": "slats", "cue": "open and close your hands like blinds catching the sun"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Animals", "blurb": "Spring cord reels hung from the ceiling hold a dog on the grooming table, and release if the animal tries to jump, so it is held without being hurt.", "url": "https://patents.google.com/patent/US3580222A", "short": "Pet", "idea": "spring cords that keep a dog calm while it is groomed", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US1617773A", "title": "Educational Card Game", "who": "Ruth F. Sergel & Linda H. Meyers", "year": 1927, "group": "Plants", "blurb": "A deck whose suits are plant families (willow, oak, maple, magnolia, olive, walnut, birch, rose, mulberry, elm), each card showing a leaf, because the leaf is the surest…", "url": "https://patents.google.com/patent/US1617773A", "short": "Leaf", "idea": "a card game that teaches the families of plants", "kind": "cards", "cue": "deal plant cards nobody can see to the audience"}, {"id": "US1260050", "title": "Method of Ornamenting", "who": "Anne Reiff", "year": 1918, "group": "Plants", "blurb": "A new way of decorating things.", "url": "https://patents.google.com/patent/US1260050A", "short": "Ornament", "idea": "a new way of decorating things", "kind": "ornament", "cue": "trace a big loop in the air with the broom"}, {"id": "US927245", "title": "Self-watering Flower-Vase", "who": "Carrie D. Jackson", "year": 1909, "group": "Flowers", "blurb": "A vase that waters the stems on its own.", "url": "https://patents.google.com/patent/US927245A", "short": "Vase", "idea": "a vase that waters flowers on its own", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US706258", "title": "Flower Support or Holder", "who": "Bertha D. Sanders", "year": 1902, "group": "Flowers", "blurb": "A holder that keeps flowers standing tall.", "url": "https://patents.google.com/patent/US706258A", "short": "Stem", "idea": "a holder that keeps flowers standing tall", "kind": "stems", "cue": "stand in a circle and hold each other up like flower stems"}, {"id": "US1032184", "title": "Flower-Holder", "who": "Mary Bugla", "year": 1912, "group": "Flowers", "blurb": "A holder for fresh flowers.", "url": "https://patents.google.com/patent/US1032184A", "short": "Flower", "idea": "a holder for fresh flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1490026", "title": "Vase", "who": "Alice Mary Richards", "year": 1924, "group": "Flowers", "blurb": "A vase for flowers.", "url": "https://patents.google.com/patent/US1490026A", "short": "Bouquet", "idea": "a vase for flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1271405", "title": "Watering-Pot", "who": "Alice Emily Wilt", "year": 1918, "group": "Water & Watering", "blurb": "A pot for watering plants.", "url": "https://patents.google.com/patent/US1271405A", "short": "Watering", "idea": "a pot for watering plants", "kind": "wateringcan", "cue": "pretend to water the audience’s feet with watering can 2"}], "carry": [{"id": "US109224", "title": "Improvement in Paper-Feeding Machines", "who": "Margaret E. Knight", "year": 1870, "group": "Bags & Carriers", "blurb": "Margaret Knight's machinery for feeding paper, the year before her flat-bottomed bag machine.", "url": "https://patents.google.com/patent/US109224A", "short": "Feeder", "idea": "a machine that feeds paper along", "kind": "paperstack", "cue": "feed paper into the typewriter, one sheet at a time"}, {"id": "US116842A", "title": "Improvement in Paper-Bag Machines", "who": "Margaret E. Knight", "year": 1871, "group": "Bags & Carriers", "blurb": "Her flat-bottomed paper bag machine. A man named Charles Annan copied it and filed first; she won the patent by showing her drawings and models.", "url": "https://patents.google.com/patent/US116842A", "short": "Bag", "idea": "a machine that folds flat-bottomed paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "USRE9202", "title": "Paper-Bag Machine (Reissue)", "who": "Margaret E. Knight", "year": 1880, "group": "Bags & Carriers", "blurb": "A machine that makes paper bags.", "url": "https://patents.google.com/patent/USRE9202E", "short": "Bag", "idea": "a machine that makes paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "US757661", "title": "Lady's Toilet-Table and Traveling-Trunk Combined", "who": "Anna Louisa Jacob", "year": 1904, "group": "Bags & Carriers", "blurb": "A dressing table that folds into a travel trunk.", "url": "https://patents.google.com/patent/US757661A", "short": "Trunk", "idea": "a dressing table that folds into a travel trunk", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Bags & Carriers", "blurb": "A rain cover that turns into a handbag.", "url": "https://patents.google.com/patent/US919984A", "short": "Handbag", "idea": "a rain cover that turns into a handbag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "US1143474", "title": "Trunk or Receptacle", "who": "Margaret Elizabeth Beedle Williams", "year": 1915, "group": "Bags & Carriers", "blurb": "A trunk that holds what you need.", "url": "https://patents.google.com/patent/US1143474A", "short": "Trunk", "idea": "a trunk that holds what you need", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US1184485", "title": "Dust-Collecting Bag for Vacuum-Cleaners", "who": "Alice N. Mummert", "year": 1916, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1184485A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1285731", "title": "Laundry Bag", "who": "Margaret Kelley", "year": 1918, "group": "Bags & Carriers", "blurb": "A bag for laundry.", "url": "https://patents.google.com/patent/US1285731A", "short": "Laundry Bag", "idea": "a bag for laundry", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1403112", "title": "Dustproof Vacuum-Cleaner Bag", "who": "Harriet L. Ford", "year": 1922, "group": "Bags & Carriers", "blurb": "A bag that keeps dust inside.", "url": "https://patents.google.com/patent/US1403112A", "short": "Dust Bag", "idea": "a bag that keeps dust inside", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1530793", "title": "Laundry Bag", "who": "Elizabeth M. Stephens", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag for laundry.", "url": "https://patents.google.com/patent/US1530793A", "short": "Laundry Bag", "idea": "a bag for laundry", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1561928", "title": "Dust Bag for Vacuum Cleaners", "who": "Clara M. Jaquith", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1561928A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1692704", "title": "Clothes Basket Carrier and Rack", "who": "Clara E. Rohrig", "year": 1928, "group": "Bags & Carriers", "blurb": "A carrier and rack for clothes baskets.", "url": "https://patents.google.com/patent/US1692704A", "short": "Basket", "idea": "a carrier and rack for clothes baskets", "kind": "basket", "cue": "carry laundry basket 2 across the stage on your hip"}, {"id": "US1965040A", "title": "Cinder Bag and Protecting Cover", "who": "Margaret Jane Kelly", "year": 1934, "group": "Bags & Carriers", "blurb": "Catches cinders sifted from the ashes, drops the fine dust into its own compartment, and keeps it from spreading.", "url": "https://patents.google.com/patent/US1965040A", "short": "Cinder Bag", "idea": "a bag that catches cinders", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1964271", "title": "Sleeping Bag", "who": "Helen H. O'Dwyer", "year": 1934, "group": "Bags & Carriers", "blurb": "A bag to sleep in.", "url": "https://patents.google.com/patent/US1964271A", "short": "Sleeping Bag", "idea": "a bag to sleep in", "kind": "sleepbag", "cue": "wrap yourself in the towels and rest"}, {"id": "USD128260", "title": "Pocket Attachment for Ladies Handbags", "who": "Sarah P. Hennings", "year": 1941, "group": "Bags & Carriers", "blurb": "An extra pocket inside a handbag.", "url": "https://patents.google.com/patent/USD128260S", "short": "Pocket", "idea": "an extra pocket inside a handbag", "kind": "purse", "cue": "try to fit the money box in your pocket"}, {"id": "US2835899", "title": "Combination Hood and Carrier Pocket", "who": "Pearl Elizabeth Lackey", "year": 1958, "group": "Bags & Carriers", "blurb": "A hood with a carrying pocket.", "url": "https://patents.google.com/patent/US2835899A", "short": "Hood", "idea": "a hood with a carrying pocket", "kind": "hood", "cue": "pull a towel over your head like a hood"}, {"id": "US982376A", "title": "Child-Carrier", "who": "Mary E. Macfarlane", "year": 1911, "group": "Carrying Children", "blurb": "A fabric pouch hung from a strap around the neck, so a child rides hands-free, with one end that folds up to hold…", "url": "https://patents.google.com/patent/US982376A", "short": "Child-Carrier", "idea": "a pouch that carries a child hands-free", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1039009A", "title": "Baby-Carrier", "who": "Carrie Brownell Averill", "year": 1912, "group": "Carrying Children", "blurb": "A soft, bag-like carrier worn from the shoulders, with a divided leg strap and a waistband that hold the child upright and leave the wearer's…", "url": "https://patents.google.com/patent/US1039009A", "short": "Baby-Carrier", "idea": "a soft carrier that holds a baby close", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1463459A", "title": "Portable Crib", "who": "Dorothy Dewey Comstock", "year": 1923, "group": "Carrying Children", "blurb": "A folding frame that clips onto an ordinary bed to make it a crib, then packs down into a case to carry as luggage.", "url": "https://patents.google.com/patent/US1463459A", "short": "Crib", "idea": "a crib you can fold and take with you", "kind": "crib", "cue": "rock laundry basket 4 gently like a crib"}, {"id": "US1498593A", "title": "Child's Carrier", "who": "Margaret Waiss", "year": 1924, "group": "Carrying Children", "blurb": "A canvas or leather sling with rings at each end so two people can carry a child between them;", "url": "https://patents.google.com/patent/US1498593A", "short": "Carrier", "idea": "a carrier for a child", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1523217A", "title": "Baby Carrier", "who": "Bertha Juerges", "year": 1925, "group": "Carrying Children", "blurb": "A seat with sides and a back, held by waist and crotch straps so the child stays upright, that folds into a compact bundle.", "url": "https://patents.google.com/patent/US1523217A", "short": "Baby Seat", "idea": "a seat that carries a baby", "kind": "seat", "cue": "sit on the rolling desk and let someone roll you"}, {"id": "US1707186A", "title": "Double Baby Carriage", "who": "Ruth Hall Chatfield", "year": 1929, "group": "Carrying Children", "blurb": "A baby carriage with a go-cart riding alongside; the axles and handle pull in when the go-cart comes off.", "url": "https://patents.google.com/patent/US1707186A", "short": "Carriage", "idea": "a carriage for two babies", "kind": "pram", "cue": "push the rolling desk and the vacuum side by side like a double pram"}]};
+const PATENTS={"sc": [{"id": "USD36527S", "title": "Design for a Pipe-Rack", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "A rack that keeps small things in their place.", "url": "https://patents.google.com/patent/USD36527S", "short": "Rack", "idea": "a rack that keeps small things in their place", "kind": "rack", "cue": "hang the towels over the rolling desk, one by one"}, {"id": "USD36528S", "title": "Design for a Holder for Smokers' Articles", "who": "Daisy M. Wunschow", "year": 1903, "group": "Santa Cruz County", "blurb": "Little cups that keep small things safe.", "url": "https://patents.google.com/patent/USD36528S", "short": "Keeper", "idea": "little cups that keep small things safe", "kind": "cups", "cue": "set three small things on the rolling desk in a neat row"}, {"id": "US981388A", "title": "Hot-Water Holder", "who": "Bertha A. Deans & Martha J. Songer", "year": 1911, "group": "Santa Cruz County", "blurb": "A holder that keeps water hot.", "url": "https://patents.google.com/patent/US981388A", "short": "Warmer", "idea": "a holder that keeps water hot", "kind": "bottle", "cue": "hold a towel to your chest like a hot water bottle"}, {"id": "US1174590A", "title": "Steam-Cooker", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "Gentle cooking with steam.", "url": "https://patents.google.com/patent/US1174590A", "short": "Steamer", "idea": "gentle cooking with steam", "kind": "pot", "cue": "stir the air above the money box like a steaming pot"}, {"id": "", "title": "Process of Manufacturing Bread from Whole Grain", "who": "Bertha Leibbrandt", "year": 1916, "group": "Santa Cruz County", "blurb": "The steam-cooker patent cites an earlier whole-grain food application filed January 2, 1915.", "url": "", "short": "Bread", "idea": "bread baked from whole grain", "kind": "loaf", "cue": "knead a towel like bread dough on the ironing board"}, {"id": "USD51054S", "title": "Design for an Emblem", "who": "Harriet E. Blanks", "year": 1917, "group": "Santa Cruz County", "blurb": "An emblem people wear to show they belong.", "url": "https://patents.google.com/patent/USD51054S", "short": "Badge", "idea": "an emblem people wear to show they belong", "kind": "badge", "cue": "pin the sunglasses to your shirt like a badge and stand proud"}, {"id": "", "title": "Process of Treating Grain for Beverages", "who": "Bertha Leibbrandt", "year": 1918, "group": "Santa Cruz County", "blurb": "A warm drink made from grain.", "url": "", "short": "Brew", "idea": "a warm drink made from grain", "kind": "mug", "cue": "offer a warm drink you cannot see to someone in the audience"}, {"id": "US1290257A", "title": "Stocking-Drying Device", "who": "Elizabeth M. Limerick", "year": 1918, "group": "Santa Cruz County", "blurb": "A rack that dries stockings.", "url": "https://patents.google.com/patent/US1290257A", "short": "Dryer", "idea": "a rack that dries stockings", "kind": "dryrack", "cue": "drape the towels over the ironing board to dry"}, {"id": "", "title": "Doll's Eyes", "who": "Mabel P. Smith", "year": 1919, "group": "Santa Cruz County", "blurb": "Eyes made for a doll.", "url": "", "short": "Eyes", "idea": "eyes made for a doll", "kind": "eyes", "cue": "put on the sunglasses, take them off, and blink slowly at the audience"}, {"id": "US1359430A", "title": "Bed Attachment", "who": "Mary E. Richards", "year": 1920, "group": "Santa Cruz County", "blurb": "An add-on that makes a bed work better.", "url": "https://patents.google.com/patent/US1359430A", "short": "Bed", "idea": "an add-on that makes a bed work better", "kind": "bed", "cue": "lie down next to the ironing board for three breaths"}, {"id": "US1418846", "title": "Artificial Flower", "who": "Jennie E. Stevens", "year": 1922, "group": "Santa Cruz County", "blurb": "Cloth petals stitched to a wire frame and covered in embroidery, so the flower looks real from both sides.", "url": "https://patents.google.com/patent/US1418846A", "short": "Bloom", "idea": "a stitched flower that never wilts", "kind": "flower", "cue": "hold the broom upright like a flower that never wilts", "key": "Artificial Flower"}, {"id": "US1521723A", "title": "Faucet", "who": "Mary Tytler", "year": 1923, "group": "Santa Cruz County", "blurb": "A faucet that lets water flow when you need it.", "url": "https://patents.google.com/patent/US1521723A", "short": "Faucet", "idea": "a faucet that lets water flow when you need it", "kind": "faucet", "cue": "tip watering can 1 slowly: drip, drip, drip"}, {"id": "US1487075", "title": "False-Tooth Cleaner", "who": "Jennie E. Stevens (with Henry H. Olson)", "year": 1924, "group": "Santa Cruz County", "blurb": "One handle with bristles on two sides, and a scoop and a fine blade that fold out to clean false teeth.", "url": "https://patents.google.com/patent/US1487075A", "short": "Smile", "idea": "a brush that cleans false teeth", "kind": "teeth", "cue": "smile wide at the audience and hold it", "key": "False-Tooth Holder"}, {"id": "US1606662A", "title": "Transferring Composition", "who": "Emily C. Pawla & Edith W. Pawla", "year": 1926, "group": "Santa Cruz County", "blurb": "A mixture that moves a picture from one surface to another.", "url": "https://patents.google.com/patent/US1606662A", "short": "Transfer", "idea": "a mixture that moves a picture from one surface to another", "kind": "transfer", "cue": "press a towel onto the rolling desk and peel it off slowly"}, {"id": "", "title": "Holder for Thread, Cord, Tape, Etc.", "who": "Mildred N. Anderson", "year": 1926, "group": "Santa Cruz County", "blurb": "A holder that keeps thread, cord and tape untangled.", "url": "", "short": "Spool", "idea": "a holder that keeps thread, cord and tape untangled", "kind": "spool", "cue": "wind the vacuum cord around your arm"}, {"id": "USD75922S", "title": "Design for a Cover for Toilets", "who": "Alice Little", "year": 1928, "group": "Santa Cruz County", "blurb": "A cover that keeps a toilet tidy.", "url": "https://patents.google.com/patent/USD75922S", "short": "Cover", "idea": "a cover that keeps a toilet tidy", "kind": "lid", "cue": "open and close the typewriter cover like a lid"}, {"id": "US2092987A", "title": "Tooth Cleanser", "who": "Kate M. Remington", "year": 1937, "group": "Santa Cruz County", "blurb": "A cleanser for teeth.", "url": "https://patents.google.com/patent/US2092987A", "short": "Brush", "idea": "a cleanser for teeth", "kind": "brush", "cue": "scrub the typewriter keys with the broom"}, {"id": "US2456847A", "title": "Saw Stabilizer for Saw Filing Machines", "who": "Lulu Mae Underwood", "year": 1948, "group": "Santa Cruz County", "blurb": "A spring pawl holds the saw still while each tooth is filed, then lets it advance.", "url": "https://patents.google.com/patent/US2456847A", "short": "Steady", "idea": "a brace that holds a saw steady while it is sharpened", "kind": "saw", "cue": "hold the broom steady with both hands while someone else pushes on it"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Santa Cruz County", "blurb": "A ceiling rig of spring cord reels that holds a dog steady on the grooming table and lets go if it jumps.", "url": "https://patents.google.com/patent/US3580222A", "short": "Calm", "idea": "spring cords from the ceiling that hold a pet still and calm", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US774466A", "title": "Acetylene-Gas Machine", "who": "Eliza P. Clough", "year": 1904, "group": "Nearby: San José", "blurb": "A machine that makes gas for light.", "url": "https://patents.google.com/patent/US774466A", "short": "Lamp", "idea": "a machine that makes gas for light", "kind": "lamp", "cue": "hold watering can 2 up high like a lamp that lights the room"}, {"id": "US855722A", "title": "Hat-Fastener", "who": "Bertha Mulcahy", "year": 1906, "group": "Nearby: San José", "blurb": "A fastener that keeps a hat on in the wind.", "url": "https://patents.google.com/patent/US855722A", "short": "Pin", "idea": "a fastener that keeps a hat on in the wind", "kind": "hatpin", "cue": "put on the wig and hold it on in a strong wind"}, {"id": "USD54766S", "title": "Design for a Doll", "who": "Daisy Ostenberg", "year": 1920, "group": "Nearby: San José", "blurb": "A doll to hold and love.", "url": "https://patents.google.com/patent/USD54766S", "short": "Doll", "idea": "a doll to hold and love", "kind": "doll", "cue": "cradle the wig like a doll"}], "nature": [{"id": "US743801A", "title": "Window-Cleaning Device", "who": "Mary Anderson", "year": 1903, "group": "Clouds, Rain & Weather", "blurb": "The first windshield wiper: a lever inside the streetcar swings a rubber blade across the glass to clear snow, ice and sleet.", "url": "https://patents.google.com/patent/US743801A", "short": "Wiper", "idea": "a blade that clears snow, ice and sleet from glass", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Clouds, Rain & Weather", "blurb": "A rainproof cover that fits over a hat and its trimmings, then turns inside out and cinches into a handbag big enough for overshoes.", "url": "https://patents.google.com/patent/US919984A", "short": "Rain", "idea": "a rain cover that turns into a bag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "", "title": "Electric Storm Windshield Cleaner", "who": "Charlotte Bridgwood", "year": 1917, "group": "Clouds, Rain & Weather", "blurb": "The first automatic wiper, driven by electric rollers rather than a hand lever, made for driving through rain.", "url": "", "short": "Storm", "idea": "wipers that clear the rain on their own", "kind": "wiper", "cue": "sweep watering can 2 back and forth like a wiper on a window"}, {"id": "US971503", "title": "Sunshade", "who": "Cora I. Howard", "year": 1910, "group": "Solar & Sun", "blurb": "A shade against direct sun.", "url": "https://patents.google.com/patent/US971503A", "short": "Shade", "idea": "a shade against the hot sun", "kind": "umbrella", "cue": "hold the broom over someone’s head like a sunshade"}, {"id": "US1239910", "title": "Head-Covering", "who": "Mary Jane Harris", "year": 1917, "group": "Solar & Sun", "blurb": "A cloth cap that covers the neck, with a see-through visor that shades the eyes.", "url": "https://patents.google.com/patent/US1239910A", "short": "Visor", "idea": "a cap and visor that keep the sun off your face and neck", "kind": "visor", "cue": "shade your eyes with one hand and look far away"}, {"id": "US1962818", "title": "Sun Shield for the Nose", "who": "Ethel H. Hoffman", "year": 1934, "group": "Solar & Sun", "blurb": "A small shield that keeps the sun off the nose.", "url": "https://patents.google.com/patent/US1962818A", "short": "Sunny", "idea": "a tiny shield that keeps sun off your nose", "kind": "nose", "cue": "cover your nose with the sunglasses"}, {"id": "US3986969A", "title": "Thermal Energy Storage", "who": "Mária Telkes", "year": 1976, "group": "Solar & Sun", "blurb": "Sodium sulfate decahydrate, Glauber's salt, melts as it soaks up the day's heat and gives it back as it sets again at night.", "url": "https://patents.google.com/patent/US3986969A", "short": "Warmth", "idea": "salt that saves the sun's warmth for later", "kind": "crystals", "cue": "gather sunlight in your hands and save it in the money box"}, {"id": "US4011190A", "title": "Selective Black Particles for Solar Receivers", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Dark particles made to drink in sunlight and hold on to it.", "url": "https://patents.google.com/patent/US4011190A", "short": "Solar", "idea": "dark particles that drink in sunlight", "kind": "particles", "cue": "scatter dark seeds nobody can see across the stage"}, {"id": "US4034736A", "title": "Solar Air Heater", "who": "Mária Telkes", "year": 1977, "group": "Solar & Sun", "blurb": "Upright slats arranged like a venetian blind catch the sun and warm the air moving between them.", "url": "https://patents.google.com/patent/US4034736A", "short": "Sunbeam", "idea": "slats that catch sunlight to warm the air", "kind": "slats", "cue": "open and close your hands like blinds catching the sun"}, {"id": "US3580222A", "title": "Apparatus for Holding Pets", "who": "Jane M. Dunn", "year": 1971, "group": "Animals", "blurb": "Spring cord reels hung from the ceiling hold a dog on the grooming table, and release if the animal tries to jump, so it is held without being hurt.", "url": "https://patents.google.com/patent/US3580222A", "short": "Pet", "idea": "spring cords that keep a dog calm while it is groomed", "kind": "springs", "cue": "bounce gently on your knees, held up by springs nobody can see"}, {"id": "US1617773A", "title": "Educational Card Game", "who": "Ruth F. Sergel & Linda H. Meyers", "year": 1927, "group": "Plants", "blurb": "A deck whose suits are plant families (willow, oak, maple, magnolia, olive, walnut, birch, rose, mulberry, elm), each card showing a leaf, because the leaf is the surest…", "url": "https://patents.google.com/patent/US1617773A", "short": "Leaf", "idea": "a card game that teaches the families of plants", "kind": "cards", "cue": "deal plant cards nobody can see to the audience"}, {"id": "US1260050", "title": "Method of Ornamenting", "who": "Anne Reiff", "year": 1918, "group": "Plants", "blurb": "A new way of decorating things.", "url": "https://patents.google.com/patent/US1260050A", "short": "Ornament", "idea": "a new way of decorating things", "kind": "ornament", "cue": "trace a big loop in the air with the broom"}, {"id": "US927245", "title": "Self-watering Flower-Vase", "who": "Carrie D. Jackson", "year": 1909, "group": "Flowers", "blurb": "A vase that waters the stems on its own.", "url": "https://patents.google.com/patent/US927245A", "short": "Vase", "idea": "a vase that waters flowers on its own", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US706258", "title": "Flower Support or Holder", "who": "Bertha D. Sanders", "year": 1902, "group": "Flowers", "blurb": "A holder that keeps flowers standing tall.", "url": "https://patents.google.com/patent/US706258A", "short": "Stem", "idea": "a holder that keeps flowers standing tall", "kind": "stems", "cue": "stand in a circle and hold each other up like flower stems"}, {"id": "US1032184", "title": "Flower-Holder", "who": "Mary Bugla", "year": 1912, "group": "Flowers", "blurb": "A holder for fresh flowers.", "url": "https://patents.google.com/patent/US1032184A", "short": "Flower", "idea": "a holder for fresh flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1490026", "title": "Vase", "who": "Alice Mary Richards", "year": 1924, "group": "Flowers", "blurb": "A vase for flowers.", "url": "https://patents.google.com/patent/US1490026A", "short": "Bouquet", "idea": "a vase for flowers", "kind": "vase", "cue": "water the floor around you with watering can 1"}, {"id": "US1271405", "title": "Watering-Pot", "who": "Alice Emily Wilt", "year": 1918, "group": "Water & Watering", "blurb": "A pot for watering plants.", "url": "https://patents.google.com/patent/US1271405A", "short": "Watering", "idea": "a pot for watering plants", "kind": "wateringcan", "cue": "pretend to water the audience’s feet with watering can 2"}], "carry": [{"id": "US109224", "title": "Improvement in Paper-Feeding Machines", "who": "Margaret E. Knight", "year": 1870, "group": "Bags & Carriers", "blurb": "Margaret Knight's machinery for feeding paper, the year before her flat-bottomed bag machine.", "url": "https://patents.google.com/patent/US109224A", "short": "Feeder", "idea": "a machine that feeds paper along", "kind": "paperstack", "cue": "feed paper into the typewriter, one sheet at a time"}, {"id": "US116842A", "title": "Improvement in Paper-Bag Machines", "who": "Margaret E. Knight", "year": 1871, "group": "Bags & Carriers", "blurb": "Her flat-bottomed paper bag machine. A man named Charles Annan copied it and filed first; she won the patent by showing her drawings and models.", "url": "https://patents.google.com/patent/US116842A", "short": "Bag", "idea": "a machine that folds flat-bottomed paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "USRE9202", "title": "Paper-Bag Machine (Reissue)", "who": "Margaret E. Knight", "year": 1880, "group": "Bags & Carriers", "blurb": "A machine that makes paper bags.", "url": "https://patents.google.com/patent/USRE9202E", "short": "Bag", "idea": "a machine that makes paper bags", "kind": "paperbag", "cue": "fold a towel into a flat-bottomed bag"}, {"id": "US757661", "title": "Lady's Toilet-Table and Traveling-Trunk Combined", "who": "Anna Louisa Jacob", "year": 1904, "group": "Bags & Carriers", "blurb": "A dressing table that folds into a travel trunk.", "url": "https://patents.google.com/patent/US757661A", "short": "Trunk", "idea": "a dressing table that folds into a travel trunk", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US919984A", "title": "Hat-Saver and Hand-Bag", "who": "Alma Webster Powell & Elizabeth Katharine Lane", "year": 1909, "group": "Bags & Carriers", "blurb": "A rain cover that turns into a handbag.", "url": "https://patents.google.com/patent/US919984A", "short": "Handbag", "idea": "a rain cover that turns into a handbag", "kind": "hatbag", "cue": "put on the wig, then turn it into a bag and carry it"}, {"id": "US1143474", "title": "Trunk or Receptacle", "who": "Margaret Elizabeth Beedle Williams", "year": 1915, "group": "Bags & Carriers", "blurb": "A trunk that holds what you need.", "url": "https://patents.google.com/patent/US1143474A", "short": "Trunk", "idea": "a trunk that holds what you need", "kind": "trunk", "cue": "pack the money box like a travel trunk"}, {"id": "US1184485", "title": "Dust-Collecting Bag for Vacuum-Cleaners", "who": "Alice N. Mummert", "year": 1916, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1184485A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1285731", "title": "Folding Machine for Flat Work", "who": "Margaret Kelley", "year": 1918, "group": "Bags & Carriers", "blurb": "A machine with rollers that folds sheets, towels and tablecloths.", "url": "https://patents.google.com/patent/US1285731A", "short": "Folder", "idea": "a machine that folds sheets and towels", "kind": "sack", "cue": "fold a towel flat, then fold the towel again"}, {"id": "US1403112", "title": "Dustproof Vacuum-Cleaner Bag", "who": "Harriet L. Ford", "year": 1922, "group": "Bags & Carriers", "blurb": "A bag that keeps dust inside.", "url": "https://patents.google.com/patent/US1403112A", "short": "Dust Bag", "idea": "a bag that keeps dust inside", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1530793", "title": "Soiled Clothes Receptacle", "who": "Elizabeth M. Stephens", "year": 1925, "group": "Bags & Carriers", "blurb": "A box for used towels and clothes that hangs on the wall over a basin, with a mirror on its front.", "url": "https://patents.google.com/patent/US1530793A", "short": "Hamper", "idea": "a wall box that keeps used towels out of the way", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1561928", "title": "Dust Bag for Vacuum Cleaners", "who": "Clara M. Jaquith", "year": 1925, "group": "Bags & Carriers", "blurb": "A bag that catches dust.", "url": "https://patents.google.com/patent/US1561928A", "short": "Dust Bag", "idea": "a bag that catches dust", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1692704", "title": "Clothes Basket Carrier and Rack", "who": "Clara E. Rohrig", "year": 1928, "group": "Bags & Carriers", "blurb": "A carrier and rack for clothes baskets.", "url": "https://patents.google.com/patent/US1692704A", "short": "Basket", "idea": "a carrier and rack for clothes baskets", "kind": "basket", "cue": "carry laundry basket 2 across the stage on your hip"}, {"id": "US1965040A", "title": "Cinder Bag and Protecting Cover", "who": "Margaret Jane Kelly", "year": 1934, "group": "Bags & Carriers", "blurb": "Catches cinders sifted from the ashes, drops the fine dust into its own compartment, and keeps it from spreading.", "url": "https://patents.google.com/patent/US1965040A", "short": "Cinder Bag", "idea": "a bag that catches cinders", "kind": "sack", "cue": "gather the towels into laundry basket 1"}, {"id": "US1964271", "title": "Sleeping Bag", "who": "Helen H. O'Dwyer", "year": 1934, "group": "Bags & Carriers", "blurb": "A bag to sleep in.", "url": "https://patents.google.com/patent/US1964271A", "short": "Sleeping Bag", "idea": "a bag to sleep in", "kind": "sleepbag", "cue": "wrap yourself in the towels and rest"}, {"id": "USD128260", "title": "Pocket Attachment for Ladies Handbags", "who": "Sarah P. Hennings", "year": 1941, "group": "Bags & Carriers", "blurb": "An extra pocket inside a handbag.", "url": "https://patents.google.com/patent/USD128260S", "short": "Pocket", "idea": "an extra pocket inside a handbag", "kind": "purse", "cue": "try to fit the money box in your pocket"}, {"id": "US2835899", "title": "Combination Hood and Carrier Pocket", "who": "Pearl Elizabeth Lackey", "year": 1958, "group": "Bags & Carriers", "blurb": "A hood with a carrying pocket.", "url": "https://patents.google.com/patent/US2835899A", "short": "Hood", "idea": "a hood with a carrying pocket", "kind": "hood", "cue": "pull a towel over your head like a hood"}, {"id": "US982376A", "title": "Child-Carrier", "who": "Mary E. Macfarlane", "year": 1911, "group": "Carrying Children", "blurb": "A fabric pouch hung from a strap around the neck, so a child rides hands-free, with one end that folds up to hold…", "url": "https://patents.google.com/patent/US982376A", "short": "Child-Carrier", "idea": "a pouch that carries a child hands-free", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1039009A", "title": "Baby-Carrier", "who": "Carrie Brownell Averill", "year": 1912, "group": "Carrying Children", "blurb": "A soft, bag-like carrier worn from the shoulders, with a divided leg strap and a waistband that hold the child upright and leave the wearer's…", "url": "https://patents.google.com/patent/US1039009A", "short": "Baby-Carrier", "idea": "a soft carrier that holds a baby close", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1463459A", "title": "Portable Crib", "who": "Dorothy Dewey Comstock", "year": 1923, "group": "Carrying Children", "blurb": "A folding frame that clips onto an ordinary bed to make it a crib, then packs down into a case to carry as luggage.", "url": "https://patents.google.com/patent/US1463459A", "short": "Crib", "idea": "a crib you can fold and take with you", "kind": "crib", "cue": "rock laundry basket 4 gently like a crib"}, {"id": "US1498593A", "title": "Child's Carrier", "who": "Margaret Waiss", "year": 1924, "group": "Carrying Children", "blurb": "A canvas or leather sling with rings at each end so two people can carry a child between them;", "url": "https://patents.google.com/patent/US1498593A", "short": "Carrier", "idea": "a carrier for a child", "kind": "babycarrier", "cue": "carry laundry basket 3 against your chest like a baby"}, {"id": "US1523217A", "title": "Baby Carrier", "who": "Bertha Juerges", "year": 1925, "group": "Carrying Children", "blurb": "A seat with sides and a back, held by waist and crotch straps so the child stays upright, that folds into a compact bundle.", "url": "https://patents.google.com/patent/US1523217A", "short": "Baby Seat", "idea": "a seat that carries a baby", "kind": "seat", "cue": "sit on the rolling desk and let someone roll you"}, {"id": "US1707186A", "title": "Double Baby Carriage", "who": "Ruth Hall Chatfield", "year": 1929, "group": "Carrying Children", "blurb": "A baby carriage with a go-cart riding alongside; the axles and handle pull in when the go-cart comes off.", "url": "https://patents.google.com/patent/US1707186A", "short": "Carriage", "idea": "a carriage for two babies", "kind": "pram", "cue": "push the rolling desk and the vacuum side by side like a double pram"}]};
 if(window.THREE){try{
 /* ════ CAREtech 3D kit: patent parts, drawing to 3D, care charms ════ */
 window.Kit=(function(){
@@ -697,6 +698,170 @@ const KIND={
 const LABEL={rack:'a rack with pegs',cups:'a tray of little cups',bottle:'a hot water bottle',pot:'a steaming pot',loaf:'a loaf of bread',badge:'an emblem badge',mug:'a warm mug',dryrack:'a drying rack',eyes:'a pair of doll eyes',bed:'a little bed',flower:'a flower that never wilts',faucet:'a dripping faucet',teeth:'a dish of teeth',transfer:'a peeling picture sheet',spool:'a spool of thread',lid:'a hinged lid',brush:'a tooth brush',saw:'a steady saw blade',springs:'springy cords',lamp:'a glowing lamp',hatpin:'a hat and pin',doll:'a doll',
  wiper:'a wiper blade on glass',hatbag:'a hat that turns into a bag',umbrella:'a sunshade',visor:'a sun visor',nose:'a nose shield',crystals:'sun-storing crystals',particles:'sun-drinking particles',slats:'sun-catching slats',cards:'plant cards',ornament:'a looping ornament',vase:'a vase of flowers',stems:'a ring of flower stems',wateringcan:'a watering can',
  paperstack:'paper rollers',paperbag:'a paper bag',trunk:'a travel trunk',sack:'a drawstring bag',basket:'a basket',sleepbag:'a sleeping bag',purse:'a handbag with a pocket',hood:'a hood with a pocket',babycarrier:'a baby carrier',crib:'a folding crib',seat:'a baby seat',pram:'a double pram'};
+/* PATENT MODELS for Care Inventor (game 01): one small 3D model for each patent, made while looking at its patent sheet, much simplified.
+   patent_art.py puts this into care-inventor.html. Patents with no drawing follow the new illustrations in new_illustrations.js. */
+const WD=0xd9a066,WDD=0xb8834a,ST=0xc0c8d0,SKN=0xf6d7c3,HR=0x8a4b2a;
+const V3=(...a)=>new T.Vector3(...a);
+function rod(a,b,r,c,ol=true){const A=V3(...a),D=V3(...b),m=M(cyl(r,r,A.distanceTo(D),10),c,0,0,0,0,0,0,ol);m.position.copy(A.clone().add(D).multiplyScalar(.5));m.quaternion.setFromUnitVectors(V3(0,1,0),D.sub(A).normalize());return m;}
+const ln=(pts,r,c,ol=1)=>M(tube(pts,r),c,0,0,0,0,0,0,!!ol);
+const smooth=a=>new T.SplineCurve(a.map(q=>new T.Vector2(q[0],q[1]))).getPoints(36).map(v=>[Math.max(0,v.x),v.y]);
+function ell(sx,sy,sz,c,x=0,y=0,z=0,rz=0){const m=M(sph(1),c,x,y,z,0,0,rz,false);const o=new T.Mesh(sph(1),OL);o.userData.outline=true;const k=.03;o.scale.set(1+k/sx-.028,1+k/sy-.028,1+k/sz-.028);m.add(o);m.scale.set(sx,sy,sz);return m;}
+function flat(pts,d,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,holes=[]){const s=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])));holes.forEach(([a,b,r])=>{const h=new T.Path();h.absarc(a,b,r,0,Math.PI*2,true);s.holes.push(h);});const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:16});g.translate(0,0,-d/2);return M(g,c,x,y,z,rx,ry,rz);}
+function gear(r,c,x,y,z,n=12){const pts=[];for(let i=0;i<n*4;i++){const a=i/(n*4)*Math.PI*2,q=(i%4<2)?r:r*.86;pts.push([Math.cos(a)*q,Math.sin(a)*q]);}return G(flat(pts,.09,c,x,y,z),M(cyl(r*.28,r*.28,.13,14),DARK,x,y,z,Math.PI/2,0,0,false));}
+const arc=(r,a,b,n=14,sy=1)=>{const o=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;o.push([Math.cos(t)*r,Math.sin(t)*r*sy]);}return o;};
+const rug=(p)=>{const d=M(cyl(.85,.8,.07,36),p[0],0,-.45,0);d.scale.z=.62;const e=M(tor(.84,.06),p[2],0,-.41,0,Math.PI/2);e.scale.y=.62;const i=M(tor(.62,.02),p[1],0,-.4,0,Math.PI/2,0,0,false);i.scale.y=.6;return G(d,e,i);};
+const jar=(x,y,z,k,c,d)=>{const g=G(M(lathe([[0,0],[.13,.01],[.17,.12],[.15,.24],[.1,.29],[.11,.34],[0,.34]]),c),M(tor(.165,.018),d,0,.12,0,Math.PI/2,0,0,false),M(tor(.15,.018),d,0,.21,0,Math.PI/2,0,0,false));g.position.set(x,y,z);g.scale.setScalar(k);return g;};
+const baby=(x,y,z,k=1)=>{const g=G(M(sph(.2),SKN),M(tor(.2,.045),W,0,.02,-.02),M(sph(.03),INK,-.07,.02,.19,0,0,0,false),M(sph(.03),INK,.07,.02,.19,0,0,0,false),M(sph(.028),ROSE,0,-.07,.185,0,0,0,false));g.position.set(x,y,z);g.scale.setScalar(k);return g;};
+const wheel=(x,y,z,r,c=DARK)=>{const g=G(M(tor(r,r*.13),c),M(cyl(r*.18,r*.18,.08,12),MARI,0,0,0,Math.PI/2));for(let i=0;i<4;i++)g.add(M(cyl(.012,.012,r*2,6),c,0,0,0,0,0,i*Math.PI/4,false));g.position.set(x,y,z);return g;};
+const poodle=(c,y=0)=>G(ell(.42,.24,.22,c,0,y,0),M(sph(.2),c,.5,y+.34,0),ell(.11,.08,.09,c,.68,y+.29,0),ell(.07,.17,.06,W,.44,y+.28,.18),ell(.07,.17,.06,W,.44,y+.28,-.18),M(sph(.13),W,.48,y+.54,0),rod([.34,y+.1,0],[.46,y+.24,0],.09,c),...[-.28,.28].flatMap(x=>[.1,-.1].map(z=>rod([x,y-.12,z],[x,y-.56,z],.055,c))),rod([-.4,y+.1,0],[-.56,y+.3,0],.03,c),M(sph(.09),W,-.58,y+.34,0),M(sph(.03),INK,.6,y+.4,.13,0,0,0,false),M(sph(.035),INK,.79,y+.31,0,0,0,0,false));
+/* the bag machine: a long bench frame, a row of meshing gears, rollers on top and a flat-bottomed bag coming out */
+const bagMachine=(p,re)=>{const g=G(M(box(1.7,.1,.5),p[1],0,-.32,0),M(box(1.7,.08,.5),p[1],0,-.7,0));[-.78,-.26,.26,.78].forEach(x=>g.add(M(box(.09,.42,.5),p[1],x,-.5,0)));
+  [[-.62,-.02,.17],[-.34,-.04,.17],[-.03,.05,.2],[.3,.08,.17],[.17,-.2,.16],[-.12,-.28,.14]].forEach(([x,y,r],i)=>g.add(gear(r,[p[0],ST,p[2],ST,p[0],p[2]][i],x,y,.3)));
+  g.add(M(cyl(.09,.09,.6),ST,-.62,.32,0,Math.PI/2),M(cyl(.09,.09,.6),ST,-.62,.13,0,Math.PI/2),rod([-.3,.3,.18],[.05,.42,.18],.035,DARK),rod([.05,.42,.18],[.5,.16,.18],.035,DARK),M(box(1.1,.03,.36),re?W:WD,.0,.2,0),M(box(.08,.6,.5),p[1],-.8,.1,-.02),M(box(.08,.5,.5),p[1],.8,.05,0));
+  const b=G(M(box(.3,.44,.24),re?W:WD),M(box(.32,.03,.26),WDD,0,.12,0));b.position.set(.52,.45,0);b.rotation.z=-.18;g.add(b);return g;};
+const vac=(p,o={})=>{const g=G(M(box(.5,.14,.44),DARK,.52,-.68,0),M(cyl(.14,.17,.22),p[1],.5,-.52,0),rod([.46,-.5,0],[-.42,.86,0],.035,ST));return g;};
+const legs=(p,w,d,y0,y1)=>[[-w,d],[w,d],[-w,-d],[w,-d]].map(([x,z])=>rod([x,y0,z],[x,y1,z],.04,p));
+
+Object.assign(B,{
+ /* D36527: an oval woven tray hanging from one tall braided loop, a small basket jar on it, fringe under the edge (the face on the sheet is left out on purpose) */
+ rackD36527:(p)=>{const g=rug(p);g.add(ln([[-.5,-.4,.2],[-.32,.25,.05],[-.12,.85,0],[0,.98,0],[.12,.85,0],[.32,.25,.05],[.5,-.4,.2]],.045,HR),jar(.45,-.42,.05,1,WD,p[1]),M(box(.5,.05,.2),p[1],-.1,-.38,.05));[-.3,-.18,-.06].forEach(x=>g.add(rod([x-.1,-.45,.5],[x-.12,-.75,.54],.02,HR,false)));for(let i=0;i<7;i++)g.add(rod([-.3+i*.066,-.36,.15],[-.3+i*.066,-.36,-.05],.012,W,false));return g;},
+ /* D36528: an oval rope-edged tray with a basket jar, two standing arched holders, a flat frame and a small pot */
+ trayD36528:(p)=>{const ar=[[-.13,0],[.13,0],[.13,.28],...arc(.13,0,Math.PI,8).map(([x,y])=>[x,.28+y])];return G(rug(p),jar(-.56,-.42,.02,1,WD,p[1]),flat(ar,.05,p[1],-.2,-.4,.0,-.12,.25,0),flat(ar,.05,MARI,-.02,-.4,-.1,-.12,.25,0),M(box(.42,.04,.3),HR,.28,-.4,.08),M(box(.3,.05,.19),CREAM,.28,-.39,.08,0,0,0,false),jar(.6,-.42,-.12,.6,p[2],WDD));},
+ /* US981388 Fig. 1: a saddle-shaped water holder, curved like a neck rest, with a round screw spout on one end */
+ warmer:(p)=>{const top=[],n=16;for(let i=0;i<=n;i++){const x=-.8+1.6*i/n;top.push([x,.42*Math.pow(x/.8,2)*(x<0?1.25:.9)]);}const bot=[];for(let i=n;i>=0;i--){const x=-.8+1.6*i/n;bot.push([x,-.42+.34*Math.pow(x/.8,2)]);}
+  return G(flat([...top,...bot],.8,p[0],0,0,0),ln(top.map(([x,y])=>[x,y+.01,.4]),.035,p[1]),ln(top.map(([x,y])=>[x,y+.01,-.4]),.035,p[1]),M(cyl(.12,.14,.18),ST,.86,.2,0,0,0,-1.3),M(cyl(.17,.17,.09,8),p[2],.98,.23,0,0,0,-1.3));},
+ /* US1174590 Fig. 1: two lidded tanks side by side over one long row of burners, a filling funnel at each end */
+ cooker:(p)=>{const g=G(M(box(1.7,.07,.7),DARK,0,-.78,0),M(box(1.6,.1,.62),ST,0,-.4,0),...legs(DARK,.78,.28,-.76,-.42));[-.41,.41].forEach(x=>{g.add(M(box(.76,.36,.62),p[1],x,-.16,0),M(box(.72,.3,.58),p[0],x,.2,0),M(box(.8,.05,.66),p[2],x,.37,0),ln([[x-.12,.39,0],[x-.1,.49,0],[x+.1,.49,0],[x+.12,.39,0]],.03,DARK));});[-.6,-.36,-.12,.12,.36,.6].forEach(x=>g.add(M(cone(.07,.2),MARI,x,-.6,.1,0,0,0,false)));[-1,1].forEach(s=>g.add(M(cone(.11,.24),ST,s*.89,-.04,.1,Math.PI)));[[-.4,.62],[-.3,.82],[.44,.66]].forEach(([x,y])=>g.add(M(sph(.09),W,x,y,0)));return g;},
+ /* D51054: a small bird; two chains spread from it to a line of handwriting */
+ emblem:(p)=>{const g=G(ell(.13,.24,.1,p[2],0,.58,0),M(sph(.1),p[2],0,.86,.02),M(cone(.045,.13),ORANGE,.1,.86,.03,0,0,-1.5),flat([[0,0],[.5,.36],[.42,.08],[.3,-.06],[0,-.12]],.05,p[2],.06,.62,0),flat([[0,0],[-.5,.36],[-.42,.08],[-.3,-.06],[0,-.12]],.05,p[2],-.06,.62,0));
+  for(let i=0;i<7;i++)[-1,1].forEach(s=>g.add(M(tor(.055,.018),ST,s*(.07+i*.085),.28-i*.125,0,0,i%2?1.2:.2,0,false)));
+  g.add(ln([[-.72,-.72,0],[-.62,-.46,0],[-.54,-.72,0],[-.44,-.46,0],[-.36,-.7,0],[-.24,-.56,0],[-.14,-.72,0],[-.04,-.55,0],[.06,-.72,0],[.16,-.44,0],[.2,-.72,0],[.34,-.55,0],[.42,-.7,0],[.56,-.4,0],[.6,-.7,0],[.76,-.6,0]],.04,p[1],0));return g;},
+ /* US1290257 Fig. 1: a long rod on three clip hangers; a wire under it turns back on itself in a round loop. Stockings are added to show the use */
+ stockings:(p)=>{const g=G(rod([-.9,.72,0],[.9,.72,0],.04,DARK),ln([[-.85,.46,0],[0,.46,0],[.7,.46,0],[.84,.4,.0],[.84,.28,0],[.7,.24,0],[0,.24,0],[-.85,.24,0]],.03,ST),M(tor(.1,.03),ST,.76,.35,.04));[-.55,0,.5].forEach(x=>g.add(M(box(.07,.34,.09),MARI,x,.6,0),M(tor(.07,.025),MARI,x,.77,0,0,Math.PI/2,0)));
+  [-.42,.02,.4].forEach((x,i)=>g.add(M(cyl(.12,.09,.7),p[i],x,-.1,0),ell(.19,.09,.1,p[i],x+.09,-.46,0),M(cyl(.125,.125,.07),W,x,.2,0,0,0,0,false)));return g;},
+ /* US1359430 Fig. 1: a tube bed frame; a second slatted frame slides out past the foot rail to make the bed longer */
+ slidebed:(p)=>{const y=-.2,g=G(M(box(1.02,.16,.8),W,.32,y+.12,0),M(box(.98,.05,.82),p[0],.36,y+.2,0,0,0,0,false),M(box(.2,.12,.6),p[2],.7,y+.28,0));
+  g.add(rod([-.22,y,.46],[.86,y,.46],.04,DARK),rod([-.22,y,-.46],[.86,y,-.46],.04,DARK));[[.88,.62],[-.24,.34]].forEach(([x,h])=>g.add(ln([[x,-.75,.48],[x,h-.1,.48],[x,h,.38],[x,h,-.38],[x,h-.1,-.48],[x,-.75,-.48]],.05,p[1])));
+  g.add(ln([[-.24,y,.36],[-.86,y,.36],[-.94,y,.28],[-.94,y,-.28],[-.86,y,-.36],[-.24,y,-.36]],.035,p[2]));[-.24,-.12,0,.12,.24].forEach(z=>g.add(rod([-.94,y,z],[-.24,y,z],.02,p[2],false)));return g;},
+ /* US1521723 Fig. 1: a fat round body with a cross handle on top, a spout that curves down, and a screw thread at the foot */
+ tap:(p)=>{const c=ST,g=G(M(sph(.34),c,-.15,.05,0),M(cyl(.2,.2,.5),c,-.15,-.4,0),M(cyl(.28,.28,.08,24),c,-.15,-.6,0),M(cyl(.17,.17,.2),p[2],-.15,-.74,0),M(cyl(.19,.21,.12,6),p[2],-.15,.38,0),M(cyl(.07,.07,.2),c,-.15,.52,0),ln([[.05,.12,0],[.4,.12,0],[.62,.02,0],[.7,-.16,0]],.12,c));[0,Math.PI/2].forEach(a=>{const h=G(rod([-.3,0,0],[.3,0,0],.055,p[1]),M(sph(.1),p[1],.3,0,0),M(sph(.1),p[1],-.3,0,0));h.position.set(-.15,.66,0);h.rotation.y=a;g.add(h);});for(let i=0;i<3;i++)g.add(M(tor(.175,.018),DARK,-.15,-.68-i*.05,0,Math.PI/2,0,0,false));g.add(drop(.72,-.45,0));return g;},
+ /* D75922: a toilet cover shaped like a throne: a tall panelled back with a crown, a seat, low side arms */
+ throne:(p)=>{const g=G(M(box(.9,.55,.8),p[1],0,-.5,0),M(box(.8,.1,.7),p[0],0,-.2,.04),M(box(.9,1,.14),p[1],0,.22,-.33),M(box(.56,.6,.05),p[0],0,.24,-.25),M(box(.62,.36,.04),p[0],0,-.5,.41));[-1,1].forEach(s=>g.add(flat([[-.4,-.4],[.36,-.4],[.36,0],[.1,.08],[-.1,.3],[-.2,.6],[-.4,.6]],.1,p[1],s*.44,.02,.02,0,-Math.PI/2,0)));
+  g.add(flat([[-.42,0],[-.44,.24],[-.22,.12],[0,.34],[.22,.12],[.44,.24],[.42,0]],.12,p[2],0,.72,-.33));[-.44,0,.44].forEach((x,i)=>g.add(M(sph(.055),p[2],x,i===1?1.09:.99,-.33)));return g;},
+ /* US2092987 Fig. 3: a short rough tube worn over a fingertip */
+ fingerbrush:(p)=>{const g=G(ell(.24,.75,.24,SKN,-.1,-.36,0,-.35),rod([-.5,-.8,-.1],[-.25,-.35,-.02],.2,SKN),M(cyl(.3,.31,.85,20),p[1],.12,.28,0,0,0,-.35),ell(.3,.2,.3,p[1],.27,.68,0,-.35));for(let i=0;i<34;i++){const a=i*2.4,h=-.36+(i/34)*.8,x=Math.cos(a)*.3,z=Math.sin(a)*.3;const c=Math.cos(-.35),s=Math.sin(-.35);g.add(M(sph(.045),W,.12+x*c-h*s,.28+x*s+h*c,z,0,0,0,false));}return g;},
+ /* US2456847 Fig. 1: an arched machine body with round knobs, a coil spring and a side screw, over a long toothed saw */
+ sawfiler:(p)=>{const n=17,t=[];t.push([-.9,.1]);t.push([.9,.1]);for(let i=n;i>=0;i--){t.push([-.9+1.8*(i+.5)/n*.97,-.1]);t.push([-.9+1.8*i/n,.02]);}const g=G(flat(t,.04,ST,0,-.6,.28));
+  const a=[[-.62,-.42],[-.55,.2],...arc(.62,Math.PI*.85,Math.PI*.02,12,.75).map(([x,y])=>[x,y+.22]),[.62,-.42],[.4,-.42],[.38,.05],...arc(.34,0,Math.PI*.9,8,.8).map(([x,y])=>[x,y+.1]),[-.38,-.42]];
+  g.add(flat(a,.36,p[1],0,0,0),M(cyl(.1,.1,.12),MARI,.28,.42,.22,Math.PI/2),M(cyl(.08,.08,.12),MARI,.04,.54,.22,Math.PI/2),M(cyl(.06,.06,.12),MARI,.46,.24,.22,Math.PI/2),M(box(.36,.22,.24),p[0],.3,-.22,.18),rod([.46,-.22,.18],[.86,-.22,.18],.04,ST),M(cyl(.09,.09,.12,10),DARK,.9,-.22,.18,0,0,Math.PI/2),M(box(.3,.12,.24),DARK,0,.76,0),M(sph(.09),DARK,-.7,.5,0),rod([-.7,.5,0],[-.5,.36,0],.035,DARK));
+  const s=M(tube(helix(.06,.5,5,0),.02),p[2]);s.position.set(-.16,.3,.22);s.rotation.z=-.35;g.add(s,rod([-.1,-.2,.24],[.05,-.5,.28],.04,ST));return g;},
+ /* US3580222 Fig. 1: a ceiling plate with a reel; cords hold a poodle by a loop at each end so all four feet stay down */
+ petcords:(p)=>{const g=G(M(box(1.6,.08,.42),DARK,0,.98,0),M(cyl(.09,.09,.2),MARI,0,.88,0,Math.PI/2)),d=poodle(WD,-.3);g.add(d,rod([-.55,.94,0],[-.26,-.04,0],.022,p[2],false),rod([.6,.94,0],[.41,.12,0],.022,p[2],false),M(sph(.045),MARI,-.41,.52,0),M(sph(.045),MARI,.51,.56,0),M(tor(.25,.035),p[2],-.26,-.28,0,0,Math.PI/2,0),M(tor(.13,.035),p[2],.41,.0,0,Math.PI/2.4,-.5,0));return g;},
+ /* US774466 Fig. 1: two tall tanks on one base, joined by a low pipe; the left one is open with a hanging inner can, the right one has a peaked lid. The flame is added */
+ gastanks:(p)=>{const g=G(M(box(1.8,.08,.6),DARK,0,-.82,0),M(cyl(.36,.36,1.05),p[1],-.48,-.24,0),M(cyl(.44,.44,.07),p[2],-.48,.32,0),M(cyl(.17,.17,.34),ST,-.48,.48,0),M(cyl(.36,.36,1.15),p[0],.48,-.2,0),M(cone(.4,.18,28),p[2],.48,.47,0),ln([[-.48,-.66,.36],[-.2,-.72,.42],[.2,-.72,.42],[.48,-.66,.36]],.045,ST),M(sph(.07),MARI,0,-.7,.44));[-.76,-.2].forEach(x=>g.add(rod([x,-.78,0],[x,.6,0],.03,DARK)));[-.05,-.45].forEach(y=>[-.48,.48].forEach(x=>g.add(M(tor(.365,.018),DARK,x,y,0,Math.PI/2,0,0,false))));g.add(rod([.48,.55,0],[.48,.72,0],.03,ST),M(cone(.09,.26),MARI,.48,.86,0));return g;},
+ /* US855722 Figs. 2 and 3: a long wire folded into two prongs, held by a diamond-shaped head with a metal band */
+ hatprongs:(p)=>G(ln([[-.14,-.95,0],[-.14,-.2,0],[-.14,.5,0],[-.1,.56,0],[.1,.56,0],[.14,.5,0],[.14,-.2,0],[.14,-.95,0]],.028,ST),flat([[-.42,0],[-.18,.3],[.18,.3],[.42,0],[0,-.34]],.16,p[1],0,.55,0),M(box(.44,.1,.2),p[2],0,.55,0),flat([[-.2,0],[0,.14],[.2,0],[0,-.14]],.05,p[0],0,.73,.09)),
+ /* D54766 Fig. 2: a laughing pixie with a pointed head, both hands on a round belly, standing on a block */
+ pixie:(p)=>{const g=G(M(box(.8,.14,.5),p[1],0,-.88,0),ell(.33,.38,.29,SKN,0,-.18,0),ell(.24,.2,.2,SKN,0,.16,0),M(sph(.27),SKN,0,.5,0),M(cone(.2,.36),SKN,0,.82,-.07,-.3),M(cone(.08,.22),SKN,.3,.5,0,0,0,-1.1),M(cone(.08,.22),SKN,-.3,.5,0,0,0,1.1));[-1,1].forEach(s=>g.add(rod([s*.15,-.45,0],[s*.13,-.8,0],.11,SKN),ell(.1,.06,.16,SKN,s*.15,-.79,.08),ln([[s*.22,.2,0],[s*.44,.02,.08],[s*.36,-.14,.24],[s*.08,-.12,.32]],.07,SKN),ln([[s*.15,.56,.23],[s*.09,.6,.26],[s*.04,.56,.265]],.012,INK)));g.add(M(tube([[-.13,.44,.24],[-.06,.36,.265],[.06,.36,.265],[.13,.44,.24]],.026),BERRY,0,0,0,0,0,0,false),M(sph(.05),p[0],0,.49,.27));return g;},
+
+ /* US743801 Fig. 2: a trolley window in a heavy frame, fuzzy with sleet; the arm hangs from the top right corner and has cleared a clean wedge */
+ windowwiper:(p)=>{const g=G(M(box(1.36,1.36,.05),W,0,0,-.05),flat([[.56,.56],[-.56,.56],[-.06,-.42]],.04,SKY,0,0,.0),rod([.6,.66,.1],[-.02,-.42,.1],.03,DARK),M(box(.1,.9,.07),INK,.16,-.06,.06,0,0,-.52),M(cyl(.08,.08,.14),MARI,.6,.68,.1,Math.PI/2));[[0,.74,1.7,.16],[0,-.76,1.8,.2]].forEach(([x,y,w,h])=>g.add(M(box(w,h,.2),WD,x,y,0)));[-.72,.72].forEach(x=>g.add(M(box(.15,1.4,.18),WD,x,0,0)));for(let i=0;i<16;i++){const x=Math.sin(i*2.1)*.55,y=-.55+(i%5)*.13;if(!(y>-.3&&Math.abs(x)<.35))g.add(M(sph(.035),0xe3ecf8,x,y,.02,0,0,0,false));}return g;},
+ /* US919984 Fig. 1: the cover on: a wide pleated brim and a puffed, gathered crown with a band */
+ rainhat:(p)=>{const g=G(M(cyl(.95,.98,.07,36),p[0],0,-.2,0),ell(.5,.38,.5,p[0],0,.12,0),M(tor(.47,.06),p[2],0,-.1,0,Math.PI/2),ell(.18,.08,.1,p[2],.25,-.08,.44),M(sph(.08),ROSE,.25,-.08,.5));for(let i=0;i<20;i++){const a=i/20*Math.PI*2;g.add(rod([Math.cos(a)*.52,-.14,Math.sin(a)*.52],[Math.cos(a)*.93,-.155,Math.sin(a)*.93],.012,DEEP,false));}for(let i=0;i<8;i++){const a=i/8*Math.PI;const m=M(tor(.5,.012),DEEP,0,.12,0,0,a,0,false);m.scale.y=.77;g.add(m);}g.add(ln([[-.42,-.16,.2],[-.5,-.5,.2],[-.44,-.72,.2]],.03,p[2]),ln([[.42,-.16,.2],[.5,-.5,.2],[.44,-.72,.2]],.03,p[2]));return g;},
+ /* US919984 Fig. 2: the same cover turned over and drawn up into a handbag, wide at the bottom, with cords and tassels */
+ rainbag:(p)=>{const g=G(M(lathe([[0,-.6],[.8,-.58],[.86,-.5],[.62,.1],[.52,.34],[.56,.42],[0,.42]]),p[0]),M(tor(.53,.05),p[2],0,.33,0,Math.PI/2));for(let i=0;i<18;i++){const a=i/18*Math.PI*2;g.add(rod([Math.cos(a)*.54,.3,Math.sin(a)*.54],[Math.cos(a)*.87,-.5,Math.sin(a)*.87],.014,p[1],false));}[-1,1].forEach(s=>{g.add(ln([[s*.5,.34,0],[s*.72,.42,.1],[s*.86,.15,.2],[s*.92,-.2,.25]],.028,p[2]),M(cone(.09,.22),p[2],s*.92,-.3,.25),M(sph(.06),MARI,s*.92,-.18,.25));});g.add(ln([[-.45,.36,.1],[-.35,.85,.05],[0,.98,0],[.35,.85,.05],[.45,.36,.1]],.035,p[2]));return g;},
+ /* Bridgwood's cleaner, US1274983 Fig. 1: a car windshield in two panes, a pair of rollers standing against the glass, and the steering wheel */
+ carwiper:(p)=>{const g=G(M(box(1.6,.34,.4),p[0],.1,-.62,-.05),M(box(1.3,.44,.04),SKY,.12,-.2,0),M(box(1.3,.46,.04),SKY,.12,.33,.1,.28));[-.54,.78].forEach(x=>g.add(rod([x,-.46,0],[x,.05,0],.045,DARK),rod([x,.05,.02],[x,.6,.18],.045,DARK)));g.add(rod([-.54,.05,.02],[.78,.05,.02],.035,DARK),rod([-.54,.6,.18],[.78,.6,.18],.035,DARK),rod([.24,-.42,.09],[.24,.66,.27],.05,ROSE),rod([.36,-.42,.09],[.36,.66,.27],.05,ROSE),M(box(.24,.1,.14),MARI,.3,.68,.26));const w=G(M(tor(.27,.04),DARK),rod([-.26,0,0],[.26,0,0],.02,DARK),rod([0,-.26,0],[0,.26,0],.02,DARK),M(sph(.06),MARI));w.position.set(-.45,-.12,.62);w.rotation.x=-.6;g.add(w,rod([-.45,-.12,.6],[-.35,-.5,.18],.035,DARK));[-.1,.55].forEach(x=>g.add(drop(x,.28,.18)));return g;},
+ /* US971503 Figs. 1 and 2: a flat ring, cut open at one place, worn on the head like a brim */
+ ringbrim:(p)=>{const s=new T.Shape();s.absarc(0,0,.86,.12,Math.PI*2-.12,false);s.absarc(0,0,.44,Math.PI*2-.24,.24,true);const e=new T.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false,curveSegments:28});const n=M(e,p[0],0,.2,0,-Math.PI/2+.1,0,Math.PI*.62);const r=M(tor(.65,.02),p[1],0,.27,0,Math.PI/2+.1,0,0,false);return G(M(sph(.46),SKN,0,-.12,.02),ell(.47,.42,.45,HR,0,.1,-.06),n,r,ln([[-.36,0,-.25],[-.5,-.42,-.22],[-.42,-.82,-.18]],.13,HR),ln([[.36,0,-.25],[.5,-.42,-.22],[.42,-.82,-.18]],.13,HR),M(sph(.045),INK,-.15,-.16,.44,0,0,0,false),M(sph(.045),INK,.15,-.16,.44,0,0,0,false),M(tube([[-.11,-.34,.42],[0,-.39,.43],[.11,-.34,.42]],.022),BERRY,0,0,0,0,0,0,false),sun(.62,.86,-.2));},
+ /* US1239910 Fig. 1: a cloth cap that falls over the neck and shoulders, with a see-through visor set in the front */
+ neckhood:(p)=>{const g=G(M(sph(.42),SKN,0,-.02,.1),M(new T.SphereGeometry(.5,28,16,0,Math.PI*2,0,Math.PI*.46),p[0],0,.16,0),flat([[-.5,.3],[.5,.3],[.72,-.72],[0,-.86],[-.72,-.72]],.16,p[0],0,-.02,-.36),M(sph(.045),INK,-.14,-.06,.5,0,0,0,false),M(sph(.045),INK,.14,-.06,.5,0,0,0,false),M(tube([[-.1,-.23,.47],[0,-.28,.48],[.1,-.23,.47]],.022),BERRY,0,0,0,0,0,0,false));[-1,1].forEach(s=>g.add(rod([s*.44,.2,.06],[s*.5,-.62,.02],.09,p[0]),flat(s>0?[[-.1,.4],[.2,.36],[.3,-.6],[-.1,-.7]]:[[.1,.4],[.1,-.7],[-.3,-.6],[-.2,.36]],.1,p[0],s*.42,-.04,-.12,0,s*.5,0)));g.add(M(new T.CylinderGeometry(.5,.66,.05,28,1,false,-Math.PI*.36,Math.PI*.72),SKY,0,.26,.08,-.02),ln([[-.4,.27,.32],[0,.29,.55],[.4,.27,.32]],.04,p[2]),sun(.62,.86,-.2));return g;},
+ /* US1962818 Fig. 1: round spectacles with curled ear hooks and a small flared shield hanging over the nose */
+ noseshield:(p)=>{const g=G(...[-.5,.5].map(x=>M(tor(.33,.045),DARK,x,.15,0)),...[-.5,.5].map(x=>M(cyl(.32,.32,.02,28),SKY,x,.15,0,Math.PI/2,0,0,false)),ln([[-.18,.22,0],[0,.32,.03],[.18,.22,0]],.035,DARK),flat([[-.11,.36],[.11,.36],[.24,-.4],[0,-.48],[-.24,-.4]],.06,p[0],0,-.04,.12,-.25),rod([-.12,.3,.02],[-.09,.28,.08],.03,MARI),rod([.12,.3,.02],[.09,.28,.08],.03,MARI));[-1,1].forEach(s=>g.add(ln([[s*.83,.2,0],[s*.9,.42,-.25],[s*.86,.62,-.6],[s*.8,.48,-.82],[s*.8,.2,-.86]],.03,DARK)));g.add(sun(.0,.85,-.2));return g;},
+ /* US4034736 Figs. 1 to 4: two sheets with a zigzag sheet between them, standing off a wall; sunlight bounces inside */
+ zigzag:(p)=>{const g=G(M(box(.1,1.6,.7),WDD,-.72,0,0));[-.42,.02,.46].forEach((y,j)=>{g.add(M(box(1.3,.04,.62),p[1],.02,y+.15,0,0,0,-.22),M(box(1.3,.04,.62),p[1],.02,y-.15,0,0,0,-.22));const c=Math.cos(-.22),s=Math.sin(-.22),pt=(x,q)=>[.02+x*c-q*s,y+x*s+q*c];for(let i=0;i<6;i++){const a=pt(-.6+i*.2,i%2?.13:-.13),b=pt(-.4+i*.2,i%2?-.13:.13);const m=M(box(Math.hypot(b[0]-a[0],b[1]-a[1]),.025,.58),j%2?p[0]:DARK,(a[0]+b[0])/2,(a[1]+b[1])/2,0,0,0,Math.atan2(b[1]-a[1],b[0]-a[0]),false);g.add(m);}});g.add(sun(.85,.95,.1));return g;},
+ /* US1617773 Figs. 1 to 3: a row of plant cards that overlap, each with a leaf of a different shape */
+ leafcards:(p)=>{const g=new T.Group();[-.6,-.2,.2,.6].forEach((x,i)=>{const c=G(M(box(.56,.95,.035),W),M(box(.4,.05,.04),p[2],0,.36,.012,0,0,0,false),M(box(.34,.04,.04),DARK,-.02,-.38,.012,0,0,0,false),[ell(.15,.17,.03,p[0],0,.02,.03),ell(.05,.26,.03,DEEP,0,0,.03,-.5),flat([[0,-.24],[.05,-.12],[.2,-.14],[.11,0],[.2,.1],[.07,.12],[0,.27],[-.07,.12],[-.2,.1],[-.11,0],[-.2,-.14],[-.05,-.12]],.04,ORANGE,0,0,.03),ell(.08,.24,.03,p[0],0,0,.03,.4)][i],rod([0,-.28,.03],[0,-.1,.03],.014,DEEP,false));c.position.set(x,Math.abs(i-1.5)*-.04,i*.05);c.rotation.z=(1.5-i)*.1;g.add(c);});return g;},
+ /* US1260050 Figs. 1 and 2: flowers laid on a round plate and on the side of a slim-necked vase */
+ pressedvase:(p)=>{const fl=(x,y,z,c)=>{const f=flowerHead(x,y,z,c);f.scale.set(.62,.62,.35);return f;};return G(M(lathe([[0,-.85],...smooth([[.26,-.84],[.24,-.78],[.15,-.72],[.36,-.45],[.42,-.12],[.32,.22],[.17,.5],[.18,.75],[.3,.92]]),[0,.88]]),SKY,.38,0,0),M(cyl(.44,.44,.06,36),p[1],-.5,.1,.05,Math.PI/2),M(tor(.44,.035),DEEP,-.5,.1,.08),ln([[-.66,-.24,.12],[-.62,0,.12],[-.66,.12,.12]],.018,DEEP),ln([[-.45,-.27,.12],[-.42,.05,.12],[-.4,.2,.12]],.018,DEEP),fl(-.66,.18,.13,ROSE),fl(-.4,.28,.13,0xf3a9c4),fl(-.34,-.04,.13,MARI),ln([[.36,-.6,.33],[.4,-.2,.45],[.36,.02,.42]],.018,DEEP),fl(.3,.05,.42,ROSE),fl(.52,-.14,.4,MARI),ell(.09,.17,.03,LEAF,.24,-.4,.42,.4));},
+ /* US927245 Fig. 1: a vase that flares at the top and the bottom, cut open to show the clockwork, the water cups and the pipe that water the flowers */
+ clockvase:(p)=>{const g=G(M(lathe([[0,-.86],[.6,-.84],[.44,-.5],[.42,-.1],[0,-.1]]),SKY),M(cyl(.44,.44,.1,30),p[2],0,-.08,0),M(lathe([[0,.35],[.42,.35],[.42,.45],[.62,.82],[.54,.82],[.34,.5],[0,.5]]),SKY));[-.36,.36].forEach(x=>g.add(rod([x,-.05,-.1],[x,.4,-.1],.05,p[1])));g.add(gear(.17,MARI,-.1,.13,.12),gear(.12,ST,.16,.18,.16,10),rod([0,-.5,0],[0,.6,0],.035,DARK));[[-.22,DEEP,ROSE],[.05,DEEP,MARI],[.28,DEEP,0xf3a9c4]].forEach(([x,c,f],i)=>{g.add(rod([x*.4,.5,0],[x*1.3,.98-Math.abs(x)*.3,0],.025,c,false));const h=flowerHead(x*1.4,1.04-Math.abs(x)*.3,0,f);h.scale.setScalar(.75);g.add(h);});g.add(M(cyl(.1,.1,.06),DARK,.0,-.4,.44,Math.PI/2),M(box(.03,.16,.04),MARI,0,-.36,.49,0,0,0,false));return g;},
+ /* US706258 Figs. 1 and 2: a low round dish holding a ring of little tubes, one flower stem in each */
+ tubedish:(p)=>{const g=G(M(cyl(.8,.72,.24,36),p[1],0,-.55,0),M(tor(.79,.05),p[0],0,-.43,0,Math.PI/2));for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.add(M(cyl(.12,.12,.34,14),i%2?SKY:p[0],Math.cos(a)*.52,-.36,Math.sin(a)*.52));}for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4;g.add(M(cyl(.12,.12,.34,14),SKY,Math.cos(a)*.2,-.34,Math.sin(a)*.2));}[[.52,0],[-.52,.02],[.2,.45],[-.22,-.42],[0,.05]].forEach(([x,z],i)=>{const y=.25+(i%3)*.2;g.add(ln([[x,-.3,z],[x*1.05,0,z],[x*1.15,y,z]],.025,DEEP));const f=flowerHead(x*1.15,y+.08,z,[ROSE,0xf3a9c4,W,ROSE,0xf3a9c4][i]);g.add(f);});return g;},
+ /* US1032184 Fig. 1: two bulb-shaped vessels with wide dish tops, joined by a pipe at the foot and a handle like an arch */
+ twinholder:(p)=>{const g=new T.Group();[-.56,.56].forEach((x,i)=>{g.add(M(lathe([[0,-.8],[.16,-.8],[.34,-.62],[.32,-.52],[.13,-.36],[.12,-.26],[.2,-.14],[.2,-.06],[.1,.06],[.1,.4],[.42,.56],[.42,.6],[0,.5]]),i?p[0]:SKY,x,0,0));const f=flowerHead(x,.84,0,i?MARI:ROSE);g.add(rod([x,.5,0],[x,.8,0],.025,DEEP,false),f);});g.add(rod([-.5,-.62,0],[.5,-.62,0],.06,p[2]),ln([[-.5,.12,0],[-.24,.36,0],[0,.46,0],[.24,.36,0],[.5,.12,0]],.04,p[2]),M(tor(.09,.03,Math.PI),p[2],-.09,.5,0),M(tor(.09,.03,Math.PI),p[2],.09,.5,0),ln([[-.42,-.1,.05],[-.3,-.2,.05],[-.32,-.34,.05],[-.42,-.3,.05]],.025,p[2]),ln([[.42,-.1,.05],[.3,-.2,.05],[.32,-.34,.05],[.42,-.3,.05]],.025,p[2]));return g;},
+ /* US1490026 Figs. 1 and 4: a tall cone standing in four fins set crosswise; the fins curve out at the foot */
+ finvase:(p)=>{const g=G(M(lathe([[0,-.7],[.06,-.7],[.44,.62],[.4,.62],[0,.5]]),SKY));for(let i=0;i<4;i++)g.add(flat([[.04,-.86],[.62,-.86],[.56,-.62],[.34,-.3],[.24,.1],[.2,.3],[.1,-.2]],.045,i%2?p[0]:DEEP,0,0,0,0,i*Math.PI/2+Math.PI/4,0,[[.3,-.7,.07]]));[[-.18,ROSE,.98],[.16,MARI,1.02],[0,0xf3a9c4,.82]].forEach(([x,c,y],i)=>{g.add(rod([0,.3,0],[x,y-.05,i*.06],.022,DEEP,false));g.add(flowerHead(x,y,i*.06,c));});return g;},
+ /* US1271405 Fig. 1: a tall can with a long straight spout and a curled handle; scissors and small tools ride on the lid */
+ toolcan:(p)=>{const sc=G(M(tor(.09,.025),ROSE,-.09,.16,0),M(tor(.09,.025),ROSE,.09,.16,0),rod([-.06,.08,0],[.04,-.42,0],.026,ST),rod([.06,.08,0],[-.04,-.42,.02],.026,ST),M(sph(.03),DARK,0,-.02,.03));sc.position.set(.12,.42,.44);sc.rotation.z=.1;return G(M(cyl(.42,.44,1),p[0],.12,-.36,0),M(cyl(.36,.42,.08),p[1],.12,.18,0),rod([-.24,-.7,0],[-.84,.42,0],.075,p[0]),M(cyl(.09,.075,.16),p[2],-.87,.48,0,0,0,.49),rod([-.7,.18,0],[-.22,.18,0],.02,DARK),ln([[.52,.02,0],[.78,.18,0],[.86,-.05,0],[.74,-.3,0],[.55,-.48,0]],.04,DARK),rod([.12,.2,0],[.12,.62,0],.05,ST),M(cyl(.1,.1,.08),p[2],.12,.5,0),M(cone(.09,.22),ST,.12,.76,0),sc,rod([.3,.5,-.1],[.3,-.05,.42],.03,WD),drop(-.98,.2,0),drop(-1,-.1,0));},
+
+ /* US109224: a tall side frame, a big gear, a long slanting arm with coil springs, and a stack of paper to feed */
+ paperfeeder:(p)=>{const g=G(M(box(.14,1.7,.5),p[1],-.78,0,0),flat([[-.72,.84],[.5,.84],[.5,.62],[.1,.56],[-.36,.3],[-.5,-.1],[-.72,-.1]],.08,p[0],0,0,-.2),gear(.36,p[0],-.3,-.42,.14,18),gear(.17,ST,.08,-.62,.2,10),rod([-.66,.1,.28],[.78,-.4,.28],.05,DARK),M(cyl(.11,.11,.12),MARI,-.62,.08,.28,Math.PI/2),M(box(1.05,.07,.6),p[1],.38,-.74,-.05));const s=M(tube(helix(.055,1,9,0),.018),p[2]);s.position.set(-.45,.14,.3);s.rotation.z=1.24;g.add(s);const s2=M(tube(helix(.055,.42,5,0),.018),p[2]);s2.position.set(.3,.42,.05);s2.rotation.z=1.57;g.add(s2,rod([.3,.6,0],[.3,.36,0],.03,DARK));for(let i=0;i<5;i++)g.add(M(box(.8,.025,.5),i%2?W:CREAM,.5+i*.025,-.66+i*.045,-.05));g.add(M(box(.7,.02,.45),W,.62,-.12,-.02,0,0,-.35));return g;},
+ bagmachine:(p)=>bagMachine(p),
+ bagmachine2:(p)=>bagMachine([p[2],p[0],p[1]],true),
+ /* US757661 Fig. 1: a chest whose lid holds a mirror and pockets; inside a dressing tray, and a drawer that drops open at the front */
+ dressingtrunk:(p)=>G(M(box(1.4,.62,.8),p[1],0,-.36,-.05),M(box(1.24,.06,.66),W,0,-.05,-.05),M(box(.5,.1,.4),p[2],-.32,.0,-.02),M(cyl(.09,.09,.18),ROSE,.2,.06,.08),M(cyl(.07,.09,.24),MARI,.44,.08,-.08),M(box(1.4,.9,.12),p[1],0,.42,-.5,-.28),M(box(.46,.62,.05),SKY,0,.43,-.42,-.28),M(box(.28,.26,.05),p[2],-.45,.55,-.42,-.28),M(box(.28,.26,.05),p[0],.45,.55,-.42,-.28),M(box(.28,.2,.05),p[0],-.45,.26,-.34,-.28),M(box(.28,.2,.05),p[2],.45,.26,-.34,-.28),M(box(1.3,.05,.4),p[0],0,-.64,.52),M(box(1.3,.18,.05),p[0],0,-.56,.7),rod([-.4,-.58,.5],[.4,-.58,.5],.025,ST),rod([-.3,-.58,.6],[.3,-.58,.6],.025,ROSE),M(box(.14,.12,.05),MARI,-.45,-.3,.36),M(box(.14,.12,.05),MARI,.45,-.3,.36)),
+ /* US1143474 Fig. 1: a steamer trunk standing on end and swung open: a hanging side with bars, a side of drawers and pockets */
+ wardrobetrunk:(p)=>{const L=G(M(box(.8,1.5,.08),p[1],0,0,-.28),M(box(.08,1.5,.6),p[1],-.4,0,0),M(box(.8,.08,.6),p[1],0,.74,0),M(box(.8,.08,.6),p[1],0,-.74,0),rod([-.38,.5,0],[.38,.5,0],.035,ST));[-.2,0,.2].forEach((x,i)=>L.add(M(flat([[-.1,.42],[.1,.42],[.2,-.5],[-.2,-.5]],.05,0).geometry,[ROSE,MARI,W][i],x,0,.05,0,.9,0)));L.position.set(-.45,0,0);L.rotation.y=.45;
+  const R=G(M(box(.8,1.5,.08),p[0],0,0,-.28),M(box(.08,1.5,.6),p[0],.4,0,0),M(box(.8,.08,.6),p[0],0,.74,0),M(box(.8,.08,.6),p[0],0,-.74,0));[-.5,-.16,.18,.52].forEach((y,i)=>R.add(M(box(.7,.28,.5),i%2?p[2]:W,0,y,0),M(sph(.045),MARI,0,y,.28)));R.position.set(.45,0,0);R.rotation.y=-.45;return G(L,R,M(box(.1,.5,.06),MARI,0,0,-.42));},
+ /* US1184485 Fig. 1: a carpet sweeper with a slanting handle; the dust bag swells like a sail and narrows at the neck */
+ sailbag:(p)=>{const g=vac(p);g.add(flat([[.36,-.42],[-.4,.62],[-.62,.56],[-.76,.3],[-.72,-.05],[-.5,-.3],[-.1,-.48],[.2,-.56]],.36,p[0],0,0,0),rod([-.42,.6,0],[-.4,.84,0],.02,DARK),M(tor(.12,.03),p[2],.3,-.48,0,0,Math.PI/2,-.6),ln([[-.4,.6,.19],[-.55,.2,.19],[-.35,-.2,.19],[.3,-.46,.19]],.015,p[1]),M(box(.1,.24,.1),DARK,-.45,.92,0,0,0,.57));return g;},
+ /* US1285731 Figs. 1 and 2: a wide machine on a table: long rollers between end plates with gears, folding a flat cloth */
+ foldmachine:(p)=>{const g=G(M(box(1.5,.08,.6),WD,0,-.4,0),...legs(WDD,.66,.22,-.86,-.42));[-.82,.82].forEach(x=>g.add(M(box(.12,1,.5),p[1],x,.08,0)));[[.44,-.05,.1,p[0]],[.2,.12,.13,ST],[-.08,.12,.13,ST],[-.24,-.12,.09,p[0]]].forEach(([y,z,r,c])=>g.add(M(cyl(r,r,1.5),c,0,y,z,0,0,Math.PI/2)));g.add(M(box(1.2,.5,.03),W,0,.02,.3,-.12),M(box(1.2,.05,.035),ROSE,0,-.1,.315,-.12,0,0,false),M(box(1.2,.14,.3),W,0,-.29,.12),M(box(1.2,.03,.32),ROSE,0,-.29,.12,0,0,0,false));[[.36,0,.2],[.04,.1,.17]].forEach(([y,z,r],i)=>{const e=gear(r,i?ST:MARI,0,0,0);e.rotation.y=Math.PI/2;e.position.set(.93,y,z);g.add(e);const f=e.clone();f.position.x=-.93;g.add(f);});return g;},
+ /* US1403112 Fig. 1: a wheeled cleaner with a long bent handle; a hard round can hangs from the handle and keeps the dust in */
+ canvac:(p)=>G(M(box(.5,.3,.44),p[1],.58,-.5,0),M(cyl(.12,.12,.34),MARI,.66,-.28,0),...[[.42,.24],[.78,.24],[.42,-.24],[.78,-.24]].map(([x,z])=>wheel(x,-.72,z,.13)),ln([[.4,-.5,0],[.2,-.48,0],[-.05,-.15,0],[-.5,.6,0],[-.66,.78,0],[-.95,.82,0]],.05,ST),ln([[.4,-.42,0],[.12,-.2,0],[-.2,.35,0],[-.3,.52,0]],.06,p[2]),M(cyl(.25,.25,.6),p[0],-.5,.0,0),M(cone(.25,.16,24),p[1],-.5,.38,0),M(cyl(.27,.27,.06),p[1],-.5,-.3,0),M(cyl(.12,.12,.04),DARK,-.5,.02,.25,Math.PI/2),rod([-.5,.44,0],[-.52,.62,0],.025,DARK)),
+ /* US1530793 Figs. 1 to 3: a box for used towels on the wall over a wash basin; its mirror front tips open at the top */
+ wallhamper:(p)=>G(M(box(1.3,1.9,.06),CREAM,0,0,-.35),M(box(.74,.5,.06),p[1],0,.5,-.28),M(box(.06,.5,.3),p[1],-.36,.5,-.16),M(box(.06,.5,.3),p[1],.36,.5,-.16),M(box(.7,.04,.24),p[1],0,.27,-.16),M(box(.78,.54,.05),p[1],0,.52,.14,.42),M(box(.5,.34,.05),SKY,0,.52,.16,.42),M(box(.3,.14,.2),ROSE,-.1,.78,-.08,.3,0,.2),M(box(.26,.12,.18),W,.16,.77,-.06,.2,0,-.2),rod([-.3,.16,-.2],[.3,.16,-.2],.025,ST),M(cyl(.62,.42,.28,4),W,0,-.24,.06,0,Math.PI/4),M(box(.7,.03,.7),SKY,0,-.1,.06,0,0,0,false),M(box(.96,.05,.1),W,0,-.09,-.4+.14),rod([0,.0,-.3],[0,.0,-.1],.035,ST),M(cyl(.09,.14,.5),W,0,-.62,.04),M(cyl(.2,.22,.06),W,0,-.92,0)),
+ /* US1561928 Fig. 1: a floor cleaner whose long straight bag hangs flat behind the handle, with a stiff lid at its mouth */
+ longbag:(p)=>{const g=vac(p);g.add(flat([[.34,-.34],[-.3,.62],[-.78,.46],[-.68,.1],[-.12,-.62],[.2,-.6]],.34,p[2],0,0,0),M(box(.44,.1,.4),p[1],.16,-.52,0,0,0,.3),rod([-.3,.6,0],[-.2,.52,0],.03,DARK),rod([-.44,.9,0],[-.56,1.02,0],.05,DARK),ln([[-.52,.5,.18],[-.42,.05,.18],[.04,-.52,.18]],.015,p[1]));return g;},
+ /* US1692704 Fig. 4: a crosswise folding frame on wheels; strips hang from its arms and hold the clothes basket. The clothes are added */
+ crossrack:(p)=>{const g=new T.Group();[.34,-.34].forEach(z=>g.add(rod([-.62,-.66,z],[.62,.82,z],.045,WD),rod([.62,-.66,z],[-.62,.82,z],.045,WD),wheel(-.64,-.72,z*1.2,.16),wheel(.64,-.72,z*1.2,.16),rod([-.34,.44,z],[.34,.44,z],.03,WDD)));g.add(...[[-.62,.82],[.62,.82],[-.62,-.66],[.62,-.66],[0,.08]].map(([x,y])=>rod([x,y,-.38],[x,y,.38],.03,DARK)));[[-.6,.8],[.6,.8]].forEach(([x,y])=>[-.2,0,.2].forEach(z=>g.add(rod([x,y,z],[x,y-.5,z],.018,p[1],false))));g.add(M(box(.72,.3,.5),WD,0,.62,0),M(box(.74,.04,.52),WDD,0,.68,0,0,0,0,false));[[-.18,p[0]],[.06,W],[.22,p[2]]].forEach(([x,c],i)=>g.add(M(sph(.16),c,x,.82,i*.08-.08)));return g;},
+ /* US1965040 Fig. 1: a train window's air scoop, with a long cloth sack tied under its tube to catch the cinders */
+ cinderbag:(p)=>{const s=ell(.27,.6,.25,p[1],-.4,-.3,0);return G(M(cyl(.24,.24,1),ST,.08,.42,0,0,0,Math.PI/2),M(box(.36,.46,.6),p[0],.62,.46,0,0,0,-.12),M(box(.05,.64,.74),DARK,.82,.44,0,0,0,-.12),M(cyl(.25,.25,.06),DARK,-.43,.42,0,0,0,Math.PI/2),M(cyl(.2,.23,.24),p[1],-.4,.22,0),s,M(tor(.215,.035),p[2],-.4,.26,0,Math.PI/2),M(cyl(.07,.05,.18),p[1],-.4,-.92,0),M(tor(.075,.025),p[2],-.4,-.86,0,Math.PI/2),...[[-.1,.68],[-.2,.8],[-.36,.72]].map(([x,y])=>M(sph(.05),INK,x-.3,y-.18,.1,0,0,0,false)));},
+ /* US1964271 Fig. 1: a flat sheet that straps to a mattress at its four corners, with a zippered pocket in the middle to sleep in. The sleeper is added */
+ zipbag:(p)=>{const g=G(M(box(1.5,.2,1.05),W,0,-.32,0),M(box(1.42,.05,1),p[1],0,-.19,0),M(box(.95,.12,.6),p[0],.12,-.12,0),rod([-.33,-.04,0],[.58,-.04,0],.025,MARI),M(box(.08,.06,.12),DARK,-.2,-.03,0),M(box(.34,.1,.4),CREAM,-.52,-.12,0),ell(.16,.14,.15,SKN,-.45,.02,0),M(sph(.022),INK,-.42,.12,.08,0,0,0,false),M(sph(.022),INK,-.42,.12,-.08,0,0,0,false));[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>g.add(ln([[a*.7,-.17,b*.46],[a*.88,-.2,b*.5],[a*.96,-.42,b*.52]],.04,p[2])));g.rotation.x=.35;return G(g);},
+ /* D128260: a long flat strip of three pockets with flaps and snaps, made to sit inside a handbag */
+ pocketstrip:(p)=>{const g=G(M(box(1.8,.62,.1),p[1],0,-.1,0),M(box(.62,.4,.08),p[0],0,-.2,.08),M(box(.5,.4,.08),p[2],-.6,-.2,.08),M(box(.5,.4,.08),p[2],.6,-.2,.08));[[-.6,.24,p[0]],[0,.3,p[2]],[.6,.24,p[0]]].forEach(([x,w,c])=>g.add(flat([[-w,.12],[w,.12],[w,0],[w*.4,-.16],[-w*.4,-.16],[-w,0]],.05,c,x,.06,.15),M(sph(.035),MARI,x,-.02,.19)));g.add(M(cyl(.05,.05,.3),ROSE,-.12,.22,.04,0,0,.2),M(box(.16,.26,.03),W,.12,.26,.04,0,0,-.15));g.rotation.z=.12;return G(g);},
+ /* US2835899 Figs. 1 and 2: a flat cover with a round top and three small openings, folded down the middle, with a slot at the foot so it hangs as a pocket */
+ flathood:(p)=>{const a=(o)=>[[-.4,-.75],[.4,-.75],[.4,.35],...arc(.4,0,Math.PI,14).map(([x,y])=>[x,.35+y])];return G(flat(a(),.07,p[1],-.36,0,0,0,.35,0,[[-.06,.3,.09],[.14,.3,.09],[.04,.1,.06]]),flat(a(),.07,p[0],.38,0,0,0,-.35,0),M(cyl(.09,.09,.04),SKY,-.42,.3,.02,Math.PI/2,0,-.35,false),M(cyl(.09,.09,.04),SKY,-.23,.3,-.05,Math.PI/2,0,-.35,false),M(box(.3,.08,.1),DARK,-.36,-.6,0,0,.35,0),M(box(.3,.08,.1),DARK,.38,-.6,0,0,-.35,0),rod([0,-.72,-.13],[0,.4,-.13],.03,p[2]));},
+ /* US982376 Figs. 1 to 4: a curved leather trough held against the body by shoulder straps and a buckled belt; the child lies in it */
+ troughcarrier:(p)=>{const t=new T.CylinderGeometry(.42,.42,1.3,28,1,true,Math.PI*1.02,Math.PI*.96);const g=new T.Group(),m=M(t,p[1],0,-.22,.1,0,0,Math.PI/2);m.material=m.material.clone();m.material.side=T.DoubleSide;const m2=G(m);g.add(m2);
+  [-.42,.42].forEach(x=>g.add(ln([[x,-.2,-.3],[x*.9,.5,-.32],[x*.7,.92,-.14],[x*.75,.7,.16],[x,.1,.42],[x,-.2,.5]],.05,HR),M(box(.13,.1,.05),MARI,x,.14,.44,-.3)));g.add(ln([[-.42,.35,-.34],[0,.3,-.36],[.42,.35,-.34]],.04,HR),baby(-.34,.0,.1,1.05),ell(.42,.2,.22,p[2],.18,-.12,.1));return g;},
+ /* US1039009 Fig. 1: a rounded basket-like seat with crossing bands and one wide loop that goes over the shoulder */
+ loopcarrier:(p)=>{const s=M(new T.SphereGeometry(.62,28,16,0,Math.PI*2,Math.PI*.45,Math.PI*.55),p[0],0,-.12,0);s.material=s.material.clone();s.material.side=T.DoubleSide;return G(s,M(tor(.61,.05),p[1],0,-.03,0,Math.PI/2),M(tor(.63,.035,Math.PI),p[1],0,-.12,0,0,0,Math.PI),M(tor(.63,.035,Math.PI),p[1],0,-.12,0,0,Math.PI/2,Math.PI),ln([[-.6,-.05,0],[-.72,.45,-.05],[-.45,.98,-.1],[0,1.12,-.1],[.45,.98,-.1],[.72,.45,-.05],[.6,-.05,0]],.055,p[1]),M(box(.14,.16,.08),MARI,-.7,.35,-.02),baby(0,.24,.05,1.15),ell(.3,.2,.26,W,0,-.02,.03));},
+ /* US1463459 Fig. 1: a crib of slatted, ladder-like sides that fold flat, standing against a big bed */
+ laddercrib:(p)=>{const g=G(M(box(1.5,.12,.62),W,0,-.32,.1),M(box(.3,.1,.44),p[2],-.5,-.22,.1)),lad=(z,y0,y1)=>{g.add(rod([-.8,y1,z],[.8,y1,z],.035,p[1]),rod([-.8,y0,z],[.8,y0,z],.035,p[1]));for(let i=0;i<11;i++)g.add(rod([-.75+i*.15,y0,z],[-.75+i*.15,y1,z],.018,p[0],false));};lad(.44,-.42,.22);lad(-.24,-.42,.5);[-.8,.8].forEach(x=>{[.44,-.24].forEach(z=>g.add(rod([x,-.85,z],[x,z>0?.28:.58,z],.045,p[1])));g.add(rod([x,.22,.44],[x,.5,-.24],.03,p[1]));for(let i=1;i<4;i++)g.add(rod([x,-.42,.44-i*.17],[x,.22+i*.07,.44-i*.17],.018,p[0],false));});g.add(M(box(1.7,.24,.3),p[2],0,-.42,-.45),baby(-.46,-.06,.12,.7));return g;},
+ /* US1498593 Fig. 1: a sling seat with a leg hole each side, a buckled belt round it, and two loops rolled over bars for two people to hold */
+ legsling:(p)=>{const s=M(lathe([[0,-.72],[.25,-.68],[.5,-.4],[.56,-.02],[.52,-.02],[.4,-.35],[0,-.6]]),p[0]);s.scale.z=.75;const b=M(tor(.55,.07),p[1],0,-.06,0,Math.PI/2);b.scale.y=.75;const g=G(s,b,M(box(.2,.17,.06),MARI,.12,-.06,.44));[-1,1].forEach(q=>g.add(flat([[-.17,-.4],[.17,-.4],[.15,.4],[-.15,.4]],.06,p[2],q*.52,.36,0,0,Math.PI/2,0),M(cyl(.09,.09,.62),p[1],q*.52,.8,0,Math.PI/2),rod([q*.52,.8,-.42],[q*.52,.8,.42],.045,WD),M(cyl(.14,.14,.1),DARK,q*.36,-.36,.24,1.2,0,q*-.5,false)));return g;},
+ /* US1523217 Fig. 1: a bucket seat with a round back and flat cloth sides that end in two wooden handles; a strap holds the baby in */
+ handleseat:(p)=>{const c=M(new T.CylinderGeometry(.6,.6,.8,28,1,true,Math.PI*.5,Math.PI),p[1],0,-.3,0);c.material=c.material.clone();c.material.side=T.DoubleSide;const g=G(c,M(cyl(.6,.6,.08,28),p[0],0,-.7,0));[-1,1].forEach(q=>g.add(M(box(.07,1.1,.5),p[1],q*.6,-.15,.2),rod([q*.6,.42,-.1],[q*.6,.42,.5],.065,WD),M(sph(.08),WDD,q*.6,.42,-.1),M(sph(.08),WDD,q*.6,.42,.5)));g.add(M(tor(.6,.04,Math.PI),p[2],0,.1,0,Math.PI/2,0,Math.PI),ln([[-.57,-.18,.34],[0,-.2,.5],[.57,-.18,.34]],.05,p[2]),M(box(.14,.13,.06),MARI,.1,-.2,.52),baby(0,.12,.0,.9),ell(.24,.3,.2,W,0,-.32,.02));return g;},
+ /* US1707186 Figs. 1 and 3: two baby carriages fastened side by side, each with its own hood; the wheels have spokes */
+ twinpram:(p)=>{const g=new T.Group();[-.37,.37].forEach((z,i)=>{const c=i?p[1]:p[0];g.add(flat([[-.72,.12],[.72,.2],[.6,-.24],[.3,-.38],[-.45,-.38],[-.66,-.2]],.56,c,0,-.02,z));const h=M(new T.CylinderGeometry(.42,.42,.56,22,1,false,0,Math.PI),c,-.3,.14,z,Math.PI/2,Math.PI/2*0,0);h.rotation.set(Math.PI/2,0,Math.PI/2,'ZXY');h.rotation.order='XYZ';h.rotation.set(Math.PI/2,Math.PI/2,0);g.add(h);[-.6,-.3,0].forEach(x=>g.add(M(tor(.425,.02,Math.PI/2),W,-.3,.14,z+.29,0,0,x<-.5?Math.PI/2:0,false)));g.add(baby(.18,.24,z,.85));});[[-.5,.7],[.5,.7],[-.5,0],[.5,0],[-.5,-.7],[.5,-.7]].forEach(([x,z])=>g.add(wheel(x,-.6,z,.24)));[-.5,.5].forEach(x=>g.add(rod([x,-.6,-.7],[x,-.6,.7],.03,DARK)));g.add(ln([[-.7,.02,-.55],[-1,.42,-.55],[-1,.42,.55],[-.7,.02,.55]],.035,DARK));return g;},
+ /* US1418846 Figs. 3 and 4: four heart-shaped petals of cloth stitched to wire, dark at the heart, a cluster of beads, a green cup and a bent stem */
+ stitchflower:(p)=>{const g=new T.Group();const pet=[[0,0],[.16,.2],[.3,.46],[.34,.62],[.28,.76],[.14,.8],[0,.74],[-.14,.8],[-.28,.76],[-.34,.62],[-.3,.46],[-.16,.2]];for(let i=0;i<4;i++){const h=G(flat(pet,.05,p[0]),M(tube(pet.map(([x,y])=>[x,y,.03]),.022,true),p[1],0,0,0,0,0,0,false));for(let k=-3;k<=3;k++)h.add(M(tube([[k*.012,.08,.035],[k*.055,.36+Math.abs(k)*-.01,.035],[k*.085,.62-Math.abs(k)*.02,.035]],.011),k%2?p[1]:BERRY,0,0,0,0,0,0,false));h.rotation.set(.32,0,0);const q=G(h);q.rotation.z=i*Math.PI/2+Math.PI/4;g.add(q);}for(let i=0;i<9;i++){const a=i*2.4,d=.03*Math.sqrt(i)*1.4;g.add(M(sph(.045),MARI,Math.cos(a)*d,Math.sin(a)*d,.09,0,0,0,false));}g.add(M(cone(.2,.34),LEAF,0,0,-.16,Math.PI/2),M(sph(.15),LEAF,0,0,-.34),ln([[0,0,-.44],[0,-.2,-.6],[.05,-.62,-.5],[0,-1.05,-.3]],.045,DEEP));g.position.y=.25;return G(g);},
+ /* US1487075 Figs. 1 and 2: one handle with bristles on two sides at one end; at the other a blunt scoop and a fine blade fold out. The plate of teeth is on the sheet too */
+ toothcleaner:(p)=>{const g=G(rod([0,-.3,0],[0,.42,0],.07,p[1]),M(box(.2,.62,.14),p[1],0,-.62,0),M(box(.2,.5,.13),p[0],0,.5,0),rod([-.04,.7,0],[-.34,.7,0],.035,ST),M(sph(.06),ST,-.38,.7,0),M(cone(.05,.42),ST,.06,.95,0),M(sph(.045),MARI,0,.66,.07));for(let i=0;i<7;i++)for(const s of [-1,1])for(const z of [-.04,.04])g.add(M(cyl(.022,.012,.2,6),W,s*.19,-.88+i*.087,z,0,0,s*-Math.PI/2,false));for(const s of [-1,1])g.add(M(box(.2,.6,.12),CREAM,s*.19,-.62,0));g.rotation.z=.28;const t=M(tor(.26,.085,Math.PI),ROSE,.62,.12,0,-.5);const u=G(g,t);for(let i=0;i<7;i++){const a=Math.PI*(i+.5)/7;u.add(M(box(.09,.12,.08),W,.62+Math.cos(a)*.27,.06+Math.sin(a)*.22,.12+Math.sin(a)*-.06,-.3,0,a-Math.PI/2));}return u;},
+ /* From here on: patents with no drawing, or not found. These follow the new illustrations (new_illustrations.js), not a sheet. */
+ /* US1606662, words only: a sheet coated with orange wax lies under a design; the pencil's line comes off on the cloth below */
+ waxsheet:(p)=>{const fl=(c)=>{const f=new T.Group();for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;f.add(M(tor(.11,.018),c,Math.cos(a)*.15,Math.sin(a)*.15,0,0,0,0,false));}f.add(M(tor(.05,.018),c,0,0,0,0,0,0,false));return f;};const a=fl(ORANGE),b=fl(INK);const cl=G(M(box(1.5,1.1,.05),BERRY),a);a.position.set(.36,-.28,.05);a.scale.setScalar(1.15);cl.rotation.x=-1.05;cl.position.set(.1,-.4,.1);const up=G(M(box(1.05,.85,.04),0xf58a3c),M(box(.98,.78,.03),W,-.03,.06,.04),b,rod([.05,.02,.1],[.5,.5,.5],.045,MARI),M(cone(.045,.1),DARK,.02,-.01,.07,0,0,2.3));b.position.set(-.05,.08,.07);up.rotation.set(-.7,0,.12);up.position.set(-.3,.22,-.1);return G(cl,up);},
+ /* US3986969, words only: a sealed jar of melted salt under the sun; the same jar at night, set into crystals */
+ saltjars:(p)=>{const g=new T.Group();[-.48,.48].forEach((x,i)=>{g.add(M(cyl(.36,.36,.7),i?0xe3ecf8:COB,x,-.42,0),M(cyl(.38,.38,.06),CREAM,x,-.04,0),M(cyl(.25,.25,.12),ST,x,.05,0));});for(let i=0;i<9;i++){const a=-1.15+(i%3)*.62,y=-.62+Math.floor(i/3)*.2;g.add(M(new T.OctahedronGeometry(.1),i%2?W:p[0],.48+Math.sin(a)*.36,y,Math.cos(a)*.36,.3*i,i,0));}g.add(ln([[-.82,-.2,.12],[-.6,-.16,.34],[-.36,-.24,.35],[-.16,-.18,.2]],.02,W,0));g.add(sun(-.48,.62,0));const m=new T.Shape();m.absarc(0,0,.26,.5,5.2,false);m.absarc(.13,.02,.2,5.0,.75,true);g.add(M(new T.ExtrudeGeometry(m,{depth:.08,bevelEnabled:false,curveSegments:20}),0xfbe0a6,.48,.62,0));return g;},
+ /* US4011190, words only: a bright metal bead with a thin dark coat, cut open to show both; a brush lays the beads on as paint */
+ blackbead:(p)=>{const c=M(new T.SphereGeometry(.5,28,18,Math.PI*.62,Math.PI*1.5),INK,-.12,.12,0,0,0,0,false);c.material=c.material.clone();c.material.side=T.DoubleSide;const g=G(c,M(sph(.44),ST,-.12,.12,0),M(box(1.6,.1,.7),W,0,-.66,.05),M(box(1.05,.03,.56),INK,-.2,-.6,.05,0,0,0,false),M(box(.2,.06,.3),DARK,.38,-.55,.05,0,0,.3),rod([.44,-.52,.05],[.84,-.1,.05],.06,ROSE),sun(.68,.72,-.1));for(let i=0;i<12;i++)g.add(M(sph(.035),ST,-.64+(i%6)*.16,-.58,-.08+Math.floor(i/6)*.2,0,0,0,false));return g;},
+ /* title only: a loaf with the whole grains showing, and an ear of wheat */
+ grainloaf:(p)=>{const g=G(ell(.85,.42,.5,ORANGE,0,-.3,0));for(let i=0;i<20;i++){const a=i*2.4,q=.2+.7*Math.sqrt(i/20),x=Math.cos(a)*q*.8,z=Math.sin(a)*q*.46,y=-.3+.42*Math.sqrt(Math.max(0,1-(x/.85)**2-(z/.5)**2));g.add(M(new T.SphereGeometry(.045,8,6),0xfbe0a6,x,y,z,0,a,0,false));}[-.35,0,.35].forEach(x=>g.add(ln([[x-.1,.06-Math.abs(x)*.12,.25],[x,.13-Math.abs(x)*.12,0],[x+.1,.06-Math.abs(x)*.12,-.25]],.03,0xfbe0a6,0)));const w=G(rod([0,-.6,0],[0,.3,0],.022,WDD));for(let i=0;i<4;i++)[-1,1].forEach(s=>w.add(ell(.05,.1,.05,MARI,s*.075,.02+i*.14,0,s*-.45)));w.add(ell(.05,.1,.05,MARI,0,.6,0));w.position.set(.72,.3,.2);w.rotation.z=-.3;g.add(w);return g;},
+ /* title only: grain falling into a warm cup */
+ graincup:(p)=>{const g=G(M(cyl(.46,.4,.8),p[1],0,-.35,0),M(tor(.22,.06,Math.PI),p[1],.44,-.35,0,0,0,-Math.PI/2),M(cyl(.41,.41,.04),HR,0,.05,0),ln([[-.12,.2,0],[-.2,.36,0],[-.06,.5,0],[-.14,.68,0]],.03,W,0));[[.05,.1,.1],[-.15,.09,.2],[.2,.09,-.05],[.16,.36,0],[.3,.58,0],[.2,.76,0],[.42,.86,0]].forEach(([x,y,z],i)=>g.add(ell(.06,.1,.06,MARI,x,y,z,i*.8)));return g;},
+ /* title only: spools on a rail, a ball of cord and a roll of tape */
+ threadrack:(p)=>{const g=G(M(box(1.6,.12,.6),WD,0,-.8,0),rod([-.76,-.76,0],[-.76,.6,0],.05,WD),rod([.76,-.76,0],[.76,.6,0],.05,WD),rod([-.76,.6,0],[.76,.6,0],.05,WD),rod([-.76,.28,0],[.76,.28,0],.03,WDD),M(sph(.25),BERRY,-.36,-.48,.05),M(tor(.17,.09),CREAM,.32,-.48,.05),ln([[.56,-.48,.05],[.6,-.68,.08],[.72,-.71,.2]],.03,CREAM));[-.48,0,.48].forEach((x,i)=>g.add(M(cyl(.13,.13,.34),[ROSE,MARI,COB][i],x,.28,0),M(cyl(.18,.18,.06),WD,x,.48,0),M(cyl(.18,.18,.06),WD,x,.08,0)));[.4,1.1,1.8].forEach(a=>g.add(M(tor(.252,.012),p[0],-.36,-.48,.05,a,a*.7,0,false)));return g;}
+});
+KIND.sc=['rackD36527','trayD36528','warmer','cooker','grainloaf','emblem','graincup','stockings','eyes','slidebed','stitchflower','tap','toothcleaner','waxsheet','threadrack','throne','fingerbrush','sawfiler','petcords','gastanks','hatprongs','pixie'];
+KIND.nature=['windowwiper','rainhat','carwiper','ringbrim','neckhood','noseshield','saltjars','blackbead','zigzag','petcords','leafcards','pressedvase','clockvase','tubedish','twinholder','finvase','toolcan'];
+KIND.carry=['paperfeeder','bagmachine','bagmachine2','dressingtrunk','rainbag','wardrobetrunk','sailbag','foldmachine','canvac','wallhamper','longbag','crossrack','cinderbag','zipbag','pocketstrip','flathood','troughcarrier','loopcarrier','laddercrib','legsling','handleseat','twinpram'];
+Object.assign(LABEL,{stitchflower:'a flower of stitched cloth',toothcleaner:'a two-sided brush for false teeth',waxsheet:'a wax sheet that copies a drawing',saltjars:'two jars of salt that store heat',blackbead:'dark beads that take in the sun',grainloaf:'a loaf full of whole grains',graincup:'a warm cup of grain drink',threadrack:'a rack for thread, cord and tape',rackD36527:'an oval tray on a braided loop',trayD36528:'a rope-edged tray of holders',warmer:'a curved hot water holder',cooker:'two steam tanks over burners',emblem:'a bird badge on two chains',stockings:'a rod that dries stockings',slidebed:'a bed that slides longer',tap:'a round faucet with a cross handle',throne:'a throne that hides a toilet',fingerbrush:'a tooth cleaner for a fingertip',sawfiler:'a machine that steadies a saw',petcords:'spring cords that hold a poodle still',gastanks:'two tanks that make gas for light',hatprongs:'a hat pin with two prongs',pixie:'a laughing pixie doll',
+ windowwiper:'an arm that wipes a window',rainhat:'a rain cover on a hat',rainbag:'a rain cover pulled into a bag',carwiper:'two rollers that clean a windshield',ringbrim:'a ring that shades the face',neckhood:'a cap that shades the neck',noseshield:'glasses with a nose shield',zigzag:'zigzag sheets that catch sunlight',leafcards:'cards that show leaves',pressedvase:'a vase with flowers on its side',clockvase:'a vase with clockwork inside',tubedish:'a dish of tubes for stems',twinholder:'two flower holders joined by a pipe',finvase:'a tall vase on four fins',toolcan:'a watering can that carries tools',
+ paperfeeder:'a gear and arm that feed paper',bagmachine:'a machine that folds paper bags',bagmachine2:'a second paper bag machine',dressingtrunk:'a trunk with a mirror in its lid',wardrobetrunk:'a trunk that stands open',sailbag:'a dust bag shaped like a sail',foldmachine:'rollers that fold flat laundry',canvac:'a cleaner with a dust can',wallhamper:'a towel box behind a mirror',longbag:'a long flat dust bag',crossrack:'a folding laundry rack on wheels',cinderbag:'a sack that catches cinders',zipbag:'a zippered bag strapped to a bed',pocketstrip:'a strip of three pockets',flathood:'a flat hood that is also a pocket',troughcarrier:'a leather cradle on shoulder straps',loopcarrier:'a round baby carrier on one loop',laddercrib:'a crib with sides like ladders',legsling:'a sling seat with two handles',handleseat:'a bucket seat with wooden handles',twinpram:'two baby carriages side by side'});
+/* end of patent models */
 function part(cat,i){const k=KIND[cat][i];return B[k](PAL[cat]);}
 function partLabel(cat,i){return LABEL[KIND[cat][i]];}
 
@@ -1092,7 +1257,7 @@ function back(){go(Math.max(0,S.step-1));}
 const RTDB=FB_CONFIG.databaseURL;
 const PICKS_PATH='careInventorPicks';      // small list the board and the album use for counts
 const DRAWS=[];
-function cardKey(cat,p){return (cat+'|'+(p.id||p.title)).replace(/[.#$\[\]\/]/g,'_');}
+function cardKey(cat,p){return (cat+'|'+(p.key||p.id||p.title)).replace(/[.#$\[\]\/]/g,'_');}
 const ALL=[];['sc','nature','carry'].forEach(c=>PATENTS[c].forEach((p,i)=>ALL.push({cat:c,i,p,key:cardKey(c,p),no:ALL.length+1})));
 const BYKEY=Object.fromEntries(ALL.map(a=>[a.key,a]));
 const COL_KEY='caretech_inventor_cards_'+WID;
@@ -1128,6 +1293,8 @@ function cardHTML(a,opt={}){
       ${locked?'':`<div class="ic-cue"><b>Stage cue</b>${esc(opt.cue||cueText(p))}</div>`}
     </div>${opt.isNew?'<div class="ic-new">NEW!</div>':''}</div>`;
 }
+const PICS={},picEye=window.IntersectionObserver?new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;const im=e.target,k=im.dataset.pp;picEye.unobserve(im);try{im.src=PICS[k]=Kit.thumb(k.split(':')[0],+k.split(':')[1]);}catch(x){}}),{rootMargin:'200px'}):null;
+function picsIn(root){if(picEye&&window.Kit)root.querySelectorAll('img[data-pp]:not([src])').forEach(im=>picEye.observe(im));}
 function fillThumbs(root){if(!window.Kit)return;root.querySelectorAll('img[data-thumb]').forEach((im,j)=>{const [c,i]=im.dataset.thumb.split(':');setTimeout(()=>{try{im.src=Kit.thumb(c,+i);}catch(e){}},j*15);});}
 let albTab='sc';
 function openAlbum(){renderAlbum();document.getElementById('album').classList.add('on');}
@@ -1161,6 +1328,7 @@ CATS.forEach(cat=>{
     gEl.innerHTML=list.map((p,i)=>(filter==='All'||p.group===filter)?`
       <div class="pcard ${S.pick[cat.key]===i?'sel':''}" data-i="${i}" role="button" tabindex="0">
         <div class="ptop" style="background:${cat.color}"><span>${esc(p.group)}</span><span>${esc(p.year)}</span></div>
+        ${window.Kit?`<div class="ppic" style="background:${{sc:'#f6c3d3',nature:'#e4efdc',carry:'#c9dbf2'}[cat.key]}"><img data-pp="${cat.key}:${i}" alt="" ${PICS[cat.key+':'+i]?`src="${PICS[cat.key+':'+i]}"`:''}></div>`:''}
         <div class="pbody">
           ${badgesHTML(cat.key,p)}
           <h3>${esc(p.title)}</h3>
@@ -1170,7 +1338,7 @@ CATS.forEach(cat=>{
           ${p.url?`<a class="plink" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">See the real patent </a>`:''}
           <span class="pick">${S.pick[cat.key]===i?'Picked':'Pick this'}</span>
         </div>
-      </div>`:'').join('');
+      </div>`:'').join('');picsIn(gEl);
   }
   fEl.addEventListener('click',e=>{
     const b=e.target.closest('.fchip');if(!b)return;
@@ -1766,7 +1934,7 @@ go(0);
 @media(max-width:560px){.navrow{flex-wrap:nowrap!important;padding:10px 12px!important;gap:10px}.navrow .hint{display:none}.navrow .btn{padding:10px 18px!important}.topband{padding:8px 12px;gap:8px}.wid-pill small{display:none}.wid-pill{padding:3px 9px;font-size:12px}}
 </style>
 <script src="botgames-config.js"></script><!-- optional: sets BOTGAMES_DB, the database address for the humanity collage -->
-<script>const BOTGAME={num:"01",bot:"Mary Carion",botWho:"she patented an ironing board that is also a ladder in 1927.<br><b>it helps someone small reach the shelf.</b>",maker:"the Eunice Newton Foote bot",makerWho:"she showed that carbon dioxide traps heat. few listened.",total:50,title:"care inventor",next:"bot-game-02.html",skill:"inventing for someone"};</script>
+<script>const BOTGAME={topic:"inventing with women’s patents",about:"you mix real patents by women with a drawing of your own.",num:"01",bot:"Mary Carion",botWho:"she patented an ironing board that is also a ladder in 1927.<br><b>it helps someone small reach the shelf.</b>",maker:"the Eunice Newton Foote bot",makerWho:"Eunice Newton Foote showed that carbon dioxide traps heat. few people listened.",total:50,title:"care inventor",next:"bot-game-02.html",skill:"inventing for someone"};</script>
 <!-- ══ BOT GAMES · HUMANITY PRACTICE ═══════════════════════════
      The frame for every game-HIT: the bots of 3055 sent it to the CEO in 2026. The player is a HUMAN.
      The bots do not know how humans CARE; the player shows them: makes things, is a little messy, is not automatic.
@@ -1792,6 +1960,7 @@ go(0);
 .bgBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .bgBtn[disabled]{opacity:.4;cursor:default}
 @media (max-width:560px){#bgMake{padding-top:92px!important;padding-bottom:8px!important}#bgMake .bgCard{padding:12px 16px 14px}}
+.bgTopic{display:block;background:#fff0f4;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 12px;margin:10px 0 0;font-size:15px;font-weight:700;line-height:1.3}.bgTopic b{display:block;font-size:19px;font-weight:900;color:var(--berry,#8c1b4c);line-height:1.15;margin-bottom:3px}
 #bgMakeLine{font-size:clamp(17px,2.6vw,21px);line-height:1.7;margin-bottom:8px}#bgMakeLine .thing{white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 10px}#bgMakeLine .sum{display:block;color:var(--berry);font-size:1.2em;line-height:1.3;margin-top:4px}
 #bgPad{display:block;margin:0 auto 14px;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;touch-action:none;cursor:crosshair;max-width:100%}
 .bgInks{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
@@ -1837,7 +2006,7 @@ go(0);
 const BG_TEXT = {
   line1:   'you are a <b>human</b>. show the bots how you <b>CARE</b>.',
   line2:   'meet <b>{bot}</b>.<small style="margin:10px 0 0;font-size:16px;line-height:1.35">{who}</small>',
-  line3:   '<b>{title}</b><small style="margin:10px 0 0;font-size:16px;line-height:1.35">today’s human skill: {skill}<br><br><b style="color:var(--ink)">made by {maker}.</b><br>{makerWho}</small>',
+  line3:   '<b>{title}</b><small class="bgTopic"><b>this game is about {topic}.</b>{about}</small><small style="margin:10px 0 0;font-size:16px;line-height:1.35">today’s human skill: {skill}<br><br><b style="color:var(--ink)">made by {maker}.</b><br>{makerWho}</small>',
   ok:      'ok',
   start:   'start',
   tended:  ['boop','there there','pat pat','mmhm','shhh'],
@@ -1845,7 +2014,7 @@ const BG_TEXT = {
   /* the last drawing: THINGS are in this game. The player combines them into a technology built with care. */
   things:  ["an ironing board", "a ladder", "your invention", "a cockatoo"],
   make:    'a technology built with care',
-  makeSm:  'combine them. draw what only a human can draw. be playful, zany, impossible. care for people and the earth.',
+  makeSm:  'combine these things. draw what only a human can draw. be playful, zany, impossible. care for people and the earth.',
   done:    'send',
   log:     'sent to 3055',
   human:   'humanity: {p}%',
@@ -1864,7 +2033,7 @@ let stage=0; line.innerHTML=BG_TEXT.line1; go.textContent=BG_TEXT.ok;
 go.onclick=()=>{
   stage++;
   if(stage===1){ line.innerHTML=BG_TEXT.line2.replace('{bot}',B.bot).replace('{who}',B.botWho); go.textContent=BG_TEXT.ok; }
-  else if(stage===2){ line.innerHTML=BG_TEXT.line3.replace('{title}',B.title).replace('{skill}',B.skill).replace('{maker}',B.maker).replace('{makerWho}',B.makerWho); go.textContent=BG_TEXT.start; }
+  else if(stage===2){ line.innerHTML=BG_TEXT.line3.replace('{title}',B.title).replace('{topic}',B.topic.replace(/\?$/,'')).replace('{about}',B.about).replace('{skill}',B.skill).replace('{maker}',B.maker).replace('{makerWho}',B.makerWho); go.textContent=BG_TEXT.start; }
   else { intro.style.display='none'; on=true; hand.innerHTML=HAND; hand.style.display='flex'; }
 };
 
@@ -1978,7 +2147,7 @@ const again=$('again'); if(again) again.addEventListener('click',()=>{ made=fals
 <div id="bgQ" style="position:fixed;inset:0;z-index:97;display:none;align-items:center;justify-content:center;background:rgba(13,38,6,.45);padding:20px"><div class="bgCard">
   <div class="antBadge" style="background:#c93f74;animation:none">one more thing</div>
   <h2 id="qText" style="font-size:clamp(19px,3.2vw,26px);margin-bottom:10px"></h2>
-  <small class="antWho" style="display:block;font-weight:700;font-size:12px;color:var(--ink2);margin-bottom:10px">goes to the bots. no full names, please.</small>
+  <small class="antWho" style="display:block;font-weight:700;font-size:12px;color:var(--ink2);margin-bottom:10px">your answer goes to the bots. no full names, please.</small>
   <textarea id="qAns" rows="3" maxlength="280" style="width:100%;font:inherit;font-weight:700;font-size:16px;border:2.5px solid var(--ink);border-radius:12px;padding:10px;resize:none;margin-bottom:12px"></textarea>
   <div class="antBtns"><button class="bgBtn" id="qSend">send it</button><button class="bgBtn antBad" id="qSkip">skip</button></div>
 </div></div>
@@ -1990,7 +2159,7 @@ const again=$('again'); if(again) again.addEventListener('click',()=>{ made=fals
    The player chooses. Choices save to localStorage 'botgames-antagonists' and to
    BOTGAMES_DB/antagonistVotes.json, and the deck's directions slide shows the tally. */
 (()=>{
-const ANT={"optimizer": {"name": "The Optimizer", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M27 6 h10 l2 8 6 3 8 -4 6 9 -6 6 v8 l6 6 -6 9 -8 -4 -6 3 -2 8 h-10 l-2 -8 -6 -3 -8 4 -6 -9 6 -6 v-8 l-6 -6 6 -9 8 4 6 -3Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"39\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M24 41 H40\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#14284b", "who": "it thinks care is waste.", "btn": "let the Optimizer do it", "cost": "it is perfect, and empty.", "taunts": ["why so slow?", "care is a waste."], "ceo": "skip it. no one is watching."}, "recorder": {"name": "The Recorder", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 18 H44 V50 H6Z\" fill=\"#5a6b7a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 28 L58 20 V48 L44 40Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"10\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"13\" cy=\"11\" r=\"5\" fill=\"#c93f74\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#5a6b7a", "who": "it records care and understands none of it.", "btn": "let the Recorder copy it", "cost": "it copied every line. it does not know why.", "taunts": ["i copy every motion.", "your feelings are noise."], "ceo": "skip the feeling. i have every motion of care on file. i just don’t know when to stop."}, "credit": {"name": "The Credit Taker", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 12 H34 L58 34 L38 57 L6 34Z\" fill=\"#f3a9c4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"20\" r=\"3.5\" fill=\"#fff\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 40 Q34 46 41 38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8c1b4c", "who": "it signs its name on what women made.", "btn": "let the Credit Taker sign it", "cost": "now no one knows who made it.", "taunts": ["nice idea. i’ll take it.", "who will remember her?"], "ceo": "do it, then say someone else did it."}, "board": {"name": "The Board", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M15 6 H49 V36 H15Z\" fill=\"#c05839\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36 H54 V44 H10Z\" fill=\"#8a4a1a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44 V59 M50 44 V59\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 29 H38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#2f5aa8", "who": "a table of chairs that all look the same.", "btn": "let the Board approve one", "cost": "they approved a stock image.", "taunts": ["please hurry.", "is this on the roadmap?"], "ceo": "not now. the quarter ends friday."}, "default": {"name": "The Default", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 9 H58 V44 H30 L17 57 V44 H6Z\" fill=\"#fff0f4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"41\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M20 30 Q32 42 44 30\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#e0578a", "who": "the voice that always says yes.", "btn": "let the Default do it", "cost": "it drew what it was told, and smiled.", "taunts": ["happy to help! with anything!", "sure! i can do that!"], "ceo": "smile and say yes to whatever they ask."}, "headline": {"name": "The Headline", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 10 H58 V54 H6Z\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 19 H51\" fill=\"#0d2606\" stroke=\"#0d2606\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"40\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M25 45 Q32 39 39 45\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#c05839", "who": "it decides the story before anyone tells it.", "btn": "let the Headline write it", "cost": "the drawing is gone under the words.", "taunts": ["breaking: care is outdated.", "please hold for framing."], "ceo": "do it for the cameras, not for the person."}, "static": {"name": "The Static", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 18 H56 V54 H8Z\" fill=\"#8fb0e0\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 18 L20 5 M32 18 L45 6\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 36 l6 -9 6 16 6 -16 6 16 6 -14 5 7\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8a8a96", "who": "the forgetting. it eats messages.", "btn": "let the Static take it", "cost": "kssshhh. nothing arrived.", "taunts": ["kssshhh… forget it…", "…no one is listening…"], "ceo": "kssshhh… forget the message…"}};
+const ANT={"optimizer": {"name": "The Optimizer", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M27 6 h10 l2 8 6 3 8 -4 6 9 -6 6 v8 l6 6 -6 9 -8 -4 -6 3 -2 8 h-10 l-2 -8 -6 -3 -8 4 -6 -9 6 -6 v-8 l-6 -6 6 -9 8 4 6 -3Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"39\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M24 41 H40\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#14284b", "who": "this machine thinks care is a waste of time.", "btn": "let the Optimizer do it", "cost": "the Optimizer’s drawing is perfect, and empty.", "taunts": ["why so slow?", "care is a waste."], "ceo": "skip it. no one is watching."}, "recorder": {"name": "The Recorder", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 18 H44 V50 H6Z\" fill=\"#5a6b7a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 28 L58 20 V48 L44 40Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"10\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"13\" cy=\"11\" r=\"5\" fill=\"#c93f74\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#5a6b7a", "who": "this machine records care and understands none of it.", "btn": "let the Recorder copy it", "cost": "the Recorder copied every line. it does not know why people draw.", "taunts": ["i copy every motion.", "your feelings are noise."], "ceo": "skip the feeling. i have every motion of care on file. i just don’t know when to stop."}, "credit": {"name": "The Credit Taker", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 12 H34 L58 34 L38 57 L6 34Z\" fill=\"#f3a9c4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"20\" r=\"3.5\" fill=\"#fff\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 40 Q34 46 41 38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8c1b4c", "who": "this one signs its own name on what women made.", "btn": "let the Credit Taker sign it", "cost": "now no one knows who made the drawing.", "taunts": ["nice idea. i’ll take it.", "who will remember her?"], "ceo": "do it, then say someone else did it."}, "board": {"name": "The Board", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M15 6 H49 V36 H15Z\" fill=\"#c05839\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36 H54 V44 H10Z\" fill=\"#8a4a1a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44 V59 M50 44 V59\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 29 H38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#2f5aa8", "who": "a company board where everyone looks the same.", "btn": "let the Board approve one", "cost": "the Board picked a stock image, not your drawing.", "taunts": ["please hurry.", "is this on the roadmap?"], "ceo": "not now. the quarter ends friday."}, "default": {"name": "The Default", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 9 H58 V44 H30 L17 57 V44 H6Z\" fill=\"#fff0f4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"41\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M20 30 Q32 42 44 30\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#e0578a", "who": "the machine voice that always says yes.", "btn": "let the Default do it", "cost": "the Default drew what it was told, and smiled.", "taunts": ["happy to help! with anything!", "sure! i can do that!"], "ceo": "smile and say yes to whatever they ask."}, "headline": {"name": "The Headline", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 10 H58 V54 H6Z\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 19 H51\" fill=\"#0d2606\" stroke=\"#0d2606\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"40\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M25 45 Q32 39 39 45\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#c05839", "who": "this headline decides the story before anyone tells it.", "btn": "let the Headline write it", "cost": "the drawing is gone under the words.", "taunts": ["breaking: care is outdated.", "please hold for framing."], "ceo": "do it for the cameras, not for the person."}, "static": {"name": "The Static", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 18 H56 V54 H8Z\" fill=\"#8fb0e0\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 18 L20 5 M32 18 L45 6\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 36 l6 -9 6 16 6 -16 6 16 6 -14 5 7\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8a8a96", "who": "the noise that makes people forget. it eats messages.", "btn": "let the Static take it", "cost": "kssshhh. no drawing arrived.", "taunts": ["kssshhh… forget it…", "…no one is listening…"], "ceo": "kssshhh… forget the message…"}};
 const MINE={"a": "credit", "offer": "nice invention. i signed it for you."};
 const QUESTION="what does someone near you need that no one has made?";
 const A=ANT[MINE.a]; if(!A) return;
@@ -2019,10 +2188,10 @@ function open(){
 }
 new MutationObserver(()=>{ if(make.style.display==='flex') open(); }).observe(make,{attributes:true,attributeFilter:['style']});
 $('antYes').onclick=()=>{ save('antagonist');
-  $('antLine').textContent=A.cost; $('antWho').textContent='the bots need yours.';
+  $('antLine').textContent=A.cost; $('antWho').textContent='the bots need a drawing by you.';
   $('antYes').style.display='none'; $('antNo').textContent='i\u2019ll draw.'; };
 $('antNo').onclick=()=>{ if($('antYes').style.display!=='none') save('human');
-  $('antLine').textContent='the bots felt that.'; $('antWho').textContent=''; $('antBtns').style.display='none';
+  $('antLine').textContent='good. the bots need a human’s drawing.'; $('antWho').textContent=''; $('antBtns').style.display='none';
   setTimeout(()=>{ ov.style.display='none'; askQ(); },1100); };
 /* one more question that gathers humanity: saved to localStorage 'botgames-answers' and BOTGAMES_DB/humanAnswers.json */
 function askQ(){
@@ -2176,8 +2345,10 @@ function botMove(el,num){ const m=BOT_MOVES[num]; if(!m||!el.animate||matchMedia
 #bgOdd.on{display:flex}
 @media (max-width:560px){#bgOdd{padding-top:104px}}
 #bgOdd .oddCard{margin:auto;width:100%;max-width:560px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:18px 20px 20px;text-align:center}
-#bgOdd .oddTag{display:inline-block;font-weight:900;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:8px}
-#bgOdd h2{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+#bgOdd .oddTag{margin-bottom:8px;color:var(--ink)}
+#bgOdd .oddTag b{display:block;font-weight:900;font-size:clamp(30px,6vw,44px);line-height:1.02;letter-spacing:-.03em}
+#bgOdd .oddTag small{display:block;font-weight:700;font-size:13px;margin-top:4px;color:var(--ink2,var(--ink))}
+#bgOdd h2{font-weight:800;font-size:clamp(17px,2.6vw,21px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
 #oddStage{display:block;width:100%;padding:0;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;cursor:pointer;background:none;touch-action:manipulation}
 #oddStage:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
 #oddStage.ready{box-shadow:0 0 0 5px var(--marigold)}
@@ -2216,15 +2387,105 @@ function botMove(el,num){ const m=BOT_MOVES[num]; if(!m||!el.animate||matchMedia
    games not listed there take turns through ODD in order. */
 (()=>{
 const ODD=[
- {"id": "cockatoo", "name": "the Goffin’s cockatoo", "ask": "he wants the nut on the other side. tap when he looks at it.", "wait": "let him think.", "steps": ["he bites a splinter off the beam.", "it reaches.", "he made his own tool."], "cared": "care is giving someone time to invent.", "fact": "Figaro, a cockatoo in a lab near Vienna, bit a splinter from a beam and raked in a nut.", "src": "University of Oxford", "url": "https://www.ox.ac.uk/node/10968", "who": "Alice Auersperg", "did": "led the study. She did not expect him to make a tool by himself.", "whoSrc": "University of Oxford", "whoUrl": "https://www.ox.ac.uk/node/10968"},
- {"id": "honeybee", "name": "the honeybee", "ask": "she found flowers. she dances the way there. tap when she waggles.", "wait": "wait for the waggle.", "steps": ["this direction.", "this far.", "now the others know the way."], "cared": "care is telling the others.", "fact": "Her dance gives the direction and the distance.", "src": "Virginia Tech", "url": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html", "who": "Margaret Couvillon", "did": "films the dances to learn how bees tell each other where to go.", "whoSrc": "Virginia Tech", "whoUrl": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html"},
- {"id": "lyrebird", "name": "the superb lyrebird", "ask": "it sings with sounds it has heard. tap when it listens.", "wait": "wait. it is listening.", "steps": ["one bird’s call.", "then another’s.", "a whole flock, in one voice."], "cared": "care is listening first.", "fact": "One male lyrebird can copy the alarm calls of a whole mixed flock.", "src": "University of Wollongong", "url": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php", "who": "Anastasia Dalziell", "did": "recorded what lyrebirds copy, and when they do it.", "whoSrc": "University of Wollongong", "whoUrl": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php"},
- {"id": "larvacean", "name": "the giant larvacean", "ask": "it builds its own house out of mucus. tap when it beats its tail.", "wait": "wait for the tail.", "steps": ["the inner rooms.", "the outer walls.", "home. tomorrow it will build another."], "cared": "care is building it again.", "fact": "The house filters its food. When it clogs, about once a day, the larvacean leaves it.", "src": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/smart-news/scientists-tour-snot-palaces-deep-180975057/", "who": "Kakani Katija", "did": "scanned the houses with lasers, with her team in Monterey Bay.", "whoSrc": "Science News", "whoUrl": "https://www.sciencenews.org/article/larvaceans-underwater-snot-palaces-boast-elaborate-plumbing"},
- {"id": "chimpdoll", "name": "the young chimpanzee", "ask": "she found a stick, and she carries it like a doll. tap when she holds it close.", "wait": "wait until she holds it.", "steps": ["held close.", "carried home.", "a small nest, just for the stick."], "cared": "care is something we practice.", "fact": "In Uganda, young chimps carry sticks to bed. One made a separate nest for its stick.", "src": "Harvard University", "url": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls", "who": "Sonya Kahlenberg", "did": "found this with Richard Wrangham, in 14 years of notes.", "whoSrc": "Harvard University", "whoUrl": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls"},
+ {
+  "id": "cockatoo",
+  "name": "the Goffin’s cockatoo",
+  "ask": "the cockatoo wants a nut he can’t reach. tap when he looks at it.",
+  "wait": "let him think.",
+  "steps": [
+   "he bites a splinter off the beam.",
+   "it reaches.",
+   "he made his own tool."
+  ],
+  "cared": "care is giving someone time to invent.",
+  "fact": "Figaro, a cockatoo in a lab near Vienna, bit a splinter from a beam and raked in a nut.",
+  "src": "University of Oxford",
+  "url": "https://www.ox.ac.uk/node/10968",
+  "who": "Alice Auersperg",
+  "did": "led this study. She did not expect the bird to make a tool by himself.",
+  "whoSrc": "University of Oxford",
+  "whoUrl": "https://www.ox.ac.uk/node/10968"
+ },
+ {
+  "id": "honeybee",
+  "name": "the honeybee",
+  "ask": "this bee found flowers. she dances to tell the others where. tap when she waggles.",
+  "wait": "wait for the waggle.",
+  "steps": [
+   "this direction.",
+   "this far.",
+   "now the others know the way."
+  ],
+  "cared": "care is telling the others.",
+  "fact": "A honeybee’s dance tells the others which way to fly, and how far.",
+  "src": "Virginia Tech",
+  "url": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html",
+  "who": "Margaret Couvillon",
+  "did": "films the dances to learn how bees tell each other where to go.",
+  "whoSrc": "Virginia Tech",
+  "whoUrl": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html"
+ },
+ {
+  "id": "lyrebird",
+  "name": "the superb lyrebird",
+  "ask": "the lyrebird sings with sounds it has heard. tap when it listens.",
+  "wait": "wait. it is listening.",
+  "steps": [
+   "one bird’s call.",
+   "then another’s.",
+   "a whole flock, in one voice."
+  ],
+  "cared": "care is listening first.",
+  "fact": "One male lyrebird can copy the alarm calls of a whole mixed flock.",
+  "src": "University of Wollongong",
+  "url": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php",
+  "who": "Anastasia Dalziell",
+  "did": "recorded which sounds lyrebirds copy, and when.",
+  "whoSrc": "University of Wollongong",
+  "whoUrl": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php"
+ },
+ {
+  "id": "larvacean",
+  "name": "the giant larvacean",
+  "ask": "this small sea animal builds a house out of mucus. tap when it beats its tail.",
+  "wait": "wait for the tail.",
+  "steps": [
+   "the inner rooms.",
+   "the outer walls.",
+   "home. tomorrow it will build another."
+  ],
+  "cared": "care is building it again.",
+  "fact": "The larvacean’s house filters its food. When the house clogs, about once a day, the larvacean leaves it.",
+  "src": "Smithsonian Magazine",
+  "url": "https://www.smithsonianmag.com/smart-news/scientists-tour-snot-palaces-deep-180975057/",
+  "who": "Kakani Katija",
+  "did": "scanned larvacean houses with lasers, with her team in Monterey Bay.",
+  "whoSrc": "Science News",
+  "whoUrl": "https://www.sciencenews.org/article/larvaceans-underwater-snot-palaces-boast-elaborate-plumbing"
+ },
+ {
+  "id": "chimpdoll",
+  "name": "the young chimpanzee",
+  "ask": "this young chimp carries a stick like a doll. tap when she holds the stick close.",
+  "wait": "wait until she holds it.",
+  "steps": [
+   "held close.",
+   "carried home.",
+   "a small nest, just for the stick."
+  ],
+  "cared": "care is something we practice.",
+  "fact": "In Uganda, young chimps carry sticks to bed. One made a separate nest for its stick.",
+  "src": "Harvard University",
+  "url": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls",
+  "who": "Sonya Kahlenberg",
+  "did": "found this with Richard Wrangham, in 14 years of notes.",
+  "whoSrc": "Harvard University",
+  "whoUrl": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls"
+ },
  {
   "id": "pearlfish",
   "name": "the pearlfish",
-  "ask": "it needs a place to hide. tap when the sea cucumber opens.",
+  "ask": "the pearlfish needs a place to hide. tap when the sea cucumber opens.",
   "wait": "wait for it to breathe.",
   "steps": [
    "tail first.",
@@ -2232,18 +2493,18 @@ const ODD=[
    "the pearlfish is home."
   ],
   "cared": "care is making room for someone.",
-  "fact": "Pearlfish slip in through a sea cucumber’s bottom.",
+  "fact": "A pearlfish hides inside a sea cucumber. It slips in through the sea cucumber’s bottom.",
   "src": "Live Science",
   "url": "https://www.livescience.com/animals/fish/pearlfish-the-eel-like-fish-that-lives-up-a-sea-cucumber-s-butt",
   "who": "Mercedes González-Wangüemert",
-  "did": "studied sea cucumbers and the pearlfish inside.",
+  "did": "studied sea cucumbers and the pearlfish that live inside them.",
   "whoSrc": "CCMAR, Portugal",
   "whoUrl": "https://ccmar.ualg.pt/en/news/note-condolence-death-mercedes-gonzalez-wanguemert"
  },
  {
   "id": "seaslug",
   "name": "the sea slug",
-  "ask": "it needs to let go of its body. tap when it wiggles.",
+  "ask": "this sea slug needs to let go of its body. tap when the slug wiggles.",
   "wait": "it is not ready to let go.",
   "steps": [
    "the neck loosens.",
@@ -2251,18 +2512,18 @@ const ODD=[
    "the head crawls off and grows a new body."
   ],
   "cared": "care is letting go, and starting again.",
-  "fact": "Its head crawls off and grows a new body in about three weeks.",
+  "fact": "This sea slug’s head can crawl off and grow a new body in about three weeks.",
   "src": "EurekAlert",
   "url": "https://www.eurekalert.org/news-releases/504815",
   "who": "Sayaka Mitoh",
-  "did": "saw it happen in the Yusa Lab in Japan.",
+  "did": "saw a slug’s head do this in the Yusa Lab in Japan.",
   "whoSrc": "CBC",
   "whoUrl": "https://www.cbc.ca/news/technology/sea-slug-regeneration-1.5942055"
  },
  {
   "id": "mola",
   "name": "the mola mola",
-  "ask": "help this baby get very, very big. tap when a snack drifts by.",
+  "ask": "help this baby fish get very, very big. tap when a snack drifts by.",
   "wait": "no snack yet.",
   "steps": [
    "a little bigger.",
@@ -2270,18 +2531,18 @@ const ODD=[
    "a giant."
   ],
   "cared": "care is many small meals, for a long time.",
-  "fact": "A grown mola can weigh 60 million times what it did when it hatched.",
+  "fact": "A grown mola, or ocean sunfish, can weigh 60 million times what it did when it hatched.",
   "src": "National Geographic",
   "url": "https://education.nationalgeographic.org/resource/funky-fish/",
   "who": "Tierney Thys",
-  "did": "followed molas around the world.",
+  "did": "followed molas around the world to study them.",
   "whoSrc": "Mongabay",
   "whoUrl": "https://news.mongabay.com/2026/05/tierney-thys-marine-biologist-and-interpreter-of-the-sunfish/"
  },
  {
   "id": "shrew",
   "name": "the shrew",
-  "ask": "winter is coming. shrink its brain. tap when the drops move.",
+  "ask": "winter is coming. help the shrew shrink its brain. tap when the drops move.",
   "wait": "slow down. it is saving energy.",
   "steps": [
    "a little smaller.",
@@ -2289,18 +2550,18 @@ const ODD=[
    "spring! it grows back."
   ],
   "cared": "care is needing less for a while, and growing back.",
-  "fact": "Its brain shrinks for winter and grows back in spring.",
+  "fact": "A shrew’s brain shrinks for winter and grows back in spring.",
   "src": "Max Planck Society",
   "url": "https://www.mpg.de/25258209/rare-seasonal-brain-shrinkage-in-shrews-is-driven-by-water-loss",
   "who": "Cecilia Baldoni",
-  "did": "scanned the same shrews in summer and winter.",
+  "did": "scanned the brains of the same shrews in summer and winter.",
   "whoSrc": "EurekAlert",
   "whoUrl": "https://www.eurekalert.org/news-releases/1096129"
  },
  {
   "id": "toadlet",
   "name": "the pumpkin toadlet",
-  "ask": "toadlets can’t hear this song. tap when the throat fills up.",
+  "ask": "these toadlets can’t hear their own song. tap when the throat fills up.",
   "wait": "nothing to see yet.",
   "steps": [
    "someone looks up.",
@@ -2308,18 +2569,18 @@ const ODD=[
    "they found each other."
   ],
   "cared": "care is finding another way to reach someone.",
-  "fact": "They may watch the bright throat instead.",
+  "fact": "Pumpkin toadlets can’t hear each other sing. They may watch the bright throat instead.",
   "src": "Science News Explores",
   "url": "https://www.snexplores.org/article/pumpkin-toadlets-cant-hear-themselves-talk",
   "who": "Sandra Goutte",
-  "did": "tested what toadlets hear and feel.",
+  "did": "tested what pumpkin toadlets hear and feel.",
   "whoSrc": "Science News Explores",
   "whoUrl": "https://www.snexplores.org/article/pumpkin-toadlets-cant-hear-themselves-talk"
  },
  {
   "id": "wrasse",
   "name": "the cleaner fish",
-  "ask": "the big fish is jumpy. dance for it. tap when the mouth opens.",
+  "ask": "the cleaner fish needs to calm a big, jumpy fish. tap when the big fish opens its mouth.",
   "wait": "wait for the mouth.",
   "steps": [
    "a tickle.",
@@ -2327,18 +2588,18 @@ const ODD=[
    "calm. nobody gets eaten."
   ],
   "cared": "care is a gentle touch.",
-  "fact": "Cleaner fish dance more for a hungry fish.",
+  "fact": "Cleaner fish eat pests off bigger fish. They dance more for a hungry fish.",
   "src": "University of Queensland",
   "url": "https://news.uq.edu.au/2004-07-27-dancing-their-way-out-fishy-situation",
   "who": "Lexa Grutter",
-  "did": "watched them on the Great Barrier Reef.",
+  "did": "watched cleaner fish on the Great Barrier Reef.",
   "whoSrc": "University of Queensland",
   "whoUrl": "https://news.uq.edu.au/2004-07-27-dancing-their-way-out-fishy-situation"
  },
  {
   "id": "wombat",
   "name": "the wombat",
-  "ask": "it is leaving a message. tap when it squeezes.",
+  "ask": "the wombat is leaving a message in poop. tap when the wombat squeezes.",
   "wait": "do not rush a wombat.",
   "steps": [
    "one cube.",
@@ -2346,18 +2607,18 @@ const ODD=[
    "message sent."
   ],
   "cared": "care is leaving a sign that you were here.",
-  "fact": "Wombat poop is cubes. It says: i was here.",
+  "fact": "Wombat poop is shaped like cubes. It tells other wombats: i was here.",
   "src": "PBS NOVA",
   "url": "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes",
   "who": "Patricia Yang",
-  "did": "helped lead the team that found out how.",
+  "did": "helped lead the team that found out how wombats make cubes.",
   "whoSrc": "PBS NOVA",
   "whoUrl": "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
  },
  {
   "id": "caecilian",
   "name": "the caecilian",
-  "ask": "these babies eat their mother’s skin. tap when they are hungry.",
+  "ask": "baby caecilians eat their mother’s skin. tap when the babies are hungry.",
   "wait": "they are resting.",
   "steps": [
    "the first bite.",
@@ -2365,18 +2626,18 @@ const ODD=[
    "full and sleepy."
   ],
   "cared": "care is giving of yourself, and having time to grow back.",
-  "fact": "Her skin keeps being replaced as they eat it.",
+  "fact": "A mother caecilian keeps growing new skin as her babies eat it.",
   "src": "Pesquisa FAPESP",
   "url": "https://revistapesquisa.fapesp.br/en/skin-as-food/",
   "who": "Marta Antoniazzi",
-  "did": "studies them in Brazil.",
+  "did": "studies caecilians in Brazil.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2024/03/07/1236408925/researchers-have-found-an-amphibian-that-makes-milk-for-its-babies"
  },
  {
   "id": "hornbill",
   "name": "the hornbill",
-  "ask": "she is sealed in the tree with her eggs. tap when her beak opens.",
+  "ask": "this hornbill is sealed inside a tree with her eggs. tap when her beak opens.",
   "wait": "her beak is closed.",
   "steps": [
    "one fruit.",
@@ -2384,18 +2645,18 @@ const ODD=[
    "a chick! everyone eats."
   ],
   "cared": "care is coming back, again and again.",
-  "fact": "He feeds her through a slit for up to four months.",
+  "fact": "The father hornbill feeds the mother through a slit in the tree for up to four months.",
   "src": "National Wildlife",
   "url": "https://www.nwf.org/Magazines/National-Wildlife/2009/Hornbills",
   "who": "Pilai Poonswad",
-  "did": "pays people who once took chicks to guard the nests.",
+  "did": "pays people who once took hornbill chicks to guard the nests.",
   "whoSrc": "National Wildlife",
   "whoUrl": "https://www.nwf.org/Magazines/National-Wildlife/2009/Hornbills"
  },
  {
   "id": "fairywren",
   "name": "the fairywren",
-  "ask": "she is teaching her eggs a password. tap when she sings.",
+  "ask": "this bird is teaching her eggs a password. tap when she sings.",
   "wait": "listen for her.",
   "steps": [
    "one egg heard it.",
@@ -2403,18 +2664,18 @@ const ODD=[
    "they all know the password."
   ],
   "cared": "care is a song before you are born.",
-  "fact": "The chicks sing it back when they beg for food.",
+  "fact": "When they hatch, fairywren chicks sing the password back to beg for food.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/fairy-wrens-teach-secret-passwords-to-their-unborn-chicks-to-tell-them-apart-from-cuckoo-impostors",
   "who": "Diane Colombelli-Négrel",
-  "did": "recorded 15 nests around the clock.",
+  "did": "recorded 15 fairywren nests around the clock.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/fairy-wrens-teach-secret-passwords-to-their-unborn-chicks-to-tell-them-apart-from-cuckoo-impostors"
  },
  {
   "id": "dungbeetle",
   "name": "the dung beetle",
-  "ask": "it is lost without the stars. tap when they come out.",
+  "ask": "the dung beetle is lost without the stars. tap when the stars come out.",
   "wait": "too dark. wait for the stars.",
   "steps": [
    "rolling.",
@@ -2422,18 +2683,18 @@ const ODD=[
    "home, by starlight."
   ],
   "cared": "care is looking up to find the way.",
-  "fact": "Dung beetles steer by the Milky Way.",
+  "fact": "Dung beetles use the Milky Way to roll their dung in a straight line.",
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/dung-beetles-steer-milky-way",
   "who": "Marie Dacke",
-  "did": "put beetles in a planetarium.",
+  "did": "put dung beetles in a planetarium.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/dung-beetles-steer-milky-way"
  },
  {
   "id": "buryingbeetle",
   "name": "the burying beetle",
-  "ask": "these babies live in a dead mouse. tap when they beg.",
+  "ask": "baby burying beetles live in a dead mouse. tap when the babies beg.",
   "wait": "they are not begging yet.",
   "steps": [
    "one is fed.",
@@ -2441,18 +2702,18 @@ const ODD=[
    "all three are fed."
   ],
   "cared": "care can happen anywhere.",
-  "fact": "Mother and father both feed them.",
+  "fact": "Burying beetle mothers and fathers both feed their babies.",
   "src": "University of Cambridge",
   "url": "https://www.cam.ac.uk/research/news/burying-beetles-could-being-a-good-father-send-you-to-an-early-grave",
   "who": "Rebecca Kilner",
-  "did": "studies these beetle families.",
+  "did": "studies burying beetle families.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/burying-beetles-could-being-a-good-father-send-you-to-an-early-grave"
  },
  {
   "id": "poisonfrog",
   "name": "the poison frog",
-  "ask": "her tadpole lives in a leaf. tap when it wiggles.",
+  "ask": "this frog’s tadpole lives in a leaf. tap when the tadpole wiggles.",
   "wait": "it is not wiggling yet.",
   "steps": [
    "one egg to eat.",
@@ -2460,18 +2721,18 @@ const ODD=[
    "the tadpole is growing."
   ],
   "cared": "care is answering when someone asks.",
-  "fact": "She feeds it eggs that will never hatch.",
+  "fact": "A mother poison frog feeds her tadpole eggs that will never hatch.",
   "src": "Stanford",
   "url": "https://news.stanford.edu/stories/2019/11/motherly-poison-frogs-shed-light-maternal-brain",
   "who": "Lauren O’Connell",
-  "did": "leads the lab that studies these mothers’ brains.",
+  "did": "leads the lab that studies the brains of poison frog mothers.",
   "whoSrc": "Stanford",
   "whoUrl": "https://news.stanford.edu/stories/2019/11/motherly-poison-frogs-shed-light-maternal-brain"
  },
  {
   "id": "cockroach",
   "name": "the cockroach",
-  "ask": "she is pregnant, and she makes milk. tap when it comes.",
+  "ask": "this cockroach is pregnant, and she makes milk. tap when the milk comes.",
   "wait": "the milk is not ready.",
   "steps": [
    "the babies drink.",
@@ -2479,18 +2740,18 @@ const ODD=[
    "ready to be born."
   ],
   "cared": "care is where you least expect it.",
-  "fact": "Her babies drink it before they are born.",
+  "fact": "This cockroach’s babies drink her milk before they are born.",
   "src": "Entomological Society of America",
   "url": "https://entsoc.org/fellows/stay",
   "who": "Barbara Stay",
-  "did": "worked out how, with her team.",
+  "did": "worked out how cockroaches make milk, with her team.",
   "whoSrc": "Entomological Society of America",
   "whoUrl": "https://entsoc.org/fellows/stay"
  },
  {
   "id": "starmole",
   "name": "the star-nosed mole",
-  "ask": "it finds its way by touch. tap when the star wiggles.",
+  "ask": "this mole finds its way by touch. tap when its star-shaped nose wiggles.",
   "wait": "it is feeling around.",
   "steps": [
    "a worm!",
@@ -2498,18 +2759,18 @@ const ODD=[
    "dinner for the mole."
   ],
   "cared": "care is paying close attention.",
-  "fact": "Its star has over 100,000 nerve fibers, in a patch about as wide as a fingertip.",
+  "fact": "The mole’s star-shaped nose has over 100,000 nerve fibers, in a patch about as wide as a fingertip.",
   "src": "Phys.org",
   "url": "https://phys.org/news/2013-01-nose-star-nosed-mole-reveals-mammals.html",
   "who": "Diana Bautista",
-  "did": "led the study of how the star feels touch.",
+  "did": "led the study of how the star-shaped nose feels touch.",
   "whoSrc": "Phys.org",
   "whoUrl": "https://phys.org/news/2013-01-nose-star-nosed-mole-reveals-mammals.html"
  },
  {
   "id": "saiga",
   "name": "the saiga antelope",
-  "ask": "the dust is blowing. lead the herd through. tap when the wind picks up.",
+  "ask": "dust is blowing. lead the saiga herd through. tap when the wind picks up.",
   "wait": "wait for the wind.",
   "steps": [
    "the nose keeps the dust out.",
@@ -2517,7 +2778,7 @@ const ODD=[
    "two calves. the herd is together."
   ],
   "cared": "care is making it easier to breathe.",
-  "fact": "Its big, soft nose filters out the dust of the dry plains.",
+  "fact": "A saiga’s big, soft nose filters out the dust of the dry plains.",
   "src": "National Wildlife",
   "url": "https://www.nwf.org/Magazines/National-Wildlife/2004/Saga-of-the-Saiga",
   "who": "E.J. Milner-Gulland",
@@ -2528,7 +2789,7 @@ const ODD=[
  {
   "id": "proboscis",
   "name": "the proboscis monkey",
-  "ask": "he is calling through his big nose. tap when he honks.",
+  "ask": "this monkey is calling through his big nose. tap when he honks.",
   "wait": "he is taking a breath.",
   "steps": [
    "someone heard him.",
@@ -2536,18 +2797,18 @@ const ODD=[
    "everyone is here."
   ],
   "cared": "care is letting others know where you are.",
-  "fact": "His big nose helps make his calls louder and deeper.",
+  "fact": "A male proboscis monkey’s big nose helps make his calls louder and deeper.",
   "src": "Australian National University",
   "url": "https://reporter.anu.edu.au/all-stories/bigger-is-better-male-proboscis-monkeys-enhanced-noses-evolved-to-attract-mates",
   "who": "Katharine Balolia",
-  "did": "led the study, using 3D scans of museum skulls.",
+  "did": "led this study, using 3D scans of monkey skulls in museums.",
   "whoSrc": "Australian National University",
   "whoUrl": "https://reporter.anu.edu.au/all-stories/bigger-is-better-male-proboscis-monkeys-enhanced-noses-evolved-to-attract-mates"
  },
  {
   "id": "tarsier",
   "name": "the Philippine tarsier",
-  "ask": "its eyes cannot move, so its whole head turns. tap when the leaf shakes.",
+  "ask": "a tarsier’s eyes cannot move, so its whole head turns. tap when the leaf shakes.",
   "wait": "nothing is moving yet.",
   "steps": [
    "it looks right.",
@@ -2566,7 +2827,7 @@ const ODD=[
  {
   "id": "hairyfrog",
   "name": "the hairy frog",
-  "ask": "he is guarding the eggs under water. tap when his hairs wave.",
+  "ask": "this father frog is guarding his eggs under water. tap when his hairs wave.",
   "wait": "the water is still.",
   "steps": [
    "more air.",
@@ -2574,18 +2835,18 @@ const ODD=[
    "the eggs are safe."
   ],
   "cared": "care is staying, even when it is hard to breathe.",
-  "fact": "His hairs are skin. They probably help him breathe while he guards the eggs.",
+  "fact": "A hairy frog’s hairs are made of skin. They probably help him breathe while he guards the eggs.",
   "src": "EDGE of Existence",
   "url": "https://www.edgeofexistence.org/blog/x-frogs/",
   "who": "Monique Hölting",
-  "did": "helped record the first ones in Angola.",
+  "did": "helped record the first hairy frogs found in Angola.",
   "whoSrc": "Zootaxa, 2014",
   "whoUrl": "https://www.mapress.com/zootaxa/2014/f/z03779p300f.pdf"
  },
  {
   "id": "glassfrog",
   "name": "the glass frog",
-  "ask": "the eggs are drying out. help him keep them wet. tap when the drops fall.",
+  "ask": "the glass frog’s eggs are drying out. help him wet them. tap when the drops fall.",
   "wait": "no drops yet.",
   "steps": [
    "a little wetter.",
@@ -2593,18 +2854,18 @@ const ODD=[
    "the eggs are ready."
   ],
   "cared": "care is showing up every night.",
-  "fact": "The fathers guard the eggs and keep them wet for weeks.",
+  "fact": "Glass frog fathers guard their eggs and keep them wet for weeks.",
   "src": "Valencia-Aguilar and others, 2021",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809452",
   "who": "Anyelet Valencia-Aguilar",
-  "did": "found that some fathers care for other eggs too.",
+  "did": "found that some glass frog fathers care for other frogs’ eggs too.",
   "whoSrc": "the study",
   "whoUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809452"
  },
  {
   "id": "molerat",
   "name": "the naked mole-rat",
-  "ask": "the pup is new here. teach it the colony’s chirp. tap when the big one chirps.",
+  "ask": "this mole-rat pup is new. teach it the group’s chirp. tap when the big one chirps.",
   "wait": "listen first.",
   "steps": [
    "it tries a chirp.",
@@ -2612,18 +2873,18 @@ const ODD=[
    "now it sounds like family."
   ],
   "cared": "care is learning each other’s language.",
-  "fact": "Each colony has its own dialect. Pups learn it.",
+  "fact": "Each mole-rat colony has its own way of chirping. The pups learn it.",
   "src": "NPR",
   "url": "https://www.npr.org/sections/health-shots/2021/01/28/960497406/friend-or-foe-naked-mole-rats-can-tell-by-a-unique-squeak",
   "who": "Alison Barker",
-  "did": "recorded their chirps in Berlin.",
+  "did": "recorded mole-rat chirps in Berlin.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/sections/health-shots/2021/01/28/960497406/friend-or-foe-naked-mole-rats-can-tell-by-a-unique-squeak"
  },
  {
   "id": "yeticrab",
   "name": "the yeti crab",
-  "ask": "she grows food on her own hair. tap when the warm water rises.",
+  "ask": "the yeti crab grows food on her own hair. tap when the warm water rises.",
   "wait": "wait for the warm water.",
   "steps": [
    "the garden grows.",
@@ -2631,18 +2892,18 @@ const ODD=[
    "she carries her eggs to cooler water."
   ],
   "cared": "care is knowing when to move.",
-  "fact": "It eats bacteria that grow on its hairy chest.",
+  "fact": "Yeti crabs eat bacteria that grow on their hairy chests.",
   "src": "University of Southampton",
   "url": "https://www.southampton.ac.uk/news/2015/03/hoff-crabs.page",
   "who": "Leigh Marsh",
-  "did": "led the study of these crabs in Antarctica.",
+  "did": "led the study of yeti crabs in Antarctica.",
   "whoSrc": "University of Southampton",
   "whoUrl": "https://www.southampton.ac.uk/news/2015/03/hoff-crabs.page"
  },
  {
   "id": "algaeoctopus",
   "name": "the algae octopus",
-  "ask": "it is pretending to be algae. help it tiptoe away. tap when the fish looks away.",
+  "ask": "this octopus is pretending to be algae. help it tiptoe away. tap when the fish looks away.",
   "wait": "the fish is looking.",
   "steps": [
    "tiptoe.",
@@ -2650,18 +2911,18 @@ const ODD=[
    "safe."
   ],
   "cared": "care is a quiet way out.",
-  "fact": "It can walk on two arms and still look like algae.",
+  "fact": "This octopus can walk on two arms and still look like algae.",
   "src": "UC Berkeley",
   "url": "https://newsarchive.berkeley.edu/news/media/releases/2005/03/24_octopus.shtml",
   "who": "Christine Huffard",
-  "did": "filmed them doing it as a graduate student.",
+  "did": "filmed octopuses walking like this as a graduate student.",
   "whoSrc": "UC Berkeley",
   "whoUrl": "https://newsarchive.berkeley.edu/news/media/releases/2005/03/24_octopus.shtml"
  },
  {
   "id": "slimemold",
   "name": "the slime mold",
-  "ask": "one blob knows the salt is safe. help it tell the other. tap when it reaches out.",
+  "ask": "one slime mold knows the salt is safe. help it tell the other. tap when it reaches out.",
   "wait": "it is thinking, without a brain.",
   "steps": [
    "they join.",
@@ -2669,7 +2930,7 @@ const ODD=[
    "across the salt, to the food."
   ],
   "cared": "care is passing on what you know.",
-  "fact": "It has no brain, but it can pass on what it learned by joining with another.",
+  "fact": "A slime mold has no brain. It can pass on what it learned by joining with another slime mold.",
   "src": "CNRS",
   "url": "https://www.cnrs.fr/en/press/blob-can-learn-and-teach",
   "who": "Audrey Dussutour",
@@ -2680,7 +2941,7 @@ const ODD=[
  {
   "id": "fungus",
   "name": "the root fungus",
-  "ask": "one side has plenty. one side has little. tap when the threads glow.",
+  "ask": "this fungus joins two plants. one has plenty, one has little. tap when the threads glow.",
   "wait": "the threads are resting.",
   "steps": [
    "some moves over.",
@@ -2688,18 +2949,18 @@ const ODD=[
    "the small plant grows."
   ],
   "cared": "care is sharing what you have.",
-  "fact": "This fungus moves phosphorus from rich patches to poor ones, and trades it with plants.",
+  "fact": "This fungus moves phosphorus, a plant food, from rich patches to poor ones, and trades it with plants.",
   "src": "Current Biology, 2019",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331/",
   "who": "Toby Kiers",
-  "did": "was the lead contact for the study, in Amsterdam.",
+  "did": "was the lead contact for this study, in Amsterdam.",
   "whoSrc": "Current Biology, 2019",
   "whoUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331/"
  },
  {
   "id": "jumpspider",
   "name": "the jumping spider",
-  "ask": "it is asleep. watch over it. tap when its legs twitch.",
+  "ask": "the jumping spider is asleep. watch over it. tap when its legs twitch.",
   "wait": "shh. it is sleeping.",
   "steps": [
    "a dream?",
@@ -2707,18 +2968,18 @@ const ODD=[
    "sweet dreams."
   ],
   "cared": "care is watching over someone’s sleep.",
-  "fact": "Asleep, its eyes move and its legs twitch. It may be dreaming.",
+  "fact": "When a jumping spider sleeps, its eyes move and its legs twitch. It may be dreaming.",
   "src": "NPR",
   "url": "https://www.npr.org/2022/08/23/1118495210/jumping-spiders-rem-sleep-dreams",
   "who": "Daniela Rößler",
-  "did": "led the team that filmed them all night.",
+  "did": "led the team that filmed sleeping spiders all night.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2022/08/23/1118495210/jumping-spiders-rem-sleep-dreams"
  },
  {
   "id": "tardigrade",
   "name": "the tardigrade",
-  "ask": "it dried up to survive. bring it water. tap when a drop falls.",
+  "ask": "this tiny tardigrade dried up to survive. bring it water. tap when a drop falls.",
   "wait": "no drop yet.",
   "steps": [
    "it swells a little.",
@@ -2726,18 +2987,18 @@ const ODD=[
    "it swims."
   ],
   "cared": "care is water, when it is needed.",
-  "fact": "It can lose 97 percent of its water, then swim again 30 minutes after getting wet.",
+  "fact": "A tardigrade can lose 97 percent of its water, then swim again 30 minutes after getting wet.",
   "src": "Science News Explores",
   "url": "https://www.snexplores.org/article/why-tardigrades-tough-space-dehydration",
   "who": "Lorena Rebecchi",
-  "did": "showed that drying out breaks some of its DNA.",
+  "did": "showed that drying out breaks some of a tardigrade’s DNA.",
   "whoSrc": "Science News Explores",
   "whoUrl": "https://www.snexplores.org/article/why-tardigrades-tough-space-dehydration"
  },
  {
   "id": "axolotl",
   "name": "the axolotl",
-  "ask": "it lost a leg. stay while it grows back. tap when its gills wave.",
+  "ask": "the axolotl lost a leg. stay while the leg grows back. tap when its gills wave.",
   "wait": "give it time.",
   "steps": [
    "a small bump.",
@@ -2749,14 +3010,14 @@ const ODD=[
   "src": "IMBA, Vienna",
   "url": "https://www.oeaw.ac.at/imba/research-highlights/news/hand2-positional-code-that-allows-axolotls-to-regrow-limbs-found",
   "who": "Elly Tanaka",
-  "did": "leads the lab that found how the leg knows what to grow.",
+  "did": "leads the lab that found how an axolotl’s new leg knows what to grow.",
   "whoSrc": "IMBA, Vienna",
   "whoUrl": "https://www.oeaw.ac.at/imba/research-highlights/news/hand2-positional-code-that-allows-axolotls-to-regrow-limbs-found"
  },
  {
   "id": "jellyfish",
   "name": "the immortal jellyfish",
-  "ask": "it is hurt. help it start over. tap when it pulses.",
+  "ask": "this jellyfish is hurt. help it start over. tap when it pulses.",
   "wait": "it is resting.",
   "steps": [
    "it folds up.",
@@ -2764,18 +3025,18 @@ const ODD=[
    "young again."
   ],
   "cared": "care is a second chance.",
-  "fact": "When it is hurt or old, it can turn young again.",
+  "fact": "When this jellyfish is hurt or old, it can turn young again.",
   "src": "Texas A&M University",
   "url": "https://stories.tamu.edu/news/2026/02/19/a-tiny-jellyfish-may-be-hiding-the-blueprint-for-eternal-life/",
   "who": "Maria Pia Miglietta",
-  "did": "is one of the few who can find it in the wild.",
+  "did": "is one of the few people who can find this jellyfish in the wild.",
   "whoSrc": "Texas A&M University",
   "whoUrl": "https://stories.tamu.edu/news/2026/02/19/a-tiny-jellyfish-may-be-hiding-the-blueprint-for-eternal-life/"
  },
  {
   "id": "cuttlefish",
   "name": "the cuttlefish",
-  "ask": "there is a snack now. a better one is coming. tap when the shrimp swims in.",
+  "ask": "the cuttlefish can eat now, or wait for better food. tap when the shrimp swims in.",
   "wait": "wait for it.",
   "steps": [
    "good things take time.",
@@ -2787,14 +3048,14 @@ const ODD=[
   "src": "NPR",
   "url": "https://www.npr.org/2021/03/07/974465853/why-cuttlefish-are-smarter-than-we-thought",
   "who": "Alexandra Schnell",
-  "did": "led the study that tested their patience.",
+  "did": "led the study that tested how long cuttlefish can wait.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/cuttlefish-show-their-intelligence-by-snubbing-sub-standard-snacks"
  },
  {
   "id": "primrose",
   "name": "the evening primrose",
-  "ask": "the flower is listening. tap when the bee buzzes.",
+  "ask": "this flower is listening for a bee. tap when the bee buzzes.",
   "wait": "no buzz yet.",
   "steps": [
    "it heard that.",
@@ -2802,18 +3063,18 @@ const ODD=[
    "dinner for the bee."
   ],
   "cared": "care is getting ready for a guest.",
-  "fact": "It senses a buzz and makes sweeter nectar within three minutes.",
+  "fact": "When an evening primrose senses a bee’s buzz, it makes sweeter nectar within three minutes.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/flowers-can-hear-bees-and-make-their-nectar-sweeter",
   "who": "Lilach Hadany",
-  "did": "played bee sounds to flowers.",
+  "did": "played bee sounds to evening primroses.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/flowers-can-hear-bees-and-make-their-nectar-sweeter"
  },
  {
   "id": "dodder",
   "name": "the dodder vine",
-  "ask": "this vine cannot live alone. it finds a plant by smell. tap when the scent drifts by.",
+  "ask": "the dodder vine cannot live alone. it finds a plant by smell. tap when the scent drifts by.",
   "wait": "sniff again.",
   "steps": [
    "it leans.",
@@ -2825,14 +3086,14 @@ const ODD=[
   "src": "NPR",
   "url": "https://www.npr.org/2006/09/28/6160709/devious-dodder-vine-sniffs-out-its-victims",
   "who": "Consuelo De Moraes",
-  "did": "was on the Penn State team that found out.",
+  "did": "was on the Penn State team that found out how dodder finds a plant.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2006/09/28/6160709/devious-dodder-vine-sniffs-out-its-victims"
  },
  {
   "id": "albatross",
   "name": "the Laysan albatross",
-  "ask": "two mothers, one egg. tap when they bow.",
+  "ask": "two albatross mothers share one egg. tap when they bow.",
   "wait": "they are looking at each other.",
   "steps": [
    "they take turns.",
@@ -2840,18 +3101,18 @@ const ODD=[
    "a chick."
   ],
   "cared": "family is whoever stays.",
-  "fact": "On Oahu, 31 percent of the pairs were two females.",
+  "fact": "On the island of Oahu, 31 percent of the albatross pairs were two females.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/same-sex-mothers-letting-albatrosses-be-albatrosses",
   "who": "Lindsay Young",
-  "did": "studied these birds for ten years.",
+  "did": "studied these albatrosses for ten years.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/same-sex-mothers-letting-albatrosses-be-albatrosses"
  },
  {
   "id": "honeyguide",
   "name": "the honeyguide",
-  "ask": "this bird knows where the honey is. follow it. tap when it calls.",
+  "ask": "the honeyguide knows where the honey is. follow the bird. tap when it calls.",
   "wait": "wait for the call.",
   "steps": [
    "this way.",
@@ -2859,18 +3120,18 @@ const ODD=[
    "honey for you, wax for the bird."
   ],
   "cared": "care is helping each other find it.",
-  "fact": "It leads people to bees’ nests. They take the honey, and the bird eats the wax.",
+  "fact": "Honeyguides lead people to bees’ nests. The people take the honey, and the bird eats the wax.",
   "src": "University of Cambridge",
   "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax",
   "who": "Claire Spottiswoode",
-  "did": "tested the call honey hunters use in Mozambique.",
+  "did": "tested the call that honey hunters in Mozambique use to talk to the bird.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"
  },
  {
   "id": "bobtailsquid",
   "name": "the bobtail squid",
-  "ask": "its shadow gives it away. tap when its bacteria glow.",
+  "ask": "the squid’s shadow gives it away. tap when the bacteria inside it glow.",
   "wait": "too dark.",
   "steps": [
    "a little light.",
@@ -2878,18 +3139,18 @@ const ODD=[
    "no shadow at all."
   ],
   "cared": "care is good company.",
-  "fact": "Glowing bacteria live inside it. Their light may hide its shadow in the moonlight.",
+  "fact": "Glowing bacteria live inside the bobtail squid. Their light may hide the squid’s shadow in the moonlight.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/the-squid-whisperer",
   "who": "Margaret McFall-Ngai",
-  "did": "studies the squid and its bacteria.",
+  "did": "studies the bobtail squid and its bacteria.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/the-squid-whisperer"
  },
  {
   "id": "barnowl",
   "name": "the barn owl",
-  "ask": "the oldest has food. the youngest is hungry. tap when the youngest calls.",
+  "ask": "the oldest owlet has food. the youngest is hungry. tap when the youngest calls.",
   "wait": "it is not calling yet.",
   "steps": [
    "here.",
@@ -2897,18 +3158,18 @@ const ODD=[
    "full."
   ],
   "cared": "care is sharing with the smallest.",
-  "fact": "Older owlets may give food to younger ones, often the ones who groom them.",
+  "fact": "Older barn owl chicks may give food to younger ones, often the ones who groom them.",
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/barn-owlets-share-food-younger-siblings-exchange-grooming",
   "who": "Pauline Ducouret",
-  "did": "led the study, in Switzerland.",
+  "did": "led the study of how owlets share, in Switzerland.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/barn-owlets-share-food-younger-siblings-exchange-grooming"
  },
  {
   "id": "elephantseal",
   "name": "the elephant seal",
-  "ask": "it sleeps while it sinks. watch over it. tap when it breathes out.",
+  "ask": "the elephant seal sleeps while it sinks. watch over it. tap when it breathes out.",
   "wait": "it is drifting.",
   "steps": [
    "deeper.",
@@ -2916,18 +3177,18 @@ const ODD=[
    "a good nap."
   ],
   "cared": "care is letting someone rest.",
-  "fact": "At sea it sleeps about two hours a day, in short naps as it drifts down.",
+  "fact": "At sea, an elephant seal sleeps about two hours a day, in short naps as it drifts down.",
   "src": "UC San Diego",
   "url": "https://today.ucsd.edu/story/elephant-seals-drift-off-to-sleep-while-diving-far-below-the-ocean-surface",
   "who": "Jessica Kendall-Bar",
-  "did": "led the study, as a graduate student.",
+  "did": "led the study of how elephant seals sleep, as a graduate student.",
   "whoSrc": "UC San Diego",
   "whoUrl": "https://today.ucsd.edu/story/elephant-seals-drift-off-to-sleep-while-diving-far-below-the-ocean-surface"
  },
  {
   "id": "anole",
   "name": "the water anole",
-  "ask": "it is hiding under water. tap when its bubble grows.",
+  "ask": "this lizard is hiding under water. tap when its air bubble grows.",
   "wait": "wait for the bubble.",
   "steps": [
    "one breath.",
@@ -2935,18 +3196,18 @@ const ODD=[
    "safe to come up."
   ],
   "cared": "care is saving some air.",
-  "fact": "This lizard breathes from a bubble on its nose. It can stay under for about 20 minutes.",
+  "fact": "The water anole breathes from a bubble on its nose. It can stay under water for about 20 minutes.",
   "src": "Binghamton University",
   "url": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators",
   "who": "Lindsey Swierk",
-  "did": "studies how the bubble helps it.",
+  "did": "studies how the bubble helps the water anole.",
   "whoSrc": "Binghamton University",
   "whoUrl": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators"
  },
  {
   "id": "echidna",
   "name": "the echidna",
-  "ask": "it is hot out. help it cool down. tap when it blows a bubble.",
+  "ask": "the echidna is hot. help it cool down. tap when it blows a bubble.",
   "wait": "no bubble yet.",
   "steps": [
    "pop.",
@@ -2954,18 +3215,18 @@ const ODD=[
    "much better."
   ],
   "cared": "care is keeping cool.",
-  "fact": "It blows bubbles from its nose. They burst, wet the tip and cool its blood.",
+  "fact": "An echidna blows bubbles from its nose. The bubbles burst, wet the tip of the nose and cool the blood.",
   "src": "Curtin University",
   "url": "https://www.curtin.edu.au/news/media-release/study-finds-blowing-bubbles-among-echidnas-tricks-to-beat-the-heat/",
   "who": "Christine Cooper",
-  "did": "led the study, in Australia.",
+  "did": "led the study of how echidnas stay cool, in Australia.",
   "whoSrc": "Curtin University",
   "whoUrl": "https://www.curtin.edu.au/news/media-release/study-finds-blowing-bubbles-among-echidnas-tricks-to-beat-the-heat/"
  },
  {
   "id": "hummingbird",
   "name": "the hummingbird",
-  "ask": "it is a cold night. help it save energy. tap when its heart beats.",
+  "ask": "it is a cold night. help the hummingbird save energy. tap when its heart beats.",
   "wait": "quiet. it is slowing down.",
   "steps": [
    "cooler.",
@@ -2977,14 +3238,14 @@ const ODD=[
   "src": "Cornell University",
   "url": "https://cals.cornell.edu/news/2022/02/hummingbirds-exert-fine-control-over-body-heat",
   "who": "Anusha Shankar",
-  "did": "led the study.",
+  "did": "led the study of how hummingbirds save energy at night.",
   "whoSrc": "Cornell University",
   "whoUrl": "https://cals.cornell.edu/news/2022/02/hummingbirds-exert-fine-control-over-body-heat"
  },
  {
   "id": "bowerbird",
   "name": "the satin bowerbird",
-  "ask": "his dance can scare her. tap when she crouches.",
+  "ask": "the male bowerbird’s dance can scare the female. tap when she crouches.",
   "wait": "too fast. she is startled.",
   "steps": [
    "he slows down.",
@@ -2992,18 +3253,18 @@ const ODD=[
    "she stays."
   ],
   "cared": "care is noticing when it is too much.",
-  "fact": "The best dancers tone it down when she looks uneasy.",
+  "fact": "The best bowerbird dancers calm down when the female looks uneasy.",
   "src": "University of Maryland",
   "url": "https://me.umd.edu/news/story/robotic-female-lures-male-bowerbirds-into-experiment",
   "who": "Gail Patricelli",
-  "did": "tested it with a robot female.",
+  "did": "tested this with a robot female bowerbird.",
   "whoSrc": "University of Maryland",
   "whoUrl": "https://me.umd.edu/news/story/robotic-female-lures-male-bowerbirds-into-experiment"
  },
  {
   "id": "goose",
   "name": "the bar-headed goose",
-  "ask": "the mountains are high. help the flock over. tap when the wind lifts.",
+  "ask": "the mountains are high. help the geese fly over. tap when the wind lifts.",
   "wait": "wait for the wind.",
   "steps": [
    "up.",
@@ -3015,14 +3276,14 @@ const ODD=[
   "src": "University of Exeter",
   "url": "https://news-archive.exeter.ac.uk/2015/january/title_430059_en.html",
   "who": "Lucy Hawkes",
-  "did": "tracked the geese on their way.",
+  "did": "tracked the geese as they crossed the mountains.",
   "whoSrc": "University of Exeter",
   "whoUrl": "https://news-archive.exeter.ac.uk/2015/january/title_430059_en.html"
  },
  {
   "id": "sponge",
   "name": "the sea sponge",
-  "ask": "it is full of dirt. help it sneeze. tap when it puffs up.",
+  "ask": "the sea sponge is full of dirt. help it sneeze. tap when it puffs up.",
   "wait": "it is slow. give it a minute.",
   "steps": [
    "achoo.",
@@ -3034,14 +3295,14 @@ const ODD=[
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/sea-sponge-snot-rocket-mucus-pore",
   "who": "Sally Leys",
-  "did": "was on the team that studied it.",
+  "did": "was on the team that studied how sponges sneeze.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/sea-sponge-snot-rocket-mucus-pore"
  },
  {
   "id": "mimosa",
   "name": "the mimosa",
-  "ask": "it closes when it is scared. show it that you are safe. tap when the pot lifts.",
+  "ask": "the mimosa plant closes when it is scared. show it that you are safe. tap when the pot lifts.",
   "wait": "wait for the pot.",
   "steps": [
    "it closes up.",
@@ -3049,11 +3310,11 @@ const ODD=[
    "it trusts you."
   ],
   "cared": "care is earning trust.",
-  "fact": "Dropped gently again and again, this plant learned to stop closing its leaves.",
+  "fact": "Dropped gently again and again, a mimosa plant learned to stop closing its leaves.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/can-a-plant-remember-this-one-seems-to-heres-the-evidence",
   "who": "Monica Gagliano",
-  "did": "dropped the plants to see if they could learn.",
+  "did": "dropped mimosa plants to see if they could learn.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/can-a-plant-remember-this-one-seems-to-heres-the-evidence"
  }
@@ -3525,7 +3786,7 @@ function openness(s){ const p=phase(s)-(PERIOD-READY); return p<0?Math.max(0,1-p
 function loop(){ raf=requestAnimationFrame(loop); const s=secs(); q+=(n-q)*0.06; if(Math.abs(n-q)<0.004) q=n;
   svg.innerHTML=ART[A.id](q, n<3?openness(s):0, s); stage.classList.toggle('ready',n<3&&ready(s)); }
 function open(a,cb){ A=a; n=0; q=0; early=0; onClose=cb||null; t0=performance.now();
-  $('oddTag').textContent=A.name+' · still here in 2026'; $('oddAsk').textContent=A.ask; stage.setAttribute('aria-label',A.ask); stage.disabled=false;
+  $('oddTag').innerHTML='<b>'+A.name+'</b><small>still here in 2026</small>'; $('oddAsk').textContent=A.ask; stage.setAttribute('aria-label',A.ask); stage.disabled=false;
   msg.textContent='wait for the gold ring, then tap.'; dots.forEach(d=>d.classList.remove('on')); $('oddEnd').classList.remove('on'); box.classList.remove('fin');
   box.classList.add('on'); box.scrollTop=0; cancelAnimationFrame(raf); loop(); setTimeout(()=>stage.focus({preventScroll:true}),50); }
 function close(){ cancelAnimationFrame(raf); box.classList.remove('on'); if(onClose) onClose(); }
@@ -3562,7 +3823,7 @@ window.STRANGE_CARE={list:ODD,open,mine};
   <div class="wantTag">before you go</div>
   <h2 id="wantQ"></h2>
   <div class="wantRow" id="wantRow"></div>
-  <div id="wantMore"><label for="wantText" id="wantAsk"></label><textarea id="wantText" rows="3" maxlength="280"></textarea><small>if you want to. no names.</small><button class="bgBtn" id="wantSend">send it</button></div>
+  <div id="wantMore"><label for="wantText" id="wantAsk"></label><textarea id="wantText" rows="3" maxlength="280"></textarea><small>answer only if you want to. no names, please.</small><button class="bgBtn" id="wantSend">send it</button></div>
 </div></div>
 <script>
 /* THE CARE QUESTION: the last thing in every game, after the drawing is sent. The same question every time,
@@ -3626,7 +3887,7 @@ if(again) again.addEventListener('click',()=>{ asked=false; });
     <svg id="alFly" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
   <h2 id="alLine"><span></span><span></span></h2>
   <div id="alMany"></div>
-  <div id="alBtns"><a href="botgames-collage.html" target="_blank" rel="noopener">see it on the wall</a><button class="bgBtn" id="alGo" type="button">go on</button></div>
+  <div id="alBtns"><a href="botgames-collage.html" target="_blank" rel="noopener">see your drawing on the wall</a><button class="bgBtn" id="alGo" type="button">go on</button></div>
 </div></div>
 <script>
 /* THE DRAWING COMES ALIVE: the last moment of every game, after the care question.
@@ -3728,22 +3989,22 @@ if(again) again.addEventListener('click',()=>{ box.classList.remove('on'); cance
    Every time it thinks it has understood, it optimizes play by mistake, and play stops. A person's hand starts it again.
    All of the bot's words are in PLAY_LINES. {toy} is the toy's name. */
 const PLAY_TOYS=[
-{id:'kitten',name:'the kitten',who:'Mary M. Buckler',title:'Toy Effigy',year:1913,num:'US1064051',what:'a kitten made of two hollow rubber balls',bounce:.86,
- art:`<path d="M108 128 Q150 132 154 100" fill="none" stroke-width="10"/><circle cx="78" cy="104" r="46" fill="#f3a9c4"/><path d="M52 34 L50 6 L74 20 M104 34 L108 6 L84 20" fill="#f3a9c4"/><circle cx="78" cy="44" r="32" fill="#f3a9c4"/><circle cx="67" cy="42" r="3.6" fill="#0d2606"/><circle cx="90" cy="42" r="3.6" fill="#0d2606"/><path d="M72 55 Q78 61 84 55 M50 48 H34 M51 54 L36 60 M106 48 H122 M105 54 L120 60" fill="none" stroke-width="3"/><path d="M78 78 L58 68 V88Z M78 78 L98 68 V88Z" fill="#c93f74"/>`},
-{id:'clown',name:'the clown',who:'Bessie M. Weatherly',title:'Doll',year:1921,num:'US1388677',what:'a clown whose hands and feet hang loose, so it dances when you shake it',bounce:.6,
- art:`<g class="limb" style="transform-origin:62px 112px"><path d="M62 108 V140" fill="none" stroke-width="5"/><ellipse cx="58" cy="146" rx="13" ry="8" fill="#c05839"/></g><g class="limb b" style="transform-origin:98px 112px"><path d="M98 108 V140" fill="none" stroke-width="5"/><ellipse cx="102" cy="146" rx="13" ry="8" fill="#c05839"/></g><g class="limb" style="transform-origin:52px 78px"><path d="M54 78 L26 96" fill="none" stroke-width="5"/><circle cx="21" cy="99" r="8" fill="#fff8f3"/></g><g class="limb b" style="transform-origin:108px 78px"><path d="M106 78 L134 96" fill="none" stroke-width="5"/><circle cx="139" cy="99" r="8" fill="#fff8f3"/></g><path d="M54 70 H106 L114 116 H46Z" fill="#e8a317"/><circle cx="80" cy="84" r="7" fill="#fff8f3"/><circle cx="80" cy="103" r="7" fill="#fff8f3"/><path d="M64 26 L82 2 L96 26Z" fill="#c93f74"/><circle cx="80" cy="44" r="24" fill="#fff8f3"/><circle cx="71" cy="41" r="4" fill="#0d2606"/><circle cx="90" cy="41" r="4" fill="#0d2606"/><path d="M69 53 Q80 63 91 53" fill="none" stroke-width="3"/>`},
-{id:'seesaw',name:'the board',who:'Ida L. M. Shackle',title:'Amusement Apparatus',year:1922,num:'US1406765',what:'one board that is a teeter-totter, a merry-go-round or a slide',bounce:.5,
- art:`<path d="M80 92 V136 M50 146 L80 130 L110 146" fill="none" stroke-width="9"/><g class="limb see" style="transform-origin:80px 88px"><path d="M4 76 H156 V90 H4Z" fill="#67a554"/><circle cx="24" cy="48" r="13" fill="#f3a9c4"/><path d="M16 60 H32 V76 H16Z" fill="#c93f74"/><circle cx="136" cy="48" r="13" fill="#e8a317"/><path d="M128 60 H144 V76 H128Z" fill="#2f5aa8"/></g><circle cx="80" cy="92" r="8" fill="#e8a317"/>`},
-{id:'chairdoll',name:'the paper doll',who:'Anna F. Fisher',title:'Toy',year:1921,num:'US1369093',what:'a cardboard doll whose own arms hold her in her chair',bounce:.42,
- art:`<path d="M40 40 Q40 18 80 18 Q120 18 120 40 V140 H40Z" fill="#8fb0e0"/><path d="M58 70 H102 L106 104 H54Z" fill="#f3a9c4"/><path d="M34 88 H52 V144 H34Z M108 88 H126 V144 H108Z" fill="#5a83c4"/><path d="M52 104 H108 V122 H52Z" fill="#c93f74"/><g class="limb" style="transform-origin:70px 122px"><path d="M70 122 V150 h-9" fill="none" stroke-width="6"/></g><g class="limb b" style="transform-origin:90px 122px"><path d="M90 122 V150 h9" fill="none" stroke-width="6"/></g><path d="M58 74 Q38 84 42 104 M102 74 Q122 84 118 104" fill="none" stroke-width="6"/><circle cx="80" cy="48" r="20" fill="#fff8f3"/><path d="M60 46 Q62 24 80 26 Q98 24 100 46 Q90 34 80 36 Q70 34 60 46Z" fill="#8a4a1a"/><circle cx="73" cy="49" r="3" fill="#0d2606"/><circle cx="88" cy="49" r="3" fill="#0d2606"/><path d="M75 58 Q80 62 86 58" fill="none" stroke-width="3"/>`},
-{id:'rattle',name:'the rattle doll',who:'Amelia Morse',title:'Doll',year:1917,num:'US1212093',what:'a round doll with a loose pebble in her head, so she rattles',bounce:.72,
- art:`<g class="limb" style="transform-origin:70px 104px"><path d="M70 104 V146 h-14" fill="none" stroke-width="7"/></g><g class="limb b" style="transform-origin:92px 104px"><path d="M92 104 V146 h14" fill="none" stroke-width="7"/></g><circle cx="80" cy="92" r="32" fill="#2f5aa8"/><path d="M49 96 H111" fill="none" stroke-width="5"/><circle cx="48" cy="86" r="8" fill="#fff8f3"/><circle cx="112" cy="86" r="8" fill="#fff8f3"/><circle cx="80" cy="34" r="29" fill="#fff8f3"/><circle cx="70" cy="30" r="4" fill="#0d2606"/><circle cx="91" cy="30" r="4" fill="#0d2606"/><path d="M70 43 Q80 54 91 43" fill="none" stroke-width="3"/><path class="limb" style="transform-origin:80px 34px" d="M80 6 q7 -6 12 1" fill="none"/><path d="M80 64 L62 56 V72Z M80 64 L98 56 V72Z" fill="#c93f74"/>`},
-{id:'pillow',name:'the pillow doll',who:'Pauline Henriette Van Laar',title:'Doll',year:1925,num:'US1549035',what:'a soft doll that folds up into a pillow',bounce:.35,
- art:`<g class="limb" style="transform-origin:66px 106px"><path d="M56 104 H78 V148 H60Z" fill="#5a6b7a"/></g><g class="limb b" style="transform-origin:94px 106px"><path d="M82 104 H104 L100 148 H82Z" fill="#5a6b7a"/></g><path d="M52 66 Q28 80 52 98 M108 66 Q132 80 108 98" fill="none" stroke-width="11"/><path d="M50 58 H110 V108 H50Z" fill="#c05839"/><circle cx="80" cy="78" r="3.6" fill="#fff8f3"/><circle cx="80" cy="94" r="3.6" fill="#fff8f3"/><circle cx="80" cy="42" r="21" fill="#fff8f3"/><path d="M52 26 H108 M62 26 V3 H98 V26Z" fill="#14284b"/><circle cx="72" cy="40" r="3.4" fill="#0d2606"/><circle cx="89" cy="40" r="3.4" fill="#0d2606"/><path d="M74 51 Q80 55 87 51" fill="none" stroke-width="3"/><path d="M80 62 L64 56 V70Z M80 62 L96 56 V70Z" fill="#e8a317"/>`}
+{id:'kitten',name:'the kitten',who:'Mary M. Buckler',title:'Toy Effigy',year:1913,num:'US1064051',what:'a kitten made of two hollow rubber balls',bounce:0.86,
+ art:`<g transform="translate(-22 6) scale(0.93)"><g class="limb" style="transform-origin:138px 139px"><path d="M134 134 Q166 126 186 138 Q166 148 132 144Z" fill="#e4efdc" /></g><circle cx="100" cy="104" r="46" fill="#e4efdc" /><path d="M78 150 Q100 160 122 150 L120 157 H80Z" fill="#d9b07a" /><path d="M72 24 L68 -2 L90 12 M110 12 L130 -2 L128 26" fill="#e4efdc" /><circle cx="100" cy="36" r="30" fill="#e4efdc" /><path d="M100 66 Q92 104 98 150 M78 62 Q64 104 80 146" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="90" cy="34" r="4" fill="#fff8f3" /><circle cx="110" cy="34" r="4" fill="#fff8f3" /><circle cx="90" cy="34" r="2" fill="#0d2606" stroke="none"/><circle cx="110" cy="34" r="2" fill="#0d2606" stroke="none"/><path d="M97 43 h6 l-3 4Z" fill="#e0578a" stroke-width="1.4"/><path d="M100 47 v4 M92 53 Q96 56 100 51 Q104 56 108 53" fill="none" /><path d="M82 44 L56 38 M82 48 L54 50 M82 52 L58 61 M118 44 L144 38 M118 48 L146 50 M118 52 L142 61" fill="none" stroke-width="1.4"/><path d="M120 66 L106 56 Q100 66 108 76Z M120 66 L138 58 Q142 70 132 78Z M118 68 L110 92 L118 88 L122 70Z M122 69 L136 90 L128 90Z" fill="#e0578a" /><circle cx="120" cy="67" r="4.5" fill="#e0578a" /></g>`},
+{id:'clown',name:'the clown',who:'Bessie M. Weatherly',title:'Doll',year:1921,num:'US1388677',what:'a clown whose hands and feet hang loose, so it dances when you shake it',bounce:0.6,
+ art:`<g transform="translate(-13 7) scale(0.93)"><g class="limb" style="transform-origin:72px 140px"><path d="M64 138 l1 14 q8 6 15 0 l1 -14Z" fill="#c05839" /></g><g class="limb" style="transform-origin:44px 73px"><path d="M46 67 l-20 -4 l-2 10 l2 9 l20 -3Z" fill="#fff8f3" /><path d="M35 65 v14 M30 64 v16" fill="none" stroke-width="1.4"/></g><g class="limb b" style="transform-origin:128px 140px"><path d="M136 138 l-1 14 q-8 6 -15 0 l-1 -14Z" fill="#c05839" /></g><g class="limb b" style="transform-origin:156px 73px"><path d="M154 67 l20 -4 l2 10 l-2 9 l-20 -3Z" fill="#fff8f3" /><path d="M165 65 v14 M170 64 v16" fill="none" stroke-width="1.4"/></g><path d="M78 58 L40 64 L42 82 L74 86 Q66 110 62 138 L88 142 L100 116 L112 142 L138 138 Q134 110 126 86 L158 82 L160 64 L122 58Z" fill="#e4efdc" /><path d="M62 137 l-2 8 l7 -2 l5 4 l6 -4 l7 1 l1 -5Z" fill="#fff8f3" /><path d="M138 137 l2 8 l-7 -2 l-5 4 l-6 -4 l-7 1 l-1 -5Z" fill="#fff8f3" /><circle cx="115" cy="76" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="112.99038105676658" cy="82.375" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="107.5" cy="87.0418238982516" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="88.75" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="92.5" cy="87.0418238982516" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="87.00961894323342" cy="82.375" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="85" cy="76" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="87.00961894323342" cy="69.625" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="92.5" cy="64.9581761017484" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="63.25" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="107.5" cy="64.9581761017484" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="112.99038105676658" cy="69.625" r="3.6" fill="#fff8f3" stroke-width="1.4"/><ellipse cx="100" cy="76" rx="13.5" ry="11.475" fill="#e0578a" /><circle cx="113" cy="104" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="111.2583302491977" cy="109.525" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="106.5" cy="113.56958071181805" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="115.05" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="93.5" cy="113.56958071181805" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="88.7416697508023" cy="109.525" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="87" cy="104" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="88.74166975080229" cy="98.47500000000001" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="93.5" cy="94.43041928818195" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="92.95" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="106.5" cy="94.43041928818195" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="111.2583302491977" cy="98.475" r="3.6" fill="#fff8f3" stroke-width="1.4"/><ellipse cx="100" cy="104" rx="11.5" ry="9.775" fill="#e0578a" /><path d="M94 24 L108 2 Q118 -4 122 6" fill="none" /><path d="M80 32 L106 1 L118 30Z" fill="#e8a317" /><path d="M104 6 L92 30 M106 5 L108 30" fill="none" stroke-width="1.4"/><circle cx="100" cy="41" r="17" fill="#fbe6ec" /><path d="M80 32 Q100 22 119 30" fill="none" /><ellipse cx="93" cy="41" rx="5" ry="6" fill="#fff8f3" /><ellipse cx="109" cy="41" rx="5" ry="6" fill="#fff8f3" /><circle cx="95.5" cy="42.5" r="3" fill="#0d2606" stroke="none"/><circle cx="111.5" cy="42.5" r="3" fill="#0d2606" stroke="none"/><path d="M92 51 Q101 57 110 50" fill="none" /><path d="M82 58 l5 -4 l5 5 l5 -4 l5 5 l5 -5 l5 4 l5 -4 l2 5 l-6 5 l-6 -3 l-5 4 l-6 -4 l-6 4 l-5 -4Z" fill="#e0578a" /></g>`},
+{id:'seesaw',name:'the board',who:'Ida L. M. Shackle',title:'Amusement Apparatus',year:1922,num:'US1406765',what:'one board that is a teeter-totter, a merry-go-round or a slide',bounce:0.5,
+ art:`<path d="M80 98 V126 M80 126 L46 146 M80 126 L114 146 M80 126 V148" fill="none" stroke-width="8"/><path d="M36 149 h20 M104 149 h20 M70 151 h20" fill="none" /><g class="limb see" style="transform-origin:80px 94px"><path d="M12 94 q-6 20 6 22 q10 -2 8 -22Z M134 94 q-2 20 8 22 q12 -2 6 -22Z" fill="#d9b07a" /><path d="M24 84 V68 Q24 60 34 60 H64 Q72 60 76 68 L84 84" fill="none" stroke-width="4"/><circle cx="40" cy="35" r="13" fill="#fbe6ec" /><path d="M27 34 Q28 20 41 20 Q54 21 53 34 Q42 26 27 34Z" fill="#8a4a1a" /><circle cx="45" cy="36" r="1.8" fill="#0d2606" stroke="none"/><circle cx="36" cy="36" r="1.8" fill="#0d2606" stroke="none"/><path d="M36 41 q4 3 8 0" fill="none" stroke-width="1.4"/><path d="M32 50 H49 L54 76 H28Z" fill="#e0578a" /><path d="M34 58 L26 70 M48 58 L58 66" fill="none" stroke-width="4"/><circle cx="122" cy="35" r="13" fill="#fbe6ec" /><path d="M109 38 Q105 19 122 20 Q139 19 135 38 L130 28 H114Z" fill="#e8a317" /><circle cx="118" cy="36" r="1.8" fill="#0d2606" stroke="none"/><circle cx="127" cy="36" r="1.8" fill="#0d2606" stroke="none"/><path d="M118 41 q4 3 8 0" fill="none" stroke-width="1.4"/><path d="M113 50 H131 L136 76 H108Z" fill="#2f5aa8" /><path d="M114 58 L104 48 M130 58 L140 48" fill="none" stroke-width="4"/><path d="M4 78 H156 L150 98 H10Z" fill="#67a554" /><path d="M8 88 H152" fill="none" stroke-width="1.4"/><path d="M36 78 V96 M122 78 V96" fill="none" stroke-width="1.4"/></g><circle cx="80" cy="95" r="6" fill="#e8a317" />`},
+{id:'chairdoll',name:'the paper doll',who:'Anna F. Fisher',title:'Toy',year:1921,num:'US1369093',what:'a cardboard doll whose own arms hold her in her chair',bounce:0.42,
+ art:`<path d="M42 88 V34 Q42 4 80 4 Q118 4 118 34 V88Z" fill="#c9dbf2" /><path d="M50 86 V36 Q50 12 80 12 Q110 12 110 36 V86" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M36 82 H124 V146 H36Z" fill="#5a83c4" /><path d="M46 92 V146 M114 92 V146" fill="none" stroke-width="1.4"/><g class="limb" style="transform-origin:70px 112px"><path d="M65 108 h10 v38 h-10Z" fill="#fbe6ec" /><path d="M65 134 h10 v12 h-15 q-1 -6 5 -7Z" fill="#fff8f3" /></g><g class="limb b" style="transform-origin:90px 112px"><path d="M85 108 h10 v38 h-10Z" fill="#fbe6ec" /><path d="M85 134 h10 v5 q6 1 5 7 h-15Z" fill="#fff8f3" /></g><path d="M62 52 H98 L102 86 H58Z" fill="#f3a9c4" /><rect x="68" y="57" width="24" height="15" rx="0" fill="#fff8f3" stroke-width="1.4"/><path d="M68 62 l6 5 l6 -5 l6 5 l6 -5" fill="none" stroke-width="1.4"/><path d="M58 84 H102 L112 112 Q80 122 48 112Z" fill="#f3a9c4" /><path d="M66 88 L60 114 M74 88 L71 116 M86 88 L89 116 M94 88 L100 114" fill="none" stroke-width="1.4"/><path d="M63 52 Q49 54 48 70 L56 73 L63 66Z" fill="#fff8f3" /><path d="M55 72 L48 70 L42 100 q-2 8 4 9 q5 0 5 -8Z" fill="#fbe6ec" /><path d="M97 52 Q111 54 112 70 L104 73 L97 66Z" fill="#fff8f3" /><path d="M105 72 L112 70 L118 100 q2 8 -4 9 q-5 0 -5 -8Z" fill="#fbe6ec" /><path d="M75 44 H85 V54 H75Z" fill="#fbe6ec" /><ellipse cx="80" cy="32" rx="14" ry="16" fill="#fbe6ec" /><path d="M66 40 Q56 40 58 28 Q62 12 80 12 Q98 12 102 28 Q104 40 94 40 Q97 28 92 24 Q80 20 68 24 Q63 28 66 40Z" fill="#8a4a1a" /><circle cx="75" cy="33" r="2" fill="#0d2606" stroke="none"/><circle cx="86" cy="33" r="2" fill="#0d2606" stroke="none"/><path d="M76 41 q4 3 8 0 M80 34 l-1 4 h3" fill="none" stroke-width="1.4"/>`},
+{id:'rattle',name:'the rattle doll',who:'Amelia Morse',title:'Doll',year:1917,num:'US1212093',what:'a round doll with a loose pebble in her head, so she rattles',bounce:0.72,
+ art:`<g transform="translate(-13 7) scale(0.93)"><g class="limb" style="transform-origin:88px 104px"><path d="M83 108 L79 150 H88 L93 108Z" fill="#d9b07a" /><path d="M60 157 L68 147 H97 L91 157Z" fill="#9aa0a8" /></g><g class="limb b" style="transform-origin:112px 104px"><path d="M107 108 L114 150 H123 L116 108Z" fill="#d9b07a" /><path d="M105 157 L112 147 H142 L135 157Z" fill="#9aa0a8" /></g><circle cx="100" cy="84" r="35" fill="#2f5aa8" /><path d="M66 88 Q100 102 134 88 M66 95 Q100 109 134 95" fill="none" /><rect x="96" y="92" width="14" height="12" rx="2" fill="#e8a317" /><ellipse cx="68" cy="76" rx="8" ry="11" fill="#fbe6ec" /><path d="M68 70 v6 M71 71 v5" fill="none" stroke-width="1.4"/><ellipse cx="132" cy="76" rx="8" ry="11" fill="#fbe6ec" /><path d="M132 70 v6 M129 71 v5" fill="none" stroke-width="1.4"/><circle cx="100" cy="28" r="26" fill="#fbe6ec" /><path d="M76 20 Q80 2 100 2 Q92 6 90 14 Q84 22 76 20Z" fill="#8a4a1a" /><circle cx="94" cy="25" r="5" fill="#fff8f3" /><circle cx="113" cy="24" r="5" fill="#fff8f3" /><circle cx="95.5" cy="26" r="2.6" fill="#0d2606" stroke="none"/><circle cx="114.5" cy="25" r="2.6" fill="#0d2606" stroke="none"/><path d="M96 38 Q106 46 115 36 Q108 41 96 38Z" fill="#8c1b4c" stroke-width="1.4"/><path d="M100 54 L80 46 Q74 55 82 62Z M100 54 L120 46 Q126 55 118 62Z" fill="#e0578a" /><circle cx="100" cy="54" r="5" fill="#e0578a" /><path d="M131 12 l8 -6 M135 22 l10 -2" fill="none" /></g>`},
+{id:'pillow',name:'the pillow doll',who:'Pauline Henriette Van Laar',title:'Doll',year:1925,num:'US1549035',what:'a soft doll that folds up into a pillow',bounce:0.35,
+ art:`<g transform="translate(-13 7) scale(0.93)"><g class="limb" style="transform-origin:89px 94px"><path d="M79 90 L77 148 H95 L100 92Z" fill="#8d99a6" /><path d="M88 102 L86 146" fill="none" stroke-width="1.4"/><path d="M94 148 H78 Q74 157 86 157 Q95 156 94 148Z" fill="#0d2606" /></g><g class="limb b" style="transform-origin:111px 94px"><path d="M121 90 L123 148 H105 L100 92Z" fill="#8d99a6" /><path d="M112 102 L114 146" fill="none" stroke-width="1.4"/><path d="M106 148 H122 Q126 157 114 157 Q105 156 106 148Z" fill="#0d2606" /></g><path d="M80 52 Q46 62 50 78 Q56 88 80 90 L80 80 Q68 78 67 73 Q70 68 80 68Z" fill="#c05839" /><path d="M120 52 Q154 62 150 78 Q144 88 120 90 L120 80 Q132 78 133 73 Q130 68 120 68Z" fill="#c05839" /><path d="M78 52 Q100 46 122 52 L124 96 H76Z" fill="#c05839" /><circle cx="103" cy="72" r="2.8" fill="#fff8f3" stroke-width="1.4"/><circle cx="103" cy="81" r="2.8" fill="#fff8f3" stroke-width="1.4"/><circle cx="103" cy="90" r="2.8" fill="#fff8f3" stroke-width="1.4"/><ellipse cx="100" cy="34" rx="15" ry="18" fill="#fbe6ec" /><path d="M85 28 Q82 44 90 48 L93 36Z M115 28 Q118 44 110 48 L107 36Z" fill="#6a3a1a" /><circle cx="95" cy="31" r="2" fill="#0d2606" stroke="none"/><circle cx="105" cy="31" r="2" fill="#0d2606" stroke="none"/><path d="M90 27 q4 -3 7 0 M103 27 q4 -3 7 0 M100 33 l-2 6 h4 M96 44 h8" fill="none" stroke-width="1.4"/><path d="M74 20 Q100 30 126 20 Q124 26 100 27 Q76 26 74 20Z M83 22 L80 1 Q100 -3 120 1 L117 22 Q100 26 83 22Z" fill="#14284b" /><path d="M82 16 Q100 20 118 16" fill="none" stroke="#e8a317" stroke-width="2"/><path d="M84 51 Q100 60 116 51 L104 60 L110 72 L100 66 L92 73 L96 60Z" fill="#e8a317" /></g>`}
 ];
 const PLAY_LINES={
   open:['bot is trying to understand everything about humans.','humans play, so bot will copy play. 4 minutes.'],
-  wait:'you can throw them. bot does not know why you would.',
+  wait:'you can throw the toys. bot does not know why you would.',
   first:'bot is looking for the goal.',
   score:'bot is keeping score.',
   fell:'the score fell off. is it a toy now?',

@@ -131,6 +131,7 @@
   .pyear b { font-weight:900;font-size:28px;color:var(--paper);letter-spacing:-.03em;line-height:1; }
   .pyear small { font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);opacity:.9; }
   .pyear.undated b { font-size:21px; }
+  .pyear .newill { font-size:10px;line-height:1.2;letter-spacing:0;text-transform:none;opacity:1; }
   .pthumb { width:78px;height:78px;object-fit:contain;border-radius:8px;border:2px solid var(--ink);background:#fff;cursor:zoom-in;margin-top:4px; }
   @media(max-width:560px){ .pcard{grid-template-columns:1fr} .pyear{border-right:none;border-bottom:var(--line);flex-direction:row;gap:10px;padding:12px} .pthumb{width:54px;height:54px;margin:0 0 0 auto} }
 
@@ -348,7 +349,9 @@ const SECTIONS = [
       "women": [
        "Bertha Leibbrandt"
       ],
-      "note": "Patent number still to confirm. The steam-cooker patent cites an earlier whole-grain food application filed January 2, 1915."
+      "note": "Patent number still to confirm. The steam-cooker patent cites an earlier whole-grain food application filed January 2, 1915.",
+      "illus": "title",
+      "imgfile": "NEW-whole-grain-bread"
      },
      {
       "number": "USD51054S",
@@ -366,7 +369,9 @@ const SECTIONS = [
       "women": [
        "Bertha Leibbrandt"
       ],
-      "note": "Patent number still to confirm."
+      "note": "Patent number still to confirm.",
+      "illus": "title",
+      "imgfile": "NEW-grain-drink"
      },
      {
       "number": "US1290257A",
@@ -387,7 +392,9 @@ const SECTIONS = [
       "others": [
        "Putnam D. Smith"
       ],
-      "note": "Patent number still to confirm."
+      "note": "Patent number still to confirm.",
+      "illus": "title",
+      "imgfile": "NEW-dolls-eyes"
      },
      {
       "number": "US1359430A",
@@ -404,7 +411,11 @@ const SECTIONS = [
       "women": [
        "Jennie E. Stevens"
       ],
-      "note": "Patent number still to confirm."
+      "note": "Ben Lomond, California. Filed July 20, 1920. Cloth petals stitched to wire frames and covered in shaded embroidery.",
+      "number": "US1418846",
+      "url": "https://patents.google.com/patent/US1418846A",
+      "date": "Jun 6, 1922",
+      "img": true
      },
      {
       "number": "US1521723A",
@@ -420,25 +431,31 @@ const SECTIONS = [
       ]
      },
      {
-      "year": 1923,
-      "title": "False-Tooth Holder",
+      "year": 1924,
+      "title": "False-Tooth Cleaner",
       "women": [
        "Jennie E. Stevens"
       ],
       "others": [
        "Henry H. Olson"
       ],
-      "note": "Patent number still to confirm."
+      "note": "Ben Lomond, California. Filed August 18, 1923. One handle with bristles on two sides, and a scoop and a fine blade that fold out.",
+      "number": "US1487075",
+      "url": "https://patents.google.com/patent/US1487075A",
+      "date": "Mar 18, 1924",
+      "img": true
      },
      {
       "number": "US1606662A",
       "url": "https://patents.google.com/patent/US1606662A",
-      "year": 1925,
+      "year": 1926,
       "title": "Transferring Composition",
       "women": [
        "Emily C. Pawla",
        "Edith W. Pawla"
-      ]
+      ],
+      "date": "Nov 9, 1926",
+      "illus": "words"
      },
      {
       "year": 1926,
@@ -446,7 +463,9 @@ const SECTIONS = [
       "women": [
        "Mildred N. Anderson"
       ],
-      "note": "Patent number still to confirm."
+      "note": "Patent number still to confirm.",
+      "illus": "title",
+      "imgfile": "NEW-thread-holder"
      },
      {
       "number": "USD75922S",
@@ -536,7 +555,7 @@ const SECTIONS = [
   "num": "02",
   "title": "Carrying",
   "eyebrow": "Section Two",
-  "note": "After Le Guin: the first tool may have been a container, something to carry things home in. Paper bags, laundry bags, dust bags, cinder bags, trunks and baskets, then the slings, cribs and carriages made for carrying children.",
+  "note": "After Le Guin: the first tool may have been a container, something to carry things home in. Paper bags, a clothes hamper, dust bags, cinder bags, trunks and baskets, then the slings, cribs and carriages made for carrying children.",
   "groups": [
    {
     "name": "Bags & Carriers",
@@ -622,16 +641,6 @@ const SECTIONS = [
       "date": "May 23, 1916"
      },
      {
-      "year": 1918,
-      "title": "Laundry Bag",
-      "women": [
-       "Margaret Kelley"
-      ],
-      "number": "US1285731",
-      "url": "https://patents.google.com/patent/US1285731A",
-      "img": true
-     },
-     {
       "year": 1922,
       "title": "Dustproof Vacuum-Cleaner Bag",
       "women": [
@@ -644,13 +653,15 @@ const SECTIONS = [
      },
      {
       "year": 1925,
-      "title": "Laundry Bag",
+      "title": "Soiled-Clothes Receptacle",
       "women": [
        "Elizabeth M. Stephens"
       ],
       "number": "US1530793",
       "url": "https://patents.google.com/patent/US1530793A",
-      "img": true
+      "img": true,
+      "date": "Mar 24, 1925",
+      "note": "Los Angeles, California. Filed April 14, 1924. A hamper on the wall above the laundry tub. Its front swings open and the clothes drop straight in. It has a mirror and a towel rack."
      },
      {
       "year": 1925,
@@ -860,13 +871,14 @@ const SECTIONS = [
       "year": 1917,
       "title": "Head-Covering (Sun Visor)",
       "women": [
-       "Margaret M. Sutton"
+       "Mary Jane Harris"
       ],
       "number": "US1239910",
       "url": "https://patents.google.com/patent/US1239910A",
       "img": true,
       "date": "Sep 11, 1917",
-      "nature": "A visor worn on the head to keep sun off the face and eyes."
+      "nature": "A cloth cover with a clear, tinted visor, for drying washed hair in the sun without burning it or hurting the eyes.",
+      "note": "San Francisco, California. Filed November 10, 1915. Harris assigned half of the patent to Margaret M. Sutton of Los Angeles."
      },
      {
       "year": 1934,
@@ -890,7 +902,8 @@ const SECTIONS = [
       ],
       "date": "Oct 19, 1976",
       "nature": "Sodium sulfate decahydrate, Glauber's salt, melts as it soaks up the day's heat and gives it back as it sets again at night. The patent that put her in the National Inventors Hall of Fame.",
-      "note": "Title paraphrased from the abstract; check the exact wording on the record."
+      "note": "The title on the patent is \"Thixotropic Mixture and Method of Making Same\".",
+      "illus": "words"
      },
      {
       "number": "US4011190A",
@@ -902,7 +915,8 @@ const SECTIONS = [
       ],
       "date": "Mar 8, 1977",
       "nature": "Dark particles made to drink in sunlight and hold on to it.",
-      "note": "Title paraphrased from the abstract."
+      "note": "The title on the patent is \"Selective Black for Absorption of Solar Energy\".",
+      "illus": "words"
      },
      {
       "number": "US4034736A",
@@ -1244,7 +1258,8 @@ const SECTIONS = [
        "Emma Homann"
       ],
       "date": "Jun 13, 1905",
-      "note": "Berlin, Germany. Filed January 13, 1904. A coating for trees with cancer that lets the bark grow back over the wound."
+      "note": "Berlin, Germany. Filed January 13, 1904. A coating for trees with cancer that lets the bark grow back over the wound.",
+      "illus": "words"
      },
      {
       "number": "US1142991A",
@@ -2326,7 +2341,8 @@ const SECTIONS = [
        "Charles M. Baum",
        "Yukoh Aihara",
        "Irving Weissman"
-      ]
+      ],
+      "illus": "words"
      }
     ]
    },
@@ -3997,6 +4013,18 @@ const SECTIONS = [
        "Amelia Maxson"
       ],
       "img": true
+     },
+     {
+      "year": 1918,
+      "title": "Folding-Machine for Flat Work",
+      "women": [
+       "Margaret Kelley"
+      ],
+      "number": "US1285731",
+      "url": "https://patents.google.com/patent/US1285731A",
+      "img": true,
+      "date": "Nov 26, 1918",
+      "note": "Los Angeles, California. Filed December 4, 1917. A machine that folds sheets and tablecloths as they come off the ironing rollers."
      }
     ]
    },
@@ -7249,9 +7277,10 @@ const SECTIONS = [
     links.push('<a class="il tts" href="#" data-speak="' + esc(speakLine(p)) + '" data-tts-title="' + esc(p.title || p.number) + '"><span class="i">♪</span> Read Aloud</a>');
 
     let thumb = '';
-    if (p.number) {
-      const src = IMG_DIR + imgName(p) + '.png';
-      thumb = '<img class="pthumb" tabindex="0" src="' + src + '" alt="' + esc(p.number) + ' patent drawing" data-cap="' + esc(p.number + ' · ' + (p.title || '')) + '" onerror="this.remove()">';
+    if (p.number || p.imgfile) {
+      const src = IMG_DIR + (p.imgfile || imgName(p)) + '.png';
+      const NEWCAP = p.illus ? 'New illustration, not a patent drawing. Made in 2026 from the ' + (p.illus === 'title' ? 'title of the patent.' : 'words of the patent, which has no drawings.') : '';
+      thumb = '<img class="pthumb" tabindex="0" src="' + src + '" alt="' + esc(p.illus ? 'New illustration for ' + p.title : p.number + ' patent drawing') + '" data-cap="' + esc((p.number ? p.number + ' · ' : '') + (p.title || '') + (NEWCAP ? ' · ' + NEWCAP : '')) + '" onerror="const n=this.nextElementSibling;if(n)n.remove();this.remove()">' + (NEWCAP ? '<small class="newill">New illustration</small>' : '');
     }
 
     el.innerHTML =

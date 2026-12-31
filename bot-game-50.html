@@ -30,6 +30,87 @@ input{width:100%;font-weight:800;font-size:16px;border:2.5px solid var(--ink);bo
 @media(max-width:760px){main{padding-top:14px}#deal{gap:9px}#deal button{border-radius:14px}.two{grid-template-columns:1fr;gap:16px}#pic{height:30vh}}
 @media(prefers-reduced-motion:reduce){#deal button{animation:none}}
 </style></head><body>
+<!-- the opening, the same as the other games -->
+<style>#bgIntro,#bgMake{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--paper) 94%,transparent);padding:20px}
+#bgMake{display:none}
+.bgCard{background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:26px 28px 22px;max-width:480px;text-align:center}
+.bgCard h2{font-weight:900;font-size:clamp(23px,4vw,32px);line-height:1.12;color:var(--ink);margin-bottom:16px;letter-spacing:-.01em}
+.bgCard h2 b{color:var(--berry)}
+.bgCard .num{display:inline-block;font-weight:900;font-size:14px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.bgCard .pick{font-size:60px;width:104px;height:104px;margin:2px auto 6px;border-radius:50%;background:var(--marigold);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bgCard .pick:hover{transform:rotate(-12deg) scale(1.06)}
+.bgCard .pick.spin{transform:rotate(360deg) scale(1.1)}
+.bgCard small{display:block;font-weight:700;font-size:13px;color:var(--ink2);margin-bottom:14px}
+.bgBtn{font:inherit;font-weight:900;font-size:16px;padding:10px 24px;border-radius:999px;background:var(--marigold);color:var(--ink);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.bgBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.bgBtn[disabled]{opacity:.4;cursor:default}
+@media (max-width:560px){#bgMake{padding-top:92px!important;padding-bottom:8px!important}#bgMake .bgCard{padding:12px 16px 14px}}
+.bgTopic{display:block;background:#fff0f4;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 12px;margin:10px 0 0;font-size:15px;font-weight:700;line-height:1.3}.bgTopic b{display:block;font-size:19px;font-weight:900;color:var(--berry,#8c1b4c);line-height:1.15;margin-bottom:3px}
+.top{position:relative;z-index:99}#bgBot{--float:8px;--beat:3.6s;display:none;position:relative;width:max-content;max-width:100%;margin:0 auto 12px;padding:10px 0 12px}
+#bgBot.on{display:block}
+#bgBot::after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:12px;border-radius:50%;background:var(--ink);opacity:.18;animation:botShade var(--beat) ease-in-out infinite}
+#bgBot .botFloat{position:relative;z-index:1;animation:botFloat var(--beat) ease-in-out infinite}
+#bgBot .botMove{transform-origin:50% 100%}
+#bgBot img{display:block;margin:0 auto;max-width:min(300px,72vw);max-height:min(280px,36vh);width:auto;height:auto;transform-origin:50% 100%;animation:botBreathe var(--beat) ease-in-out infinite;cursor:pointer;-webkit-user-drag:none}
+#bgIntro{overflow-y:auto}
+#bgIntro .bgCard{margin:auto}
+@media (max-width:560px){#bgIntro{padding-top:98px}#bgIntro .bgCard{padding:16px 18px 18px}#bgBot{padding-top:6px;margin-bottom:8px}#bgBot img{max-height:21vh}}
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--float)*-1))}}
+@keyframes botBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(.992,1.018)}}
+@keyframes botShade{0%,100%{transform:scaleX(1);opacity:.18}50%{transform:scaleX(.86);opacity:.11}}
+@media (prefers-reduced-motion:reduce){#bgBot::after,#bgBot .botFloat,#bgBot img{animation:none}}
+</style>
+<div id="bgIntro"><div class="bgCard">
+  <div class="num" id="bgNum"></div>
+  <h2 id="bgLine"></h2>
+  
+  <button class="bgBtn" id="bgGo"></button>
+</div></div>
+<script>const BOTGAME={"topic": "robots made to look like women", "about": "you dress the CEO as one of these robots, and show what makes it look female.", "num": "50", "total": 50, "title": "become the bot", "bot": "Margaret Wrighton", "botWho": "she patented an <a style=\"color:var(--berry)\" href=\"https://patents.google.com/patent/US1743587A\" target=\"_blank\" rel=\"noopener\">elastic barrette</a> in 1930.<br><b>it holds your hair, so your hands are free.</b>", "skill": "dressing up as someone else", "maker": "a Refrigerator Lady bot", "makerWho": "the first programmers of the ENIAC computer were mistaken for models. people called them “Refrigerator Ladies.”"};
+(()=>{
+const BG_TEXT={
+  line1:   'you are a <b>human</b>. show the bots how you <b>CARE</b>.',
+  line2:   'meet <b>{bot}</b>.<small style="margin:10px 0 0;font-size:16px;line-height:1.35">{who}</small>',
+  line3:   '<b>{title}</b><small class="bgTopic"><b>this game is about {topic}.</b>{about}</small><small style="margin:10px 0 0;font-size:16px;line-height:1.35">today’s human skill: {skill}<br><br><b style="color:var(--ink)">made by {maker}.</b><br>{makerWho}</small>',
+  ok:      'ok',
+  start:   'start',
+}, B=BOTGAME, $=id=>document.getElementById(id), intro=$("bgIntro"), line=$("bgLine"), go=$("bgGo");
+$("bgNum").textContent=B.num+" / "+B.total;
+let stage=0; line.innerHTML=BG_TEXT.line1; go.textContent=BG_TEXT.ok;
+go.onclick=()=>{
+  stage++;
+  if(stage===1){ line.innerHTML=BG_TEXT.line2.replace('{bot}',B.bot).replace('{who}',B.botWho); go.textContent=BG_TEXT.ok; }
+  else if(stage===2){ line.innerHTML=BG_TEXT.line3.replace('{title}',B.title).replace('{topic}',B.topic.replace(/\?$/,'')).replace('{about}',B.about).replace('{skill}',B.skill).replace('{maker}',B.maker).replace('{makerWho}',B.makerWho); go.textContent=BG_TEXT.start; }
+  else { intro.style.display='none'; }
+};
+})();
+/* BOT PICTURE: images/bot_NN.png, where NN is this game's number (game 01 uses bot_01.png).
+   Tried in images/ first, then on care-tech.org. If neither has it, the game opens as before.
+   One still picture is enough: the movement is made by the styles above. The bot does its move when it arrives, every few seconds, and when it is tapped. */
+/* BOT_MOVES: one move for each game, none repeated.
+   [name, seconds, steps, origin, easing]. Each step is [x, y, turn, wide, tall, slant, door]:
+   x and y in pixels (minus y is up), turn, slant and door in degrees, wide and tall as sizes (1 is normal).
+   A step can stop early: [0,-20] only moves up. Origin is the point it moves around, normally the feet. */
+const BOT_MOVES={'50':['tosses its hair, strikes a pose',2.6,[[],[0,0,-10,.97,1.03],[0,0,-10,.97,1.03],[0,-8,9,1.03,1.03],[0,0,6],[0,0,6],[]]]};
+function botMove(el,num){ const m=BOT_MOVES[num]; if(!m||!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches) return null;
+  el.style.transformOrigin=m[3]||'50% 100%';
+  return el.animate(m[2].map(([x=0,y=0,turn=0,w=1,h=1,slant=0,door=0])=>({transform:`perspective(700px) translate(${x}px,${y}px) rotate(${turn}deg) rotateY(${door}deg) skewX(${slant}deg) scale(${w},${h})`,easing:m[4]||'ease-in-out'})),{duration:m[1]*1000}); }
+(()=>{
+  const card=document.querySelector('#bgIntro .bgCard'), go=document.getElementById('bgGo'); if(!card||!go) return;
+  const n=String((typeof BOTGAME!=='undefined'&&BOTGAME.num)||'').padStart(2,'0'), dirs=['images/','https://care-tech.org/images/'];
+  const box=document.createElement('div'); box.id='bgBot';
+  const img=new Image(); img.alt=(typeof BOTGAME!=='undefined'&&BOTGAME.bot)||'the bot in this game';
+  const f=document.createElement('div'), s=document.createElement('div'); f.className='botFloat'; s.className='botMove'; s.appendChild(img); f.appendChild(s); box.appendChild(f); card.insertBefore(box,card.firstChild);
+  let i=0, taps=0, now=null, timer=0;
+  const act=()=>{ clearTimeout(timer); if(now) now.cancel(); if(!box.classList.contains('on')) return; now=botMove(s,n); timer=setTimeout(act,(now?BOT_MOVES[n][1]*1000:0)+2600); };
+  img.onload=()=>{ if(taps<2){ box.classList.add('on'); timer=setTimeout(act,600); } };
+  img.onerror=()=>{ if(++i<dirs.length) img.src=dirs[i]+'bot_'+n+'.png'; else { img.onerror=()=>box.remove(); img.src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%22300%22%20viewBox%3D%220%200%20200%20300%22%20role%3D%22img%22%20aria-label%3D%22a%20drawn%20bot%20with%20rolled%20hair%2C%20a%20headset%20and%20a%20long%20skirt%22%3E%3Cg%20stroke%3D%22%230d2606%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M86%20232%20V276%20h-14%20M114%20232%20V276%20h14%22%20fill%3D%22none%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M76%20152%20H124%20L150%20236%20H50Z%22%20fill%3D%22%232f5aa8%22/%3E%3Cpath%20d%3D%22M70%20108%20H130%20L124%20154%20H76Z%22%20fill%3D%22%23c93f74%22/%3E%3Cpath%20d%3D%22M70%20114%20Q40%20130%2048%20168%20M130%20114%20Q164%20118%20158%2084%22%20fill%3D%22none%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M92%2092%20h16%20v16%20h-16Z%22%20fill%3D%22%23c9ced6%22/%3E%3Cpath%20d%3D%22M62%2062%20Q58%2022%20100%2022%20Q142%2022%20138%2062%20Q142%2088%20128%2092%20H72%20Q58%2088%2062%2062Z%22%20fill%3D%22%238c1b4c%22/%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2224%22%20r%3D%2213%22%20fill%3D%22%238c1b4c%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2224%22%20r%3D%2213%22%20fill%3D%22%238c1b4c%22/%3E%3Cpath%20d%3D%22M74%2056%20Q100%2040%20126%2056%20V76%20Q122%2094%20100%2094%20Q78%2094%2074%2076Z%22%20fill%3D%22%23fff8f3%22/%3E%3Ccircle%20cx%3D%2289%22%20cy%3D%2266%22%20r%3D%224%22%20fill%3D%22%230d2606%22/%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2266%22%20r%3D%224%22%20fill%3D%22%230d2606%22/%3E%3Cpath%20d%3D%22M84%2058%20l-5%20-4%20M116%2058%20l5%20-4%22%20/%3E%3Cpath%20d%3D%22M92%2081%20Q100%2087%20108%2081%22%20fill%3D%22none%22%20stroke%3D%22%23c93f74%22/%3E%3Cpath%20d%3D%22M136%2066%20v14%20q-6%2010%20-20%208%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%22126%22%20r%3D%224%22%20fill%3D%22%23e8a317%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22126%22%20r%3D%224%22%20fill%3D%22%23e8a317%22/%3E%3Ccircle%20cx%3D%22113%22%20cy%3D%22126%22%20r%3D%224%22%20fill%3D%22%23e8a317%22/%3E%3C/g%3E%3C/svg%3E"; } };
+  img.src=dirs[0]+'bot_'+n+'.png';
+  img.onclick=act;
+  go.addEventListener('click',()=>{ if(++taps>=2){ box.classList.remove('on'); clearTimeout(timer); } });   // the third card picks something to hold, so the bot steps aside
+})();
+</script>
+
 <!-- path -->
 <script>
 /* THE GAMEPATH THROUGH THE GAMES. This player's own browser remembers the games they finished, so it still knows
@@ -57,8 +138,7 @@ const GAMEPATH=(()=>{
 
 <div class="top"><a href="all-games.html">CARE<span>tech</span></a><b>50 · become the bot</b></div>
 <main>
-  <section class="step on" data-s="0"><h1>which bot should the CEO become?</h1><p>pick one. then send the CEO the code.</p><div id="deal"></div>
-    <p style="font-size:14px">this game’s bot is Margaret Wrighton. she patented an <a style="color:var(--berry)" href="https://patents.google.com/patent/US1743587A" target="_blank" rel="noopener">elastic barrette</a> in 1930.</p></section>
+  <section class="step on" data-s="0"><h1>which bot should the CEO become?</h1><p>pick a robot. then send the CEO the code to become it.</p><div id="deal"></div></section>
   <div class="two" id="two" hidden><div id="pic"></div><div>
     <section class="step" data-s="1"><h1>CEO, run this.</h1><div id="code" aria-live="off"></div>
       <label for="own">look again. add a line the code missed.</label><input id="own" maxlength="60" autocomplete="off" placeholder="only if you want to">

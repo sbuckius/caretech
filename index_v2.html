@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>✦ CAREtech ✦ Amplifying Diverse HUMAN Voices in Technology</title>
+<meta name="description" content="CAREtech amplifies diverse human voices in technology through 42 interactive carebots, 50 games and the EMBRACE Effect.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d2606; --ink2:#112807; --teal:#123120; --forest:#273e22; --sage:#385138;
+    --wine:#49091d; --berry:#8c1b4c; --berry-b:#911c4e; --berry2:#761b3a; --orange:#e8a317;
+    --light:#fbe6ec; --peach:#f6d5c8; --btn-text:#0d2606;
+    --navy:#14284b; --cobalt:#2f5aa8; --sky:#c9dbf2;
+    --line:2.5px solid var(--ink); --shadow:0 6px 0 var(--ink);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;background:var(--light);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1000px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .wrap-wide{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+  h1,h2,h3{margin:0;letter-spacing:-.02em}
+  h2{font-weight:800;font-size:40px;line-height:1.08}
+  .card{background:var(--light);color:var(--ink);border:var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .btn{display:inline-block;padding:13px 28px;background:var(--orange);color:var(--btn-text);text-decoration:none;font:inherit;font-weight:800;font-size:19px;border:var(--line);border-radius:10px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+  .btn:focus-visible,.chip:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+  /* nav */
+  .nav{background:var(--navy);color:var(--light);position:sticky;top:0;z-index:20}
+  .nav .wrap-wide{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:800;font-size:17px}
+  .brand img{width:34px;height:34px;border-radius:9px;border:2px solid var(--light);object-fit:cover}
+  .nav-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;font-weight:500}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{text-decoration:underline}
+  .pill{background:transparent;border:1.5px solid var(--light);color:var(--light);font:inherit;font-weight:700;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  .pill.muted{opacity:.6}.pill.muted .dot{background:transparent;border:1px solid var(--light)}
+  .pill-solid{background:var(--light);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:8px}
+
+  /* hero */
+  .hero{background:var(--berry);color:var(--light)}
+  .hero .wrap-wide{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-top:48px;padding-bottom:32px}
+  .hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+  .logotype{font-weight:900;font-size:clamp(96px,15vw,200px);line-height:.78;letter-spacing:-.06em;display:flex;flex-direction:column}
+  .logotype span+span{color:var(--sky)}
+  .hero h1{margin-top:12px;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.1}
+  .hero p{margin:0;font-size:20px;font-weight:500}
+  .hero-3d{flex:1 1 440px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bot-stage{width:100%;max-width:460px;height:460px;padding:0;border:0;background:none;cursor:pointer;position:relative;display:block}
+  .bot-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s}
+  .bot-stage img.on{opacity:1;animation:sway 9s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:translateY(6px) rotate(-2.5deg)}50%{transform:translateY(-10px) rotate(2.5deg)}}
+  .bot-name{text-wrap:balance;font-weight:800;font-size:17px;text-align:center;min-height:1.3em}
+  .join-bot{flex:1 1 240px;max-width:340px;min-width:0;height:auto;transform:rotate(-3deg)}
+  .hint{font-size:13px;font-weight:500;color:var(--sky)}
+
+  .hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+  .btn-light{background:var(--light)}
+
+  /* games */
+  .band-games{background:#e4efdc}
+  .band-games .wrap{max-width:1100px;padding-top:48px;padding-bottom:64px}
+  .game-grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;text-align:left}
+  .game,.door{text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .game:hover,.door:hover{transform:translateY(3px);box-shadow:0 3px 0 var(--ink)}
+  .game{display:flex;overflow:hidden}
+  .game-band{flex:0 0 76px;display:flex;align-items:center;justify-content:center;color:var(--light);font-weight:900;font-size:34px;letter-spacing:-.04em;border-right:var(--line)}
+  .game-body{display:flex;flex-direction:column;gap:6px;padding:16px;font-size:15px;line-height:1.5}
+  .game-body strong{font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+  .doors{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;text-align:left}
+  .door{padding:22px 24px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.5}
+  .door strong{font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+
+  /* EMBRACE names */
+  .embrace{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .embrace li{flex:0 1 220px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:14px;line-height:1.4}
+  .embrace b{width:52px;height:52px;border-radius:10px;border:var(--line);color:var(--light);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px}
+  .embrace strong{font-weight:800;font-size:17px;line-height:1.2}
+
+  /* waves */
+  .wave{line-height:0}
+  .wave svg{display:block;width:100%;height:40px}
+
+  /* green band */
+  .band-sage{background:var(--cobalt);color:var(--light)}
+  .band-sage .wrap{display:flex;flex-direction:column;gap:72px;padding-top:48px;padding-bottom:88px}
+  .intro{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+  .intro svg{flex:1 1 300px;max-width:420px;height:auto}
+  .intro-text{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
+  .intro-text p{margin:0;font-size:18px;line-height:1.6}
+  .center{display:flex;flex-direction:column;gap:32px;align-items:center;text-align:center}
+  .grid3{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px;text-align:left}
+  .step{padding:14px;display:flex;flex-direction:column;gap:14px}
+  .panel{height:130px;border-radius:10px;border:var(--line);color:var(--light);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:64px}
+  .step h3{font-weight:800;font-size:30px}
+  .step p{margin:0 0 6px;font-size:16px;line-height:1.55}
+  .gotyou{width:100%;padding:28px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;text-align:left}
+  .gotyou h3{font-weight:800;font-size:26px;margin-bottom:8px}
+  .gotyou ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.7}
+  .gotyou li::before{content:"· "}
+
+  /* pillars */
+  .pillars{background:var(--sky)}
+  .pillars .wrap{padding-top:56px;padding-bottom:88px}
+  .pillar-grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px;text-align:left}
+  .pillar{display:flex;flex-direction:column;gap:12px}
+  .pillar-box{height:150px;border-radius:14px;border:var(--line);box-shadow:var(--shadow);color:var(--light);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:72px;letter-spacing:-.04em}
+  .pillar h3{margin-top:4px;font-weight:800;font-size:22px}
+  .pillar p{margin:0;font-size:16px;line-height:1.55}
+  .pillar details{font-size:15px;line-height:1.65}
+  .pillar summary{cursor:pointer;font-weight:700;color:var(--berry)}
+  .pillar details p{margin:8px 0 0}
+  .pillar details ol{margin:10px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+  .honoring{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:16px}
+  .honoring div{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:center;font-weight:800;font-size:20px;color:var(--berry)}
+
+  /* carebots */
+  .band-wine{background:var(--wine);color:var(--light)}
+  .band-wine .wrap{max-width:1100px;padding-top:56px;padding-bottom:48px}
+  .lede{margin:0;font-size:17px;max-width:620px;line-height:1.6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:2px solid var(--light);background:transparent;color:var(--light)}
+  .chip[aria-pressed="true"]{background:var(--light);color:var(--ink)}
+  .bot-grid{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:22px;text-align:left}
+  .bot{overflow:hidden;display:flex;flex-direction:column;border-radius:14px}
+  .bot:nth-child(6n+1){border-bottom:8px solid var(--ink);background:#fff0f4}
+  .bot:nth-child(6n+2){border-bottom:8px solid var(--orange);background:#e3ecf8}
+  .bot:nth-child(6n+3){border-bottom:8px solid #c05839;background:#f9d3df}
+  .bot:nth-child(6n+4){border-bottom:8px solid #e0578a;background:#e4efdc}
+  .bot:nth-child(6n+5){border-bottom:8px solid #67a554;background:#fbe6ec}
+  .bot:nth-child(6n){border-bottom:8px solid #5b84c9;background:#f6c3d3}
+  .bot-band{color:var(--light);padding:10px 16px;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-bottom:var(--line)}
+  .bot-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .bot h3{font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+  .bot p{margin:0;font-size:14px;line-height:1.5;flex:1;color:var(--wine)}
+  .bot-btns{display:flex;gap:8px;margin-top:4px}
+  .bot-btns a{flex:1;text-align:center;padding:10px;text-decoration:none;font-weight:800;font-size:14px;border-radius:8px}
+  .bot-btns .hit{background:var(--ink);color:var(--light)}
+  .bot-btns .botb{border:var(--line);color:var(--ink);padding:8px}
+  .bot-btns a:hover{opacity:.85}
+  .count{font-size:14px;font-weight:600;margin:0}
+  .collage{position:relative;height:280px;overflow:hidden;border-top:var(--line);border-bottom:var(--line);display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+  .collage>span{border-right:var(--line);transform:scale(1.15);background-image:radial-gradient(circle,rgba(251,230,236,.3) 4px,transparent 4.5px);background-size:22px 20px}
+  .collage-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--light);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+  .quotes{max-width:760px;margin:0 auto;padding:56px 24px 64px;display:flex;flex-direction:column;gap:28px}
+  .quote{margin:0;padding:26px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+  .quote blockquote{margin:0;font-weight:800;font-size:22px;line-height:1.4}
+  .quote figcaption{font-size:14px;font-weight:500}
+  .hearts{display:flex;gap:6px}
+
+  /* join + footer */
+  .band-teal{background:var(--teal);color:var(--light)}
+  .band-teal .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:56px;padding-bottom:88px}
+  .join-text{flex:999 1 400px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+  .join-text h2{font-size:44px}
+  .join-text p{margin:0;font-size:18px;line-height:1.6;max-width:460px}
+  .join-text h3{margin-top:8px;font-weight:800;font-size:18px}
+  .footer{background:var(--navy);color:var(--light)}
+  .footer .wrap-wide{padding-top:36px;padding-bottom:36px;display:flex;flex-direction:column;gap:18px}
+  .footer-mission{margin:0;font-size:15px;line-height:1.7;max-width:720px}
+  .footer-row{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px;border-top:1px solid var(--sage);padding-top:16px}
+
+  /* AI note */
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(13,38,6,.7);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal .card{max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:28px 26px 22px}
+  .modal h2{font-size:28px;margin-bottom:14px}
+  .modal p{font-size:16px;line-height:1.75;margin:0 0 14px}
+  .modal strong{color:var(--berry)}
+  .modal .btn{width:100%;margin-top:8px}
+
+  @media (max-width:600px){
+    .gotyou-block,.collage{display:none}
+    .panel,.pillar-box{height:96px}
+    h2{font-size:34px}
+    .embrace li{flex:1 1 140px}
+    html{scroll-padding-top:100px}
+    .nav .wrap-wide{gap:8px;padding-top:8px;padding-bottom:8px}
+    .nav-links{gap:8px;flex-wrap:nowrap}
+    .pill,.pill-solid{font-size:13px;padding:7px 10px;white-space:nowrap}
+    .bot-stage{height:340px}
+    .nav-links a:not(.pill-solid){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.game,.door,.bot-stage img{transition:none}.bot-stage img.on{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap-wide">
+    <a class="brand" href="#top"><img src="carebot_512px.png" alt="">CAREtech</a>
+    <div class="nav-links">
+      <a href="#games">Games</a>
+      <a href="#how">How it works</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#carebots">Carebots</a>
+      <a href="patents-by-women-caregiving.html">Patents by women</a>
+      <button class="pill" type="button" id="aiBtn">⚠ A Note on AI</button>
+      <button class="pill" type="button" id="soundBtn" aria-pressed="true"><span class="dot"></span><span id="soundLabel">♫ Sound</span></button>
+      <a class="pill-solid" href="#carebots">Start a HIT</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap-wide">
+    <div class="hero-text">
+      <div class="logotype" aria-hidden="true"><span>care</span><span>tech</span></div>
+      <h1>A research system... and a performance, kinda.</h1>
+      <p>Amplifying diverse HUMAN voices in technology, one carebot at a time.</p>
+      <div class="hero-btns"><a class="btn" href="#games">Play the games</a><a class="btn btn-light" href="#carebots">Meet the carebots</a></div>
+    </div>
+    <div class="hero-3d">
+      <button class="bot-stage" type="button" id="botStage" aria-label="Show the next bot"><img class="on" src="images/bot_10.png" alt=""><img alt=""></button>
+      <a class="bot-name" id="botName" href="bot-game-10.html"></a>
+      <div class="hint" id="hint">tap the bot to meet the next one</div>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background:#e4efdc" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0 L0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20 L1440 0 Z" fill="#8c1b4c"/><path d="M0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20" fill="none" stroke="#0d2606" stroke-width="3"/></svg></div>
+
+<section class="band-games" id="games">
+  <div class="wrap center">
+    <h2>50 games. every one needs a human.</h2>
+    <p class="lede">Each game has its own bot, named after a woman inventor. What you make goes to the audience board, and some of it gets performed.</p>
+    <div class="game-grid">
+      <a class="card game" href="bot-game-01.html"><span class="game-band" style="background:#8c1b4c">01</span><span class="game-body"><strong>Care Inventor</strong><span>Mix three patents by women with your own drawing. Then take care of what you made.</span></span></a>
+      <a class="card game" href="bot-game-50.html"><span class="game-band" style="background:#c93f74">50</span><span class="game-body"><strong>Become the Bot</strong><span>Pick a robot coded female. Send the CEO the code to become it.</span></span></a>
+      <a class="card game" href="bot-game-02.html"><span class="game-band" style="background:#2f5aa8">02</span><span class="game-body"><strong>Orders for the CEO</strong><span>Today, you are the boss. Write an order and the CEO has to dance it.</span></span></a>
+      <a class="card game" href="bot-game-03.html"><span class="game-band" style="background:#2c671a">03</span><span class="game-body"><strong>Cut-Up Song</strong><span>Cut up scraps about care and invention. The machine prints a song.</span></span></a>
+      <a class="card game" href="bot-game-04.html"><span class="game-band" style="background:#14284b">04</span><span class="game-body"><strong>Shelter Maker</strong><span>Build a shelter from house patents by women, plus your own ideas.</span></span></a>
+      <a class="card game" href="bot-game-05.html"><span class="game-band" style="background:#c05839">05</span><span class="game-body"><strong>Doll Maker</strong><span>Build a doll from doll and toy patents by women. Then take care of it.</span></span></a>
+    </div>
+    <a class="btn" href="all-games.html">All 50 games</a>
+    <div class="doors">
+      <a class="card door" href="caretech-game-board.html" style="background:#c9dbf2"><strong>The audience board</strong><span>See what everyone made, live.</span></a>
+      <a class="card door" href="patents-by-women-caregiving.html" style="background:#f6c3d3"><strong>Patents by women</strong><span>The inventions the games are built from, sorted by the care they give.</span></a>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background:#2f5aa8" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0 L0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20 L1440 0 Z" fill="#e4efdc"/><path d="M0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20" fill="none" stroke="#0d2606" stroke-width="3"/></svg></div>
+
+<section class="band-sage">
+  <div class="wrap">
+    <div class="intro">
+      <svg viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="A sewing machine with a punch card loom attached" stroke="#0d2606" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="200" cy="258" rx="170" ry="16" fill="#14284b" stroke="none"></ellipse>
+        <rect x="40" y="200" width="300" height="44" rx="10" fill="#761b3a"></rect>
+        <path d="M70 200 V90 Q70 70 90 70 H290 Q310 70 310 90 V120 H240 V200" fill="#f6c3d3"></path>
+        <rect x="240" y="120" width="50" height="40" rx="6" fill="#fbe6ec"></rect>
+        <line x1="265" y1="160" x2="265" y2="196"></line>
+        <circle cx="105" cy="110" r="24" fill="#e8a317"></circle><circle cx="105" cy="110" r="8" fill="#fbe6ec"></circle>
+        <g transform="translate(120 20)"><rect x="0" y="0" width="120" height="40" rx="4" fill="#fbe6ec"></rect>
+          <g fill="#0d2606" stroke="none"><rect x="12" y="10" width="7" height="10"></rect><rect x="30" y="22" width="7" height="10"></rect><rect x="48" y="10" width="7" height="10"></rect><rect x="66" y="22" width="7" height="10"></rect><rect x="84" y="10" width="7" height="10"></rect><rect x="102" y="22" width="7" height="10"></rect></g></g>
+        <line x1="180" y1="60" x2="180" y2="70"></line>
+      </svg>
+      <div class="intro-text">
+        <h2>The future of caring technology</h2>
+        <p>Technology does not exist outside of human hands. CAREtech centers every person who designs, builds, trains, uses, and lives with the machine. The domestic space was always a laboratory.</p>
+      </div>
+    </div>
+
+    <div class="center" id="how">
+      <h2>How it works</h2>
+      <div class="grid3">
+        <div class="card step"><div class="panel" style="background:var(--navy)">01</div><h3>HIT</h3><p>Do the human work. Sort, tag, count and annotate, the way invisible workers always trained the machine.</p></div>
+        <div class="card step"><div class="panel" style="background:var(--berry)">02</div><h3>BOT</h3><p>See what the data reveals. Everyone's answers gather into a live picture of who does the work.</p></div>
+        <div class="card step"><div class="panel" style="background:#c93f74">03</div><h3>EMBRACE</h3><p>Meet the people behind it. Each carebot recovers a history that was erased or credited to someone else.</p></div>
+      </div>
+    </div>
+
+    <div class="center gotyou-block">
+      <h2 style="max-width:720px">We've got you... carebots, pillars and the people history forgot</h2>
+      <div class="card gotyou" style="background:#e4efdc">
+        <div><h3>Carebots</h3><ul><li>Miss Honeywell</li><li>Rope Mothers</li><li>Kitchen Computer</li><li>IBM 29 Card Punch</li></ul></div>
+        <div><h3>Pillars</h3><ul><li>The full HUMAN arc</li><li>CARE-centered</li><li>Challenging bias</li><li>Human wisdom</li></ul></div>
+        <div><h3>EMBRACE</h3><ul><li>Eunice</li><li>Mary, Margaret, Matilda</li><li>Betty, Rose, Ada</li><li>Charlotte, Emily</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background:#c9dbf2" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0 L0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20 L1440 0 Z" fill="#2f5aa8"/><path d="M0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20" fill="none" stroke="#0d2606" stroke-width="3"/></svg></div>
+
+<section class="pillars" id="pillars">
+  <div class="wrap center">
+    <h2>The EMBRACE Effect</h2>
+    <p class="lede">A framework for naming and resisting the systemic forces that erase, silence, and undervalue the contributions of diverse people in science and technology.</p>
+    <ul class="embrace">
+      <li class="card"><b style="background:#8c1b4c" aria-hidden="true">E</b><strong>Eunice</strong><span>Caring for the world</span></li>
+      <li class="card"><b style="background:#2f5aa8" aria-hidden="true">M</b><strong>Mary, Margaret, Matilda</strong><span>Caring futures, human wisdom</span></li>
+      <li class="card"><b style="background:#c05839" aria-hidden="true">B</b><strong>Betty</strong><span>Rewriting the code</span></li>
+      <li class="card"><b style="background:#c93f74" aria-hidden="true">R</b><strong>Rose</strong><span>Playful resistance</span></li>
+      <li class="card"><b style="background:#2c671a" aria-hidden="true">A</b><strong>Ada</strong><span>Challenging bias</span></li>
+      <li class="card"><b style="background:#14284b" aria-hidden="true">C</b><strong>Charlotte</strong><span>Diverse voices</span></li>
+      <li class="card"><b style="background:#761b3a" aria-hidden="true">E</b><strong>Emily</strong><span>Underheard and erased histories</span></li>
+    </ul>
+    <h2 style="margin-top:32px">The nine pillars of EMBRACE</h2>
+    <div class="pillar-grid" id="pillarGrid"></div>
+    <div class="honoring">
+      <div style="font-size:14px;font-weight:500;color:var(--ink)">Carebots honoring the work of</div>
+      <div><span>Katherine Johnson</span><span>Irene Stegun</span><span>Karen Diamond</span><span>the Rope Mothers</span></div>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background:#49091d" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0 L0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20 L1440 0 Z" fill="#c9dbf2"/><path d="M0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20" fill="none" stroke="#0d2606" stroke-width="3"/></svg></div>
+
+<section class="band-wine" id="carebots">
+  <div class="wrap center">
+    <h2>All 42 carebots</h2>
+    <p class="lede">Each one lives inside a domestic object. Pick an object, or browse them all. HIT to participate and annotate, BOT to explore what the data reveals.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter carebots by object"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="bot-grid" id="botGrid"></div>
+    <button class="btn" type="button" id="moreBtn"></button>
+  </div>
+  <div class="collage" aria-hidden="false">
+    <span style="background-color:#14284b;transform:rotate(-3deg) scale(1.15)"></span><span style="background-color:#e8a317;transform:rotate(2deg) scale(1.15)"></span><span style="background-color:#8c1b4c;transform:rotate(-2deg) scale(1.15)"></span><span style="background-color:#5b84c9;transform:rotate(3deg) scale(1.15)"></span><span style="background-color:#c05839;transform:rotate(-1deg) scale(1.15)"></span><span style="background-color:#67a554;transform:rotate(2deg) scale(1.15)"></span><span style="background-color:#e0578a;transform:rotate(-3deg) scale(1.15)"></span><span style="background-color:#2c671a;transform:rotate(1deg) scale(1.15)"></span><span style="background-color:#9dbbe6;transform:rotate(2deg) scale(1.15)"></span><span style="background-color:#49091d;transform:rotate(-2deg) scale(1.15)"></span>
+    <div class="collage-box">
+      <div style="font-weight:800;font-size:20px">Every carebot, on one page</div>
+      <a class="btn" href="all-carebots.html" style="padding:9px 24px;box-shadow:none;border-color:var(--light)">View all</a>
+    </div>
+  </div>
+  <div class="quotes">
+    <figure class="card quote"><div class="hearts"><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#8c1b4c" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#e0578a" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#5b84c9" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#67a554" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#e8a317" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg></div><blockquote>"We are not adding diversity to technology. We are restoring what was always there, and accounting for every human hand it passed through to get here."</blockquote><figcaption>CAREtech · The EMBRACE Effect</figcaption></figure><figure class="card quote"><div class="hearts"><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#8c1b4c" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#e0578a" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#5b84c9" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#67a554" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg><svg width="26" height="23" viewBox="0 0 28 25" aria-hidden="true"><path fill="#e8a317" stroke="#0d2606" stroke-width="2" d="M8 2C4 2 1.5 5.5 1.5 9 1.5 16 14 23.5 14 23.5S26.5 16 26.5 9C26.5 5.5 24 2 20 2c-2.2 0-4.8 1.4-6 2.7C12.8 3.4 10.2 2 8 2z"/></svg></div><blockquote>"Humans care. Humans are diverse. Humans make technology. Humans are not machines. Technology should be built with diverse CARE to EMBRACE care with the understanding that humans are different from technology and from each other."</blockquote><figcaption>CAREtech · Humans + CARE + Tech</figcaption></figure>
+  </div>
+</section>
+<div class="wave" style="background:#123120" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 0 L0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20 L1440 0 Z" fill="#49091d"/><path d="M0 20 Q 30 6 60 20 Q 90 34 120 20 Q 150 6 180 20 Q 210 34 240 20 Q 270 6 300 20 Q 330 34 360 20 Q 390 6 420 20 Q 450 34 480 20 Q 510 6 540 20 Q 570 34 600 20 Q 630 6 660 20 Q 690 34 720 20 Q 750 6 780 20 Q 810 34 840 20 Q 870 6 900 20 Q 930 34 960 20 Q 990 6 1020 20 Q 1050 34 1080 20 Q 1110 6 1140 20 Q 1170 34 1200 20 Q 1230 6 1260 20 Q 1290 34 1320 20 Q 1350 6 1380 20 Q 1410 34 1440 20" fill="none" stroke="#0d2606" stroke-width="3"/></svg></div>
+
+<section class="band-teal" id="join">
+  <div class="wrap">
+    <div class="join-text">
+      <h2>Don't just click...<br>punch in</h2>
+      <p>Every HIT is a small act of counting the labor nobody counted. Pick a carebot, do the work, and see your answer join everyone else's.</p>
+      <h3>Anonymous by design</h3>
+      <p style="font-size:16px">No name needed. Each visit gets an anonymous session ID.</p>
+      <a class="btn" href="#carebots" style="margin-top:8px">Start a HIT</a>
+    </div>
+    <img class="join-bot" src="images/bot_01.png" width="1000" height="781" loading="lazy" alt="Mary Carion, the bot from game 01, a cluster of pink, red and lilac scraps and textures">
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <p class="footer-mission">CAREtech is dedicated to the EMBRACE Effect, centering every human in the full arc of technology, from the hands that design and build it to the communities that inherit its consequences, creating caring technologies that include diverse voices, challenge bias, uncover underamplified histories, and build a more equitable future for technology.</p>
+    <div class="footer-row"><span>✦ carebot research system · v2.4 ✦</span><span>The work was always there. Just never valued.</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="card">
+    <h2 id="aiTitle">A Note on AI (Automation)</h2>
+    <p>Sarah used <strong>AI (automation)</strong> to help construct the HTML to set up this website by prompting it with details about the idea, the features, the parts, and the framework. Sarah believes that many things should not be automated using AI and that users should be cautious about the <strong>inaccuracies and bias in the system</strong>, exploitation of workers, the environmental impact, and the unethical use of the work of people without compensation, consent, or attribution.</p>
+      <p>Another issue that might negatively impact humans is the process by which it is <strong>forced into our lives</strong> and technology and work, and thus could result in our becoming reliant on it, without the ability to back out. Once everyone must use it, it forces the speed and style and aesthetics into the system, which requires everyone to utilize it to stay relevant and up to speed. This is a concern, especially because the design, deployment, and use is in the power of <strong>a few individuals</strong> (without guardrails or oversight). Sarah worries about this reliance on the technology when those in power make the cost to use it high, and this creates an <strong>equity issue</strong>.</p>
+      <p>While Sarah still struggles with the issues related to how AI (automation) could impact humans and the world, Sarah is <em>experimenting with using it to support education and equity</em> in instances where it could support students and learning. The use of it in this case is debatable, because I used it to help me generate the code for the website that I envisioned. Even though it is close to what I had in my mind, it is very highly possible that <strong>merely using it created the images in my mind.</strong> This process might result in more and more technology looking more dull and the same. Perhaps this website will end up being a relic of this strange time, <em>a speculative capsule stuck in a weird, slopification automation void.</em></p>
+    <button class="btn" type="button" id="aiClose">Close</button>
+  </div>
+</div>
+
+<audio id="ambientAudio" src="caretech-ambient.mp3" loop preload="none"></audio>
+
+<script>
+(function () {
+  var BOTS = [{"num": "01", "obj": "vacuum", "title": "Direct Robot", "irony": "just ask the machine"}, {"num": "02", "obj": "sewing machine", "title": "Miss Honeywell", "irony": "she can compute, but can she cook?"}, {"num": "03", "obj": "typewriter", "title": "LOL · Rope Mothers", "irony": "space-age needleworker weaves core rope memory"}, {"num": "04", "obj": "chair", "title": "Career Coach", "irony": "have you considered a more realistic path?"}, {"num": "05", "obj": "broom", "title": "Weaving Diverse Data", "irony": "data is neutral, isn't it?"}, {"num": "06", "obj": "iron", "title": "Women Inventors", "irony": "credited to her husband, naturally"}, {"num": "07", "obj": "laundry basket", "title": "Paid Work", "irony": "unpaid is not unskilled"}, {"num": "08", "obj": "ironing board", "title": "Work & Automation", "irony": "who gets automated first?"}, {"num": "09", "obj": "lamp", "title": "Visual Gender Bias", "irony": "the eye has been trained to normalize this"}, {"num": "10", "obj": "desk", "title": "CEO Identification", "irony": "AI imagined this"}, {"num": "11", "obj": "trash can", "title": "Replacement Cost", "irony": "counted in cents"}, {"num": "12", "obj": "rolling hanger", "title": "Work & Automation", "irony": "who gets framed as doing real work?"}, {"num": "13", "obj": "table", "title": "Presentation Labor", "irony": "objectified like the machine"}, {"num": "14", "obj": "typewriter", "title": "Human Computers", "irony": "the original computers were replaced by the thing named after them"}, {"num": "15", "obj": "refrigerator", "title": "Kitchen Computer", "irony": "if she can only cook as well as Honeywell can compute"}, {"num": "16", "obj": "sewing machine", "title": "Girl Hours", "irony": "I don't think I had much help in the hunching"}, {"num": "17", "obj": "desk", "title": "Katherine Johnson", "irony": "get the girl to check the numbers"}, {"num": "18", "obj": "watering can", "title": "Woman as Inventor", "irony": "custom, that unwritten law"}, {"num": "19", "obj": "broom", "title": "Human Verification", "irony": "I am a human"}, {"num": "20", "obj": "tea kettle", "title": "QR Labor Gateway", "irony": "scan to access your work"}, {"num": "21", "obj": "wardrobe", "title": "Worker ID", "irony": "hello my name is"}, {"num": "22", "obj": "refrigerator", "title": "Kitchen Computer Survey", "irony": "if only she can cook as well as Honeywell can compute"}, {"num": "23", "obj": "couch", "title": "Who Does the Work?", "irony": "the work was always there. just never valued."}, {"num": "24", "obj": "desk", "title": "Technology Work", "irony": "draw a box around every person who is performing computations"}, {"num": "25", "obj": "iron", "title": "Woman as Inventor", "irony": "custom, that unwritten law"}, {"num": "26", "obj": "sewing machine", "title": "INVENTRIX", "irony": "invent with women's genius"}, {"num": "27", "obj": "typewriter", "title": "Abramowitz & Stegun", "irony": "his name comes first"}, {"num": "28", "obj": "typewriter", "title": "IBM 29 Card Punch", "irony": "Karen Diamond will assist us"}, {"num": "29", "obj": "watering can", "title": "Women Inventors · Surprise", "irony": "how surprising is erasure?"}, {"num": "30", "obj": "lamp", "title": "Women & AI · Media Framing", "irony": "blamed for not using the tool being weaponized against them"}, {"num": "31", "obj": "vacuum", "title": "Training AI With Domestic Labor", "irony": "she trained the machine that will replace her"}, {"num": "32", "obj": "filing cabinet", "title": "Patent Language Sorter", "irony": "the language refused to be sorted"}, {"num": "33", "obj": "chair", "title": "CEO · Robot · Human", "irony": "you are not resolving the contradiction. you are running it."}, {"num": "34", "obj": "chair", "title": "Who Sits in the Chair?", "irony": "the chair has a demographic profile"}, {"num": "35", "obj": "rolling hanger", "title": "Your Skills Are Invaluable. Also, Please Leave.", "irony": "the irony is structural, not accidental"}, {"num": "36", "obj": "desk", "title": "Just Become a CEO", "irony": "the advice addresses the individual. it ignores the structure."}, {"num": "37", "obj": "ironing board", "title": "Pretty in Pink", "irony": "the color that once meant strength now marks the labor nobody pays for"}, {"num": "38", "obj": "laundry basket", "title": "She Trained the Machine That Replaced Her", "irony": "the robots were designed by people who were not women. they were modeled on women."}, {"num": "39", "obj": "crib", "title": "Mother in the Machine", "irony": "the word is everywhere in computing. the mothers are being pushed out."}, {"num": "40", "obj": "tea kettle", "title": "Voice & Visibility", "irony": "she spoke, was she heard?"}, {"num": "41", "obj": "chair", "title": "The Skill Overlap", "irony": "the skills are the same. the compensation is not."}, {"num": "42", "obj": "chair", "title": "Nonsensical Data for Domestic Work", "irony": "the work was never counted. now these instructions about it are."}];
+  var PILLARS = [["The full HUMAN arc", "<p>Humans are not machines. Humans build machines. We center every person in the chain: those who design the machines, build them, train them, use them, and are left to live with what they leave behind. Technology does not exist outside of human hands and human consequences, and a caring technological future accounts for every person in that chain, not just the ones at the top of it.</p>"], ["CARE-centered", "<p>Humans CARE. Machines do not CARE. Humans must design technology from a perspective of human empathy, consideration, and community by including the voices of diverse people and centering human wellbeing across the full spectrum of human experience.</p>"], ["Challenging bias", "<p>Technology is not neutral. We must name and dismantle the structural inequities baked into technological systems, datasets, and design choices.</p>"], ["Underamplified histories", "<p>Not all stories are amplified and shared. We uncover and share the contributions of those whose work has been erased, credited to others, or never recorded at all.</p>"], ["Equitable futures", "<p>Agency, Power, and Access. We must build a technology landscape where diverse voices don't just contribute, but shape the direction, one carebot at a time.</p>"], ["Caring for the world", "<p>Technology impacts the environment and world. We must ask what technologies we owe the planet and which technologies harm it.</p>"], ["Human wisdom", "<p>Humans have many types of complex knowledge. Machines can compute, but do not possess values, ethics, morals, feelings, common sense, context, understanding, opinions, awareness, passion, experience, empathy, CARE. When working with machines, humans should retain the authority, decision-making power, vision, and imagination.  Machines do not possess the wisdom of humans. Human knowledge lives in hands, in judgment, in care. We must work to understand what must never be handed to machines and to ensure what <em>is</em> automated augments people so that they can do more of what only humans can: listening, grieving, connecting, deciding together.</p>"], ["Playful, absurd resistance", "<p>Absurdity can reveal the irony, challenges, concerns, and power structures in systems. Absurdity emerges when there is a disconnect between the way that things are and the way that we might hope they are. Absurdity and playfulness can also be a form of whimsical resistance. We hope to challenge the dominant paradigms of technoptimism, technological determinism, technocapitalism, and the inevitable march of technological progress. When we encounter these systems with these structures and they do not suit our goals, absurdity emerges. When we expect humans to be like technology, and they aren't, absurdity takes over.</p><ol><li>Absurdity reveals the disconnect between the control humans have to make caring technologies and the control of capitalism and technological determinism over the trajectory of technological progress.</li><li>Absurdity reveals the bias in the system. The people using a technology cause it to fail because of the difference between its design parameters, set up from a non-neutral perspective, and the goals and experiences of the people using it.</li><li>When errors arise in the gap between the way the technology works and the way the human works, the difference is revealed. These errors can be joyful and beautiful. They amplify the beauty of humanity and show the difference between humans and machines, while reminding us that machines are made by humans.</li><li>Unautomate the automation to reveal the difference and the joyous beauty of humanity and human invention.</li><li>Technology reveals humanity.</li></ol>"], ["Joyful aesthetics of labor", "<p>Work can be joyful and beautiful. Care labor, handwork, and the rhythms of the body carry their own aesthetics of skill, grace, and play. Something visual happens in the space where technology and humans meet: a hand that does not move like a motor, a body that pauses, improvises, and adapts, a gesture no machine can copy. We make visuals in that meeting space through human movement, performance, video, and found imagery, so the differences between humans and technology are uncovered and seen. We celebrate the beauty of labor and let the moving body show what the machine cannot.</p>"]];
+  var BANDS = ['#8c1b4c','#2f5aa8','#2c671a','#14284b','#761b3a','#1f3f7a','#385138','#123120','#49091d','#273e22'];
+  var BOX = ['#8c1b4c','#2f5aa8','#c05839','#14284b','#c93f74','#2c671a','#af3057','#123120','#911c4e'];
+  var SHORT = ['Humans are not machines. Humans build machines, and every hand in the chain counts.','Humans care. Machines do not. Design from empathy and community.','Technology is not neutral. Name the inequities in data and design.','Recover work that was erased, credited to others, or never recorded.','Agency, power, and access, shaped by diverse voices.','Ask what technologies we owe the planet, and which ones harm it.','Know what must never be handed to machines.','Absurdity reveals the control, bias and beauty hidden inside systems.','Labor has its own beauty. Where humans and machines meet, movement and media make their differences visible.'];
+  var INITIAL = 12;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // pillars
+  var pg = document.getElementById('pillarGrid');
+  PILLARS.forEach(function (p, i) {
+    var d = el('div', 'pillar');
+    var box = el('div', 'pillar-box', (i < 9 ? '0' : '') + (i + 1)); box.style.background = BOX[i]; box.setAttribute('aria-hidden', 'true');
+    d.appendChild(box); d.appendChild(el('h3', null, p[0])); d.appendChild(el('p', null, SHORT[i]));
+    var det = el('details'); det.appendChild(el('summary', null, 'Read the full pillar'));
+    var full = el('div'); full.innerHTML = p[1]; det.appendChild(full); d.appendChild(det);
+    pg.appendChild(d);
+  });
+
+  // carebots
+  var filter = 'all', showAll = false;
+  var counts = {};
+  BOTS.forEach(function (b) { counts[b.obj] = (counts[b.obj] || 0) + 1; });
+  var objs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+  var chips = document.getElementById('chips'), grid = document.getElementById('botGrid'), more = document.getElementById('moreBtn'), count = document.getElementById('count');
+  [['all', 'All 42']].concat(objs.map(function (o) { return [o, o + ' · ' + counts[o]]; })).forEach(function (c) {
+    var b = el('button', 'chip', c[1]); b.type = 'button'; b.dataset.key = c[0];
+    b.addEventListener('click', function () { filter = c[0]; render(); });
+    chips.appendChild(b);
+  });
+  function render() {
+    Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', c.dataset.key === filter ? 'true' : 'false'); });
+    var list = filter === 'all' ? BOTS : BOTS.filter(function (b) { return b.obj === filter; });
+    var shown = (filter === 'all' && !showAll) ? list.slice(0, INITIAL) : list;
+    grid.innerHTML = '';
+    shown.forEach(function (b) {
+      var a = el('article', 'card bot');
+      var band = el('div', 'bot-band'); band.style.background = BANDS[(parseInt(b.num, 10) - 1) % BANDS.length];
+      band.appendChild(el('span', null, 'CB-' + b.num)); band.appendChild(el('span', null, b.obj));
+      var body = el('div', 'bot-body');
+      body.appendChild(el('h3', null, b.title));
+      body.appendChild(el('p', null, '"' + b.irony + '"'));
+      var btns = el('div', 'bot-btns');
+      var hit = el('a', 'hit', 'HIT'); hit.href = 'carebot' + b.num + '-hit.html'; hit.setAttribute('aria-label', 'HIT: ' + b.title);
+      var bot = el('a', 'botb', 'BOT'); bot.href = 'carebot' + b.num + '-bot.html'; bot.setAttribute('aria-label', 'BOT: ' + b.title);
+      btns.appendChild(hit); btns.appendChild(bot); body.appendChild(btns);
+      a.appendChild(band); a.appendChild(body); grid.appendChild(a);
+    });
+    count.textContent = 'Showing ' + shown.length + ' of ' + (filter === 'all' ? 42 : list.length) + (filter === 'all' ? ' carebots' : ' carebots in the ' + filter);
+    more.style.display = filter === 'all' ? '' : 'none';
+    more.textContent = showAll ? 'Show fewer' : 'Show all 42 carebots';
+  }
+  more.addEventListener('click', function () { showAll = !showAll; render(); if (!showAll) document.getElementById('carebots').scrollIntoView(); });
+  render();
+
+  // AI note
+  var modal = document.getElementById('aiModal');
+  document.getElementById('aiBtn').addEventListener('click', function () { modal.classList.add('open'); document.getElementById('aiClose').focus(); });
+  document.getElementById('aiClose').addEventListener('click', function () { modal.classList.remove('open'); document.getElementById('aiBtn').focus(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+  // sound: starts on first interaction, toggle mutes with a fade
+  var audio = document.getElementById('ambientAudio'), sBtn = document.getElementById('soundBtn'), sLabel = document.getElementById('soundLabel');
+  var soundOn = true, started = false; audio.volume = 0;
+  function fadeTo(target, done) {
+    var step = target > audio.volume ? 0.015 : -0.02;
+    var id = setInterval(function () {
+      var v = Math.max(0, Math.min(0.45, audio.volume + step)); audio.volume = v;
+      if ((step > 0 && v >= target) || (step < 0 && v <= target)) { clearInterval(id); if (done) done(); }
+    }, 40);
+  }
+  function start() { if (started || !soundOn) return; started = true; audio.play().then(function () { fadeTo(0.45); }).catch(function () { started = false; }); }
+  ['click', 'touchstart', 'keydown'].forEach(function (evt) { document.addEventListener(evt, start, { once: true, passive: true }); });
+  sBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    soundOn = !soundOn;
+    sBtn.classList.toggle('muted', !soundOn); sBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    sLabel.textContent = soundOn ? '♫ Sound' : '♪ Muted';
+    if (soundOn) { started = true; audio.play().then(function () { fadeTo(0.45); }).catch(function () {}); }
+    else fadeTo(0, function () { audio.pause(); });
+  });
+
+  // sjb's own bots, images/bot_NN.png, one at a time. bot_NN is the bot of game NN.
+  // 11 to 50 join in by themselves once their pictures are uploaded.
+  var BOT_NAMES = {"01": ["Mary Carion", "Care Inventor"], "50": ["Margaret Wrighton", "Become the Bot"], "02": ["Mary Dehling", "Orders for the CEO"], "03": ["Martha Kellogg", "Cut-Up Song"], "04": ["Anna Gill", "Shelter Maker"], "05": ["Mabel Smith", "Doll Maker"], "06": ["Mary Winter", "Human Computers"], "07": ["Jennie Stevens", "Women Inventors"], "08": ["Mary Phelps Jacob", "Pretty in Pink"], "09": ["Margaret Wise", "Katherine Johnson"], "10": ["Mary Magdalene Lamy", "Core Rope Memory"], "11": ["Sarah Ann Ayres", "Abramowitz and Stegun"], "12": ["Emma Sherwood", "IBM 29 Card Punch"], "13": ["Anna Zellner", "Visual Gender Bias"], "14": ["Ruth Hall Chatfield", "Mother in the Machine"], "15": ["Agnes Juelson", "Technology Work"], "16": ["Josephine Cochrane", "Replacement Cost"], "17": ["Margaret Knight", "Work and Automation"], "18": ["Evelyn Berezin", "Women and AI"], "19": ["Helen Blanchard", "Threads"], "20": ["Edith Clarke", "Miss Honeywell"], "21": ["Beulah Louise Henry", "Career Coach"], "22": ["Elna de Neergaard", "Weaving Diverse Data"], "23": ["Mary Anderson", "Women Inventors"], "24": ["Anna Keichline", "Paid Work"], "25": ["Rose O’Neill", "Who Looks Like a CEO"], "26": ["Charlotte Bridgwood", "Machine Workers"], "27": ["Hertha Ayrton", "Presentation Labor"], "28": ["Elizabeth Moss", "Kitchen Computer"], "29": ["Lizzie Magie", "Girl Hours"], "30": ["Mária Telkes", "Woman as Inventor"], "31": ["Bessie Blount Griffin", "I Am a Human"], "32": ["Anna Connelly", "Scan to Work"], "33": ["Stephanie Kwolek", "Worker ID"], "34": ["Sarah Boone", "The Apron"], "35": ["Mary Kenner", "Who Does the Work"], "36": ["Patricia Bath", "Inventrix"], "37": ["Marie Van Brittan Brown", "Head Camera"], "38": ["Letitia Geer", "Patent Words"], "39": ["Marion Donovan", "CEO Robot Human"], "40": ["Anna Johnson", "The Chair"], "41": ["Anna Stelter", "Please Leave"], "42": ["Bertha Leibbrandt", "Just Become a CEO"], "43": ["Elizabeth Janneson", "She Trained the Machine"], "44": ["Louise King", "Voice and Visibility"], "45": ["Carrie Averill", "The Skill Overlap"], "46": ["Emily Duncan", "Robot Instructions"], "47": ["Ann Tsukamoto", "Headlines"], "48": ["Daisy Wunschow", "Name Them Back"], "49": ["Alice Wilt", "The Gate"]};
+  var order = ['10','01','06','02','07','03','08','04','09','05'];
+  for (var n = 11; n <= 50; n++) order.push(String(n));
+  var stage = document.getElementById('botStage'), imgs = stage.getElementsByTagName('img'), nameEl = document.getElementById('botName');
+  var at = 0, front = 0, busy = false, misses = 0, inView = true, hover = false, last = Date.now();
+  function label(id) { nameEl.textContent = BOT_NAMES[id][0] + ' · game ' + id + ', ' + BOT_NAMES[id][1]; nameEl.href = 'bot-game-' + id + '.html'; }
+  label('10');
+  function nextBot() {
+    if (busy) return; busy = true;
+    var i = (at + 1) % order.length, id = order[i], back = imgs[1 - front], pre = new Image();
+    pre.onload = function () {
+      misses = 0; back.src = pre.src; back.className = 'on'; imgs[front].className = '';
+      front = 1 - front; at = i; label(id); busy = false; last = Date.now();
+    };
+    pre.onerror = function () {
+      busy = false; misses++;
+      if (order.length < 2) return;
+      // several missing in a row: the rest are not uploaded yet, so stop asking
+      if (misses >= 3) { order.splice(i); at = order.length - 1; } else { order.splice(i, 1); at = (i - 1 + order.length) % order.length; }
+      if (order.length > 1 && misses < 12) nextBot();
+    };
+    pre.src = 'images/bot_' + id + '.png';
+  }
+  stage.addEventListener('click', nextBot);
+  stage.addEventListener('mouseenter', function () { hover = true; });
+  stage.addEventListener('mouseleave', function () { hover = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; }).observe(stage);
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var saver = navigator.connection && navigator.connection.saveData;
+  if (!calm && !saver) setInterval(function () { if (inView && !hover && !document.hidden && Date.now() - last > 7000) nextBot(); }, 1000);
+})();
+</script>
+</body>
+</html>

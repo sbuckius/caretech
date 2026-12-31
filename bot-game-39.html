@@ -22,7 +22,7 @@ nav .right{display:flex;gap:10px;align-items:center}
 .back-link:hover{background:var(--paper);color:var(--ink)}
 .chip{font-weight:700;font-size:13px;padding:7px 13px;border-radius:8px;background:var(--paper);color:var(--ink)}
 .chip b{color:var(--berry);font-weight:900}
-#say{position:fixed;top:calc(64px + 7vh);left:50%;transform:translateX(-50%);z-index:90;font-weight:900;font-size:clamp(26px,4.4vw,50px);letter-spacing:-.03em;line-height:1;text-align:center;white-space:nowrap;color:var(--ink);opacity:0;transition:opacity .5s;pointer-events:none;}
+#say{position:fixed;top:calc(64px + 7vh);left:50%;transform:translateX(-50%);z-index:90;font-weight:900;font-size:clamp(24px,3.6vw,42px);letter-spacing:-.03em;line-height:1.05;text-align:center;width:max-content;max-width:94vw;text-wrap:balance;color:var(--ink);opacity:0;transition:opacity .5s;pointer-events:none;}
 #say.on{opacity:1}
 .word{position:fixed;z-index:50;font:inherit;font-weight:800;font-size:clamp(15px,1.9vw,20px);color:var(--ink);padding:10px 18px;border-radius:999px;background:#fff;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;white-space:nowrap;transition:left .7s cubic-bezier(.5,0,.4,1),top .7s cubic-bezier(.5,0,.4,1),transform .7s,opacity .7s,background .4s,color .4s;animation:bob 3.2s ease-in-out infinite;}
 .word:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
@@ -88,7 +88,7 @@ nav .right{display:flex;gap:10px;align-items:center}
 .flip .f.hasph small{position:relative;background:#fff;border-radius:999px;padding:1px 8px;margin-bottom:10px}
 @media (max-width:560px){.photo img{width:42px;height:42px}.photo{padding:3px;border-width:2px}}
 @media (max-width:560px){#learn .grid{grid-template-columns:1fr}.flip{height:130px}}
-#credit{position:fixed;left:50%;bottom:calc(8vh + 104px);transform:translateX(-50%);z-index:60;font-weight:700;font-size:13px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+#credit{position:fixed;left:50%;bottom:calc(8vh + 104px);transform:translateX(-50%);z-index:60;font-weight:700;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .5s;width:max-content;max-width:92vw;text-align:center}
 #credit.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.word,.need{animation:none}}
 .flip .b:has(.pics){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-content:center;text-align:left}.flip .b:has(.pics) a{justify-self:start}
@@ -104,7 +104,7 @@ nav .right{display:flex;gap:10px;align-items:center}
 <div id="learn"><div class="grid" id="learnGrid"></div></div>
 <svg id="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" stroke="rgba(13,38,6,.12)"/><circle id="ringFill" cx="43" cy="43" r="36" stroke="#e0578a" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 43 43)"/></svg>
 <div id="ask"><button class="btn" data-a="ceo">the CEO</button><button class="btn" data-a="human">the human</button></div>
-<a id="credit" href="https://www.scientificamerican.com/article/the-neurobiology-of-love/" target="_blank" rel="noopener">prairie voles · Sue Carter</a>
+<a id="credit" href="https://www.scientificamerican.com/article/the-neurobiology-of-love/" target="_blank" rel="noopener">prairie voles · studied by Sue Carter</a>
 <div id="end">
   <button class="btn" id="again">again</button>
   <a class="btn hot" href="all-games.html">all games →</a>
@@ -118,20 +118,20 @@ nav .right{display:flex;gap:10px;align-items:center}
    4. ASK     who did the caring?
    ══ */
 const TEXT = {
-  start:'tap the robot',
-  reveal:['six instructions.', ()=>launch(), 'it understood none of it.', 'care is not in the instructions.'],
+  start:'tap to give the robot an instruction',
+  reveal:['you gave the robot six instructions.', ()=>launch(), 'the robot understood none of them.', 'care is not in the instructions.'],
   learn:'tap to learn', care:'keep the vole pair close', cared:'care is staying close.',
   ask:'who did the caring?',
-  ceo:'look again. the human did.', human:'yes. no instruction contains it.'
+  ceo:'look again. the human did the caring.', human:'yes. no instruction contains care.'
 };
 const OPS=['lift','pour','rock','fold','soothe','hold'];
 const LEARN=[
- {"front": "noticing", "fact": "Care starts with noticing a need, wrote Joan Tronto.", "src": "Internet Encyclopedia of Philosophy", "url": "https://iep.utm.edu/care-ethics/"},
- {"front": "responding", "fact": "Good care means seeing it from the other person’s side.", "src": "Internet Encyclopedia of Philosophy", "url": "https://iep.utm.edu/care-ethics/"},
- {front:'oxytocin', fact:"It helps prairie voles bond, Sue Carter’s group found.", src:'Scientific American', url:'https://www.scientificamerican.com/article/the-neurobiology-of-love/'},
- {front:'touch', fact:"Prairie voles console each other through touch.", src:'Scientific American', url:'https://www.scientificamerican.com/article/the-neurobiology-of-love/'},
- {front:"aides", fact:"Many US home care workers are women of color and immigrants.", src:"PHI", url:"https://www.phinational.org/", who:true},
- {front:"laughter", fact:"Marina Davila Ross tickled young apes. They laughed.", src:"NPR, 2009", url:"https://www.npr.org/2009/06/04/104952197/do-apes-laugh-when-tickled", play:true}
+ {"front": "noticing", "fact": "Care starts with noticing that someone needs something, wrote Joan Tronto.", "src": "Internet Encyclopedia of Philosophy", "url": "https://iep.utm.edu/care-ethics/"},
+ {"front": "responding", "fact": "Good care means seeing the need from the other person’s side.", "src": "Internet Encyclopedia of Philosophy", "url": "https://iep.utm.edu/care-ethics/"},
+ {front:'oxytocin', fact:"Oxytocin is a hormone. It helps pairs of prairie voles bond, Sue Carter’s group found.", src:'Scientific American', url:'https://www.scientificamerican.com/article/the-neurobiology-of-love/'},
+ {front:'touch', fact:"Prairie voles are small animals like mice. They console each other through touch.", src:'Scientific American', url:'https://www.scientificamerican.com/article/the-neurobiology-of-love/'},
+ {front:"aides", fact:"Home care aides look after people at home. In the US, many are women of color and immigrants.", src:"PHI", url:"https://www.phinational.org/", who:true},
+ {front:"laughter", fact:"Marina Davila Ross tickled young apes. The apes laughed.", src:"NPR, 2009", url:"https://www.npr.org/2009/06/04/104952197/do-apes-laugh-when-tickled", play:true}
 ];
 const BOT_IDX=32, ANSWER_KEY='cb33-answers';
 /* PHOTOGRAPHS: same convention as the deck: images/carebot33demo_01.png and on */
@@ -164,11 +164,11 @@ function learnStep(){
   return new Promise(done=>{
     const grid=document.getElementById('learnGrid'), box=document.getElementById('learn');
     const bg=['#fff0f4','#e3ecf8','#e4efdc','#f9d3df'];
-    grid.innerHTML=''; let opened=0;
+    grid.innerHTML='<div class="topic"><b>about '+BOTGAME.topic+'</b>'+BOTGAME.about+'<small>'+TEXT.learn+'</small></div>'; let opened=0;
     const go=document.createElement('button'); go.className='btn hot go'; go.textContent='→'; go.setAttribute('aria-label','next');
     LEARN.forEach((c,i)=>{
-      const b=document.createElement('button'); b.className='flip'; if(c.play) b.classList.add('play'); if(c.who) b.classList.add('who'); b.setAttribute('aria-label',c.front);
-      b.innerHTML='<div class="in"><div class="f" style="background:'+bg[i%4]+'"><span>'+c.front+'</span><small>'+(c.left?'tap · care left out':'tap')+'</small></div><div class="b">'+(c.photo?'<i class="pics">'+[].concat(c.photo).map(f=>'<img src="photos/'+f.replace(/\.\w+$/,'')+'.jpg" data-f="'+f+'" alt="see the picture" onerror="picNext(this)" onclick="picOpen(event,this)">').join('')+'</i>':'')+'<span>'+c.fact+'</span><a href="'+c.url+'" target="_blank" rel="noopener">'+c.src+'</a></div></div>';
+      const b=document.createElement('button'); b.className='flip'; if(c.play) b.classList.add('play'); if(c.who) b.classList.add('who'); if(c.wide) b.classList.add('wide'); b.setAttribute('aria-label',c.front);
+      b.innerHTML='<div class="in"><div class="f" style="background:'+bg[i%4]+'"><span>'+c.front+'</span><small>'+(c.play?'animals play too · tap':c.left?'built without care · tap':'tap')+'</small></div><div class="b">'+'<span class="term">'+c.front.replace(/<[^>]+>/g,'')+(c.play?' · animals play too':'')+'</span>'+(c.photo?'<i class="pics">'+[].concat(c.photo).map(f=>'<img src="photos/'+f.replace(/\.\w+$/,'')+'.jpg" data-f="'+f+'" alt="see the picture" onerror="picNext(this)" onclick="picOpen(event,this)">').join('')+'</i>':'')+'<span>'+c.fact+'</span><a href="'+c.url+'" target="_blank" rel="noopener">'+c.src+'</a></div></div>';
       b.onclick=e=>{ if(e.target.tagName==='A') return; if(!b.classList.contains('open')){ b.classList.add('open'); if(++opened===LEARN.length) go.classList.add('on'); } };
       grid.appendChild(b);
     });
@@ -530,7 +530,7 @@ host.addEventListener('click',e=>{
 async function reveal(){
   state='reveal';
   await wait(1500);
-  for(const line of TEXT.reveal){ if(typeof line==='function') line(); else { say(line); await wait(2400); } }
+  for(const line of TEXT.reveal){ if(typeof line==='function') line(); else { say(line); await wait(3100); } }
   await wait(300);
   frames.forEach(f=>f.classList.remove('on'));
   say(TEXT.learn); await learnStep();
@@ -655,7 +655,7 @@ const GAMEPATH=(()=>{
 })();
 </script>
 <!-- /path -->
-<script>const BOTGAME={num:"39",bot:"Marion Donovan",botWho:"she patented a waterproof diaper cover in 1951.<br><b>it keeps a baby, and the bed, dry.</b>",maker:"the Rope Mother bot",makerWho:"Margaret Hamilton got the Apollo programs right.",total:50,title:"ceo robot human",next:"bot-game-40.html",skill:"caring without instructions"};</script>
+<script>const BOTGAME={topic:"what care needs",about:"a robot can follow instructions for care and still not understand care.",num:"39",bot:"Marion Donovan",botWho:"she patented a waterproof diaper cover in 1951.<br><b>it keeps a baby, and the bed, dry.</b>",maker:"the Rope Mother bot",makerWho:"Margaret Hamilton, called the “Rope Mother,” got the Apollo programs right.",total:50,title:"ceo robot human",next:"bot-game-40.html",skill:"caring without instructions"};</script>
 <!-- ══ BOT GAMES · HUMANITY PRACTICE ═══════════════════════════
      The frame for every game-HIT: the bots of 3055 sent it to the CEO in 2026. The player is a HUMAN.
      The bots do not know how humans CARE; the player shows them: makes things, is a little messy, is not automatic.
@@ -681,6 +681,7 @@ const GAMEPATH=(()=>{
 .bgBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .bgBtn[disabled]{opacity:.4;cursor:default}
 @media (max-width:560px){#bgMake{padding-top:92px!important;padding-bottom:8px!important}#bgMake .bgCard{padding:12px 16px 14px}}
+.bgTopic{display:block;background:#fff0f4;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 12px;margin:10px 0 0;font-size:15px;font-weight:700;line-height:1.3}.bgTopic b{display:block;font-size:19px;font-weight:900;color:var(--berry,#8c1b4c);line-height:1.15;margin-bottom:3px}
 #bgMakeLine{font-size:clamp(17px,2.6vw,21px);line-height:1.7;margin-bottom:8px}#bgMakeLine .thing{white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 10px}#bgMakeLine .sum{display:block;color:var(--berry);font-size:1.2em;line-height:1.3;margin-top:4px}
 #bgPad{display:block;margin:0 auto 14px;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;touch-action:none;cursor:crosshair;max-width:100%}
 .bgInks{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
@@ -726,7 +727,7 @@ const GAMEPATH=(()=>{
 const BG_TEXT = {
   line1:   'you are a <b>human</b>. show the bots how you <b>CARE</b>.',
   line2:   'meet <b>{bot}</b>.<small style="margin:10px 0 0;font-size:16px;line-height:1.35">{who}</small>',
-  line3:   '<b>{title}</b><small style="margin:10px 0 0;font-size:16px;line-height:1.35">today’s human skill: {skill}<br><br><b style="color:var(--ink)">made by {maker}.</b><br>{makerWho}</small>',
+  line3:   '<b>{title}</b><small class="bgTopic"><b>this game is about {topic}.</b>{about}</small><small style="margin:10px 0 0;font-size:16px;line-height:1.35">today’s human skill: {skill}<br><br><b style="color:var(--ink)">made by {maker}.</b><br>{makerWho}</small>',
   ok:      'ok',
   start:   'start',
   tended:  ['boop','there there','pat pat','mmhm','shhh'],
@@ -734,7 +735,7 @@ const BG_TEXT = {
   /* the last drawing: THINGS are in this game. The player combines them into a technology built with care. */
   things:  ["robot", "diaper cover", "vole", "honeyguide"],
   make:    'a technology built with care',
-  makeSm:  'combine them. draw what only a human can draw. be playful, zany, impossible. care for people and the earth.',
+  makeSm:  'combine these things. draw what only a human can draw. be playful, zany, impossible. care for people and the earth.',
   done:    'send',
   log:     'sent to 3055',
   human:   'humanity: {p}%',
@@ -753,7 +754,7 @@ let stage=0; line.innerHTML=BG_TEXT.line1; go.textContent=BG_TEXT.ok;
 go.onclick=()=>{
   stage++;
   if(stage===1){ line.innerHTML=BG_TEXT.line2.replace('{bot}',B.bot).replace('{who}',B.botWho); go.textContent=BG_TEXT.ok; }
-  else if(stage===2){ line.innerHTML=BG_TEXT.line3.replace('{title}',B.title).replace('{skill}',B.skill).replace('{maker}',B.maker).replace('{makerWho}',B.makerWho); go.textContent=BG_TEXT.start; }
+  else if(stage===2){ line.innerHTML=BG_TEXT.line3.replace('{title}',B.title).replace('{topic}',B.topic.replace(/\?$/,'')).replace('{about}',B.about).replace('{skill}',B.skill).replace('{maker}',B.maker).replace('{makerWho}',B.makerWho); go.textContent=BG_TEXT.start; }
   else { intro.style.display='none'; on=true; hand.innerHTML=HAND; hand.style.display='flex'; }
 };
 
@@ -884,7 +885,7 @@ const again=$('again'); if(again) again.addEventListener('click',()=>{ made=fals
 <div id="bgQ" style="position:fixed;inset:0;z-index:97;display:none;align-items:center;justify-content:center;background:rgba(13,38,6,.45);padding:20px"><div class="bgCard">
   <div class="antBadge" style="background:#c93f74;animation:none">one more thing</div>
   <h2 id="qText" style="font-size:clamp(19px,3.2vw,26px);margin-bottom:10px"></h2>
-  <small class="antWho" style="display:block;font-weight:700;font-size:12px;color:var(--ink2);margin-bottom:10px">goes to the bots. no full names, please.</small>
+  <small class="antWho" style="display:block;font-weight:700;font-size:12px;color:var(--ink2);margin-bottom:10px">your answer goes to the bots. no full names, please.</small>
   <textarea id="qAns" rows="3" maxlength="280" style="width:100%;font:inherit;font-weight:700;font-size:16px;border:2.5px solid var(--ink);border-radius:12px;padding:10px;resize:none;margin-bottom:12px"></textarea>
   <div class="antBtns"><button class="bgBtn" id="qSend">send it</button><button class="bgBtn antBad" id="qSkip">skip</button></div>
 </div></div>
@@ -896,8 +897,8 @@ const again=$('again'); if(again) again.addEventListener('click',()=>{ made=fals
    The player chooses. Choices save to localStorage 'botgames-antagonists' and to
    BOTGAMES_DB/antagonistVotes.json, and the deck's directions slide shows the tally. */
 (()=>{
-const ANT={"optimizer": {"name": "The Optimizer", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M27 6 h10 l2 8 6 3 8 -4 6 9 -6 6 v8 l6 6 -6 9 -8 -4 -6 3 -2 8 h-10 l-2 -8 -6 -3 -8 4 -6 -9 6 -6 v-8 l-6 -6 6 -9 8 4 6 -3Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"39\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M24 41 H40\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#14284b", "who": "it thinks care is waste.", "btn": "let the Optimizer do it", "cost": "it is perfect, and empty.", "taunts": ["why so slow?", "care is a waste."], "ceo": "skip it. no one is watching."}, "recorder": {"name": "The Recorder", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 18 H44 V50 H6Z\" fill=\"#5a6b7a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 28 L58 20 V48 L44 40Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"10\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"13\" cy=\"11\" r=\"5\" fill=\"#c93f74\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#5a6b7a", "who": "it records care and understands none of it.", "btn": "let the Recorder copy it", "cost": "it copied every line. it does not know why.", "taunts": ["i copy every motion.", "your feelings are noise."], "ceo": "skip the feeling. i have every motion of care on file. i just don’t know when to stop."}, "credit": {"name": "The Credit Taker", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 12 H34 L58 34 L38 57 L6 34Z\" fill=\"#f3a9c4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"20\" r=\"3.5\" fill=\"#fff\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 40 Q34 46 41 38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8c1b4c", "who": "it signs its name on what women made.", "btn": "let the Credit Taker sign it", "cost": "now no one knows who made it.", "taunts": ["nice idea. i’ll take it.", "who will remember her?"], "ceo": "do it, then say someone else did it."}, "board": {"name": "The Board", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M15 6 H49 V36 H15Z\" fill=\"#c05839\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36 H54 V44 H10Z\" fill=\"#8a4a1a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44 V59 M50 44 V59\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 29 H38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#2f5aa8", "who": "a table of chairs that all look the same.", "btn": "let the Board approve one", "cost": "they approved a stock image.", "taunts": ["please hurry.", "is this on the roadmap?"], "ceo": "not now. the quarter ends friday."}, "default": {"name": "The Default", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 9 H58 V44 H30 L17 57 V44 H6Z\" fill=\"#fff0f4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"41\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M20 30 Q32 42 44 30\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#e0578a", "who": "the voice that always says yes.", "btn": "let the Default do it", "cost": "it drew what it was told, and smiled.", "taunts": ["happy to help! with anything!", "sure! i can do that!"], "ceo": "smile and say yes to whatever they ask."}, "headline": {"name": "The Headline", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 10 H58 V54 H6Z\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 19 H51\" fill=\"#0d2606\" stroke=\"#0d2606\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"40\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M25 45 Q32 39 39 45\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#c05839", "who": "it decides the story before anyone tells it.", "btn": "let the Headline write it", "cost": "the drawing is gone under the words.", "taunts": ["breaking: care is outdated.", "please hold for framing."], "ceo": "do it for the cameras, not for the person."}, "static": {"name": "The Static", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 18 H56 V54 H8Z\" fill=\"#8fb0e0\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 18 L20 5 M32 18 L45 6\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 36 l6 -9 6 16 6 -16 6 16 6 -14 5 7\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8a8a96", "who": "the forgetting. it eats messages.", "btn": "let the Static take it", "cost": "kssshhh. nothing arrived.", "taunts": ["kssshhh… forget it…", "…no one is listening…"], "ceo": "kssshhh… forget the message…"}};
-const MINE={"a": "recorder", "offer": "i recorded it. understanding is optional."};
+const ANT={"optimizer": {"name": "The Optimizer", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M27 6 h10 l2 8 6 3 8 -4 6 9 -6 6 v8 l6 6 -6 9 -8 -4 -6 3 -2 8 h-10 l-2 -8 -6 -3 -8 4 -6 -9 6 -6 v-8 l-6 -6 6 -9 8 4 6 -3Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"39\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M24 41 H40\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#14284b", "who": "this machine thinks care is a waste of time.", "btn": "let the Optimizer do it", "cost": "the Optimizer’s drawing is perfect, and empty.", "taunts": ["why so slow?", "care is a waste."], "ceo": "skip it. no one is watching."}, "recorder": {"name": "The Recorder", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 18 H44 V50 H6Z\" fill=\"#5a6b7a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 28 L58 20 V48 L44 40Z\" fill=\"#c9ced6\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"10\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"34\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"13\" cy=\"11\" r=\"5\" fill=\"#c93f74\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#5a6b7a", "who": "this machine records care and understands none of it.", "btn": "let the Recorder copy it", "cost": "the Recorder copied every line. it does not know why people draw.", "taunts": ["i copy every motion.", "your feelings are noise."], "ceo": "skip the feeling. i have every motion of care on file. i just don’t know when to stop."}, "credit": {"name": "The Credit Taker", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 12 H34 L58 34 L38 57 L6 34Z\" fill=\"#f3a9c4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"20\" r=\"3.5\" fill=\"#fff\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"29\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 40 Q34 46 41 38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8c1b4c", "who": "this one signs its own name on what women made.", "btn": "let the Credit Taker sign it", "cost": "now no one knows who made the drawing.", "taunts": ["nice idea. i’ll take it.", "who will remember her?"], "ceo": "do it, then say someone else did it."}, "board": {"name": "The Board", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M15 6 H49 V36 H15Z\" fill=\"#c05839\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 36 H54 V44 H10Z\" fill=\"#8a4a1a\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 44 V59 M50 44 V59\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"38\" cy=\"19\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M26 29 H38\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#2f5aa8", "who": "a company board where everyone looks the same.", "btn": "let the Board approve one", "cost": "the Board picked a stock image, not your drawing.", "taunts": ["please hurry.", "is this on the roadmap?"], "ceo": "not now. the quarter ends friday."}, "default": {"name": "The Default", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 9 H58 V44 H30 L17 57 V44 H6Z\" fill=\"#fff0f4\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"41\" cy=\"22\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M20 30 Q32 42 44 30\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#e0578a", "who": "the machine voice that always says yes.", "btn": "let the Default do it", "cost": "the Default drew what it was told, and smiled.", "taunts": ["happy to help! with anything!", "sure! i can do that!"], "ceo": "smile and say yes to whatever they ask."}, "headline": {"name": "The Headline", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 10 H58 V54 H6Z\" fill=\"#fff8f3\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 19 H51\" fill=\"#0d2606\" stroke=\"#0d2606\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><circle cx=\"40\" cy=\"33\" r=\"3.4\" fill=\"#0d2606\"/><path d=\"M25 45 Q32 39 39 45\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#c05839", "who": "this headline decides the story before anyone tells it.", "btn": "let the Headline write it", "cost": "the drawing is gone under the words.", "taunts": ["breaking: care is outdated.", "please hold for framing."], "ceo": "do it for the cameras, not for the person."}, "static": {"name": "The Static", "icon": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 18 H56 V54 H8Z\" fill=\"#8fb0e0\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M32 18 L20 5 M32 18 L45 6\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 36 l6 -9 6 16 6 -16 6 16 6 -14 5 7\" fill=\"none\" stroke=\"#0d2606\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "color": "#8a8a96", "who": "the noise that makes people forget. it eats messages.", "btn": "let the Static take it", "cost": "kssshhh. no drawing arrived.", "taunts": ["kssshhh… forget it…", "…no one is listening…"], "ceo": "kssshhh… forget the message…"}};
+const MINE={"a": "recorder", "offer": "i recorded the care. understanding it is optional."};
 const QUESTION="what does care need?";
 const A=ANT[MINE.a]; if(!A) return;
 const $=id=>document.getElementById(id), num=(typeof BOTGAME!=='undefined'&&BOTGAME.num)||'';
@@ -925,10 +926,10 @@ function open(){
 }
 new MutationObserver(()=>{ if(make.style.display==='flex') open(); }).observe(make,{attributes:true,attributeFilter:['style']});
 $('antYes').onclick=()=>{ save('antagonist');
-  $('antLine').textContent=A.cost; $('antWho').textContent='the bots need yours.';
+  $('antLine').textContent=A.cost; $('antWho').textContent='the bots need a drawing by you.';
   $('antYes').style.display='none'; $('antNo').textContent='i\u2019ll draw.'; };
 $('antNo').onclick=()=>{ if($('antYes').style.display!=='none') save('human');
-  $('antLine').textContent='the bots felt that.'; $('antWho').textContent=''; $('antBtns').style.display='none';
+  $('antLine').textContent='good. the bots need a human’s drawing.'; $('antWho').textContent=''; $('antBtns').style.display='none';
   setTimeout(()=>{ ov.style.display='none'; askQ(); },1100); };
 /* one more question that gathers humanity: saved to localStorage 'botgames-answers' and BOTGAMES_DB/humanAnswers.json */
 function askQ(){
@@ -1074,14 +1075,32 @@ function botMove(el,num){ const m=BOT_MOVES[num]; if(!m||!el.animate||matchMedia
 })();
 </script>
 <!-- /background picture -->
+<style>
+/* each card keeps its term on the back, and grows to fit its words. The page says what the cards are about. */
+#learn,#learn.on{padding-top:84px}
+body:has(#learn.on) #say{opacity:0;visibility:hidden}
+#learn .grid .flip .f small{color:var(--ink)}#learn .grid .flip.who .f small{color:#fff}
+#learn .grid .flip,#learn .grid .flip.who,#learn .grid .flip.play{height:auto;display:grid;min-height:112px}
+#learn .grid .flip.wide{grid-column:1/-1}
+.flip .in{display:grid;height:auto}
+.flip .f,.flip .b{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.flip .b .term{font-size:13px!important;font-weight:900;color:var(--berry,#8c1b4c)}
+.flip .b:has(.pics) .term{grid-column:2}.flip .b:has(.pics) .pics{grid-row:1/4}
+#learn .topic{grid-column:1/-1;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;padding:12px 18px;text-align:center;font-weight:700;font-size:16px;line-height:1.35}
+#learn .topic b{display:block;font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em;margin-bottom:4px}
+#learn .topic small{display:block;margin-top:6px;font-size:14px;font-weight:900;color:var(--berry,#8c1b4c)}
+@media (max-width:560px){#learn,#learn.on{padding-top:100px}#bgAlive #alBtns{gap:8px;flex-wrap:nowrap}#bgAlive #alBtns a,#bgAlive #alBtns button{font-size:14px;padding:11px 13px;white-space:nowrap}#bgOdd.fin{padding-top:88px;padding-bottom:10px}#bgOdd.fin .oddCard{padding:12px 16px 14px}#bgOdd.fin .oddTag small{display:none}#bgOdd.fin .oddTag{margin-bottom:6px}#bgOdd.fin #oddMsg{margin-top:4px}#oddEnd p{margin:5px 0!important}}
+</style>
 <!-- strange care -->
 <style>
 #bgOdd{position:fixed;inset:0;z-index:94;display:none;overflow-y:auto;padding:76px 16px 20px;background:color-mix(in srgb,var(--paper) 92%,transparent)}
 #bgOdd.on{display:flex}
 @media (max-width:560px){#bgOdd{padding-top:104px}}
 #bgOdd .oddCard{margin:auto;width:100%;max-width:560px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:18px 20px 20px;text-align:center}
-#bgOdd .oddTag{display:inline-block;font-weight:900;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:8px}
-#bgOdd h2{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+#bgOdd .oddTag{margin-bottom:8px;color:var(--ink)}
+#bgOdd .oddTag b{display:block;font-weight:900;font-size:clamp(30px,6vw,44px);line-height:1.02;letter-spacing:-.03em}
+#bgOdd .oddTag small{display:block;font-weight:700;font-size:13px;margin-top:4px;color:var(--ink2,var(--ink))}
+#bgOdd h2{font-weight:800;font-size:clamp(17px,2.6vw,21px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
 #oddStage{display:block;width:100%;padding:0;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;cursor:pointer;background:none;touch-action:manipulation}
 #oddStage:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
 #oddStage.ready{box-shadow:0 0 0 5px var(--marigold)}
@@ -1120,15 +1139,105 @@ function botMove(el,num){ const m=BOT_MOVES[num]; if(!m||!el.animate||matchMedia
    games not listed there take turns through ODD in order. */
 (()=>{
 const ODD=[
- {"id": "cockatoo", "name": "the Goffin’s cockatoo", "ask": "he wants the nut on the other side. tap when he looks at it.", "wait": "let him think.", "steps": ["he bites a splinter off the beam.", "it reaches.", "he made his own tool."], "cared": "care is giving someone time to invent.", "fact": "Figaro, a cockatoo in a lab near Vienna, bit a splinter from a beam and raked in a nut.", "src": "University of Oxford", "url": "https://www.ox.ac.uk/node/10968", "who": "Alice Auersperg", "did": "led the study. She did not expect him to make a tool by himself.", "whoSrc": "University of Oxford", "whoUrl": "https://www.ox.ac.uk/node/10968"},
- {"id": "honeybee", "name": "the honeybee", "ask": "she found flowers. she dances the way there. tap when she waggles.", "wait": "wait for the waggle.", "steps": ["this direction.", "this far.", "now the others know the way."], "cared": "care is telling the others.", "fact": "Her dance gives the direction and the distance.", "src": "Virginia Tech", "url": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html", "who": "Margaret Couvillon", "did": "films the dances to learn how bees tell each other where to go.", "whoSrc": "Virginia Tech", "whoUrl": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html"},
- {"id": "lyrebird", "name": "the superb lyrebird", "ask": "it sings with sounds it has heard. tap when it listens.", "wait": "wait. it is listening.", "steps": ["one bird’s call.", "then another’s.", "a whole flock, in one voice."], "cared": "care is listening first.", "fact": "One male lyrebird can copy the alarm calls of a whole mixed flock.", "src": "University of Wollongong", "url": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php", "who": "Anastasia Dalziell", "did": "recorded what lyrebirds copy, and when they do it.", "whoSrc": "University of Wollongong", "whoUrl": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php"},
- {"id": "larvacean", "name": "the giant larvacean", "ask": "it builds its own house out of mucus. tap when it beats its tail.", "wait": "wait for the tail.", "steps": ["the inner rooms.", "the outer walls.", "home. tomorrow it will build another."], "cared": "care is building it again.", "fact": "The house filters its food. When it clogs, about once a day, the larvacean leaves it.", "src": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/smart-news/scientists-tour-snot-palaces-deep-180975057/", "who": "Kakani Katija", "did": "scanned the houses with lasers, with her team in Monterey Bay.", "whoSrc": "Science News", "whoUrl": "https://www.sciencenews.org/article/larvaceans-underwater-snot-palaces-boast-elaborate-plumbing"},
- {"id": "chimpdoll", "name": "the young chimpanzee", "ask": "she found a stick, and she carries it like a doll. tap when she holds it close.", "wait": "wait until she holds it.", "steps": ["held close.", "carried home.", "a small nest, just for the stick."], "cared": "care is something we practice.", "fact": "In Uganda, young chimps carry sticks to bed. One made a separate nest for its stick.", "src": "Harvard University", "url": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls", "who": "Sonya Kahlenberg", "did": "found this with Richard Wrangham, in 14 years of notes.", "whoSrc": "Harvard University", "whoUrl": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls"},
+ {
+  "id": "cockatoo",
+  "name": "the Goffin’s cockatoo",
+  "ask": "the cockatoo wants a nut he can’t reach. tap when he looks at it.",
+  "wait": "let him think.",
+  "steps": [
+   "he bites a splinter off the beam.",
+   "it reaches.",
+   "he made his own tool."
+  ],
+  "cared": "care is giving someone time to invent.",
+  "fact": "Figaro, a cockatoo in a lab near Vienna, bit a splinter from a beam and raked in a nut.",
+  "src": "University of Oxford",
+  "url": "https://www.ox.ac.uk/node/10968",
+  "who": "Alice Auersperg",
+  "did": "led this study. She did not expect the bird to make a tool by himself.",
+  "whoSrc": "University of Oxford",
+  "whoUrl": "https://www.ox.ac.uk/node/10968"
+ },
+ {
+  "id": "honeybee",
+  "name": "the honeybee",
+  "ask": "this bee found flowers. she dances to tell the others where. tap when she waggles.",
+  "wait": "wait for the waggle.",
+  "steps": [
+   "this direction.",
+   "this far.",
+   "now the others know the way."
+  ],
+  "cared": "care is telling the others.",
+  "fact": "A honeybee’s dance tells the others which way to fly, and how far.",
+  "src": "Virginia Tech",
+  "url": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html",
+  "who": "Margaret Couvillon",
+  "did": "films the dances to learn how bees tell each other where to go.",
+  "whoSrc": "Virginia Tech",
+  "whoUrl": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html"
+ },
+ {
+  "id": "lyrebird",
+  "name": "the superb lyrebird",
+  "ask": "the lyrebird sings with sounds it has heard. tap when it listens.",
+  "wait": "wait. it is listening.",
+  "steps": [
+   "one bird’s call.",
+   "then another’s.",
+   "a whole flock, in one voice."
+  ],
+  "cared": "care is listening first.",
+  "fact": "One male lyrebird can copy the alarm calls of a whole mixed flock.",
+  "src": "University of Wollongong",
+  "url": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php",
+  "who": "Anastasia Dalziell",
+  "did": "recorded which sounds lyrebirds copy, and when.",
+  "whoSrc": "University of Wollongong",
+  "whoUrl": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php"
+ },
+ {
+  "id": "larvacean",
+  "name": "the giant larvacean",
+  "ask": "this small sea animal builds a house out of mucus. tap when it beats its tail.",
+  "wait": "wait for the tail.",
+  "steps": [
+   "the inner rooms.",
+   "the outer walls.",
+   "home. tomorrow it will build another."
+  ],
+  "cared": "care is building it again.",
+  "fact": "The larvacean’s house filters its food. When the house clogs, about once a day, the larvacean leaves it.",
+  "src": "Smithsonian Magazine",
+  "url": "https://www.smithsonianmag.com/smart-news/scientists-tour-snot-palaces-deep-180975057/",
+  "who": "Kakani Katija",
+  "did": "scanned larvacean houses with lasers, with her team in Monterey Bay.",
+  "whoSrc": "Science News",
+  "whoUrl": "https://www.sciencenews.org/article/larvaceans-underwater-snot-palaces-boast-elaborate-plumbing"
+ },
+ {
+  "id": "chimpdoll",
+  "name": "the young chimpanzee",
+  "ask": "this young chimp carries a stick like a doll. tap when she holds the stick close.",
+  "wait": "wait until she holds it.",
+  "steps": [
+   "held close.",
+   "carried home.",
+   "a small nest, just for the stick."
+  ],
+  "cared": "care is something we practice.",
+  "fact": "In Uganda, young chimps carry sticks to bed. One made a separate nest for its stick.",
+  "src": "Harvard University",
+  "url": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls",
+  "who": "Sonya Kahlenberg",
+  "did": "found this with Richard Wrangham, in 14 years of notes.",
+  "whoSrc": "Harvard University",
+  "whoUrl": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls"
+ },
  {
   "id": "pearlfish",
   "name": "the pearlfish",
-  "ask": "it needs a place to hide. tap when the sea cucumber opens.",
+  "ask": "the pearlfish needs a place to hide. tap when the sea cucumber opens.",
   "wait": "wait for it to breathe.",
   "steps": [
    "tail first.",
@@ -1136,18 +1245,18 @@ const ODD=[
    "the pearlfish is home."
   ],
   "cared": "care is making room for someone.",
-  "fact": "Pearlfish slip in through a sea cucumber’s bottom.",
+  "fact": "A pearlfish hides inside a sea cucumber. It slips in through the sea cucumber’s bottom.",
   "src": "Live Science",
   "url": "https://www.livescience.com/animals/fish/pearlfish-the-eel-like-fish-that-lives-up-a-sea-cucumber-s-butt",
   "who": "Mercedes González-Wangüemert",
-  "did": "studied sea cucumbers and the pearlfish inside.",
+  "did": "studied sea cucumbers and the pearlfish that live inside them.",
   "whoSrc": "CCMAR, Portugal",
   "whoUrl": "https://ccmar.ualg.pt/en/news/note-condolence-death-mercedes-gonzalez-wanguemert"
  },
  {
   "id": "seaslug",
   "name": "the sea slug",
-  "ask": "it needs to let go of its body. tap when it wiggles.",
+  "ask": "this sea slug needs to let go of its body. tap when the slug wiggles.",
   "wait": "it is not ready to let go.",
   "steps": [
    "the neck loosens.",
@@ -1155,18 +1264,18 @@ const ODD=[
    "the head crawls off and grows a new body."
   ],
   "cared": "care is letting go, and starting again.",
-  "fact": "Its head crawls off and grows a new body in about three weeks.",
+  "fact": "This sea slug’s head can crawl off and grow a new body in about three weeks.",
   "src": "EurekAlert",
   "url": "https://www.eurekalert.org/news-releases/504815",
   "who": "Sayaka Mitoh",
-  "did": "saw it happen in the Yusa Lab in Japan.",
+  "did": "saw a slug’s head do this in the Yusa Lab in Japan.",
   "whoSrc": "CBC",
   "whoUrl": "https://www.cbc.ca/news/technology/sea-slug-regeneration-1.5942055"
  },
  {
   "id": "mola",
   "name": "the mola mola",
-  "ask": "help this baby get very, very big. tap when a snack drifts by.",
+  "ask": "help this baby fish get very, very big. tap when a snack drifts by.",
   "wait": "no snack yet.",
   "steps": [
    "a little bigger.",
@@ -1174,18 +1283,18 @@ const ODD=[
    "a giant."
   ],
   "cared": "care is many small meals, for a long time.",
-  "fact": "A grown mola can weigh 60 million times what it did when it hatched.",
+  "fact": "A grown mola, or ocean sunfish, can weigh 60 million times what it did when it hatched.",
   "src": "National Geographic",
   "url": "https://education.nationalgeographic.org/resource/funky-fish/",
   "who": "Tierney Thys",
-  "did": "followed molas around the world.",
+  "did": "followed molas around the world to study them.",
   "whoSrc": "Mongabay",
   "whoUrl": "https://news.mongabay.com/2026/05/tierney-thys-marine-biologist-and-interpreter-of-the-sunfish/"
  },
  {
   "id": "shrew",
   "name": "the shrew",
-  "ask": "winter is coming. shrink its brain. tap when the drops move.",
+  "ask": "winter is coming. help the shrew shrink its brain. tap when the drops move.",
   "wait": "slow down. it is saving energy.",
   "steps": [
    "a little smaller.",
@@ -1193,18 +1302,18 @@ const ODD=[
    "spring! it grows back."
   ],
   "cared": "care is needing less for a while, and growing back.",
-  "fact": "Its brain shrinks for winter and grows back in spring.",
+  "fact": "A shrew’s brain shrinks for winter and grows back in spring.",
   "src": "Max Planck Society",
   "url": "https://www.mpg.de/25258209/rare-seasonal-brain-shrinkage-in-shrews-is-driven-by-water-loss",
   "who": "Cecilia Baldoni",
-  "did": "scanned the same shrews in summer and winter.",
+  "did": "scanned the brains of the same shrews in summer and winter.",
   "whoSrc": "EurekAlert",
   "whoUrl": "https://www.eurekalert.org/news-releases/1096129"
  },
  {
   "id": "toadlet",
   "name": "the pumpkin toadlet",
-  "ask": "toadlets can’t hear this song. tap when the throat fills up.",
+  "ask": "these toadlets can’t hear their own song. tap when the throat fills up.",
   "wait": "nothing to see yet.",
   "steps": [
    "someone looks up.",
@@ -1212,18 +1321,18 @@ const ODD=[
    "they found each other."
   ],
   "cared": "care is finding another way to reach someone.",
-  "fact": "They may watch the bright throat instead.",
+  "fact": "Pumpkin toadlets can’t hear each other sing. They may watch the bright throat instead.",
   "src": "Science News Explores",
   "url": "https://www.snexplores.org/article/pumpkin-toadlets-cant-hear-themselves-talk",
   "who": "Sandra Goutte",
-  "did": "tested what toadlets hear and feel.",
+  "did": "tested what pumpkin toadlets hear and feel.",
   "whoSrc": "Science News Explores",
   "whoUrl": "https://www.snexplores.org/article/pumpkin-toadlets-cant-hear-themselves-talk"
  },
  {
   "id": "wrasse",
   "name": "the cleaner fish",
-  "ask": "the big fish is jumpy. dance for it. tap when the mouth opens.",
+  "ask": "the cleaner fish needs to calm a big, jumpy fish. tap when the big fish opens its mouth.",
   "wait": "wait for the mouth.",
   "steps": [
    "a tickle.",
@@ -1231,18 +1340,18 @@ const ODD=[
    "calm. nobody gets eaten."
   ],
   "cared": "care is a gentle touch.",
-  "fact": "Cleaner fish dance more for a hungry fish.",
+  "fact": "Cleaner fish eat pests off bigger fish. They dance more for a hungry fish.",
   "src": "University of Queensland",
   "url": "https://news.uq.edu.au/2004-07-27-dancing-their-way-out-fishy-situation",
   "who": "Lexa Grutter",
-  "did": "watched them on the Great Barrier Reef.",
+  "did": "watched cleaner fish on the Great Barrier Reef.",
   "whoSrc": "University of Queensland",
   "whoUrl": "https://news.uq.edu.au/2004-07-27-dancing-their-way-out-fishy-situation"
  },
  {
   "id": "wombat",
   "name": "the wombat",
-  "ask": "it is leaving a message. tap when it squeezes.",
+  "ask": "the wombat is leaving a message in poop. tap when the wombat squeezes.",
   "wait": "do not rush a wombat.",
   "steps": [
    "one cube.",
@@ -1250,18 +1359,18 @@ const ODD=[
    "message sent."
   ],
   "cared": "care is leaving a sign that you were here.",
-  "fact": "Wombat poop is cubes. It says: i was here.",
+  "fact": "Wombat poop is shaped like cubes. It tells other wombats: i was here.",
   "src": "PBS NOVA",
   "url": "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes",
   "who": "Patricia Yang",
-  "did": "helped lead the team that found out how.",
+  "did": "helped lead the team that found out how wombats make cubes.",
   "whoSrc": "PBS NOVA",
   "whoUrl": "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
  },
  {
   "id": "caecilian",
   "name": "the caecilian",
-  "ask": "these babies eat their mother’s skin. tap when they are hungry.",
+  "ask": "baby caecilians eat their mother’s skin. tap when the babies are hungry.",
   "wait": "they are resting.",
   "steps": [
    "the first bite.",
@@ -1269,18 +1378,18 @@ const ODD=[
    "full and sleepy."
   ],
   "cared": "care is giving of yourself, and having time to grow back.",
-  "fact": "Her skin keeps being replaced as they eat it.",
+  "fact": "A mother caecilian keeps growing new skin as her babies eat it.",
   "src": "Pesquisa FAPESP",
   "url": "https://revistapesquisa.fapesp.br/en/skin-as-food/",
   "who": "Marta Antoniazzi",
-  "did": "studies them in Brazil.",
+  "did": "studies caecilians in Brazil.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2024/03/07/1236408925/researchers-have-found-an-amphibian-that-makes-milk-for-its-babies"
  },
  {
   "id": "hornbill",
   "name": "the hornbill",
-  "ask": "she is sealed in the tree with her eggs. tap when her beak opens.",
+  "ask": "this hornbill is sealed inside a tree with her eggs. tap when her beak opens.",
   "wait": "her beak is closed.",
   "steps": [
    "one fruit.",
@@ -1288,18 +1397,18 @@ const ODD=[
    "a chick! everyone eats."
   ],
   "cared": "care is coming back, again and again.",
-  "fact": "He feeds her through a slit for up to four months.",
+  "fact": "The father hornbill feeds the mother through a slit in the tree for up to four months.",
   "src": "National Wildlife",
   "url": "https://www.nwf.org/Magazines/National-Wildlife/2009/Hornbills",
   "who": "Pilai Poonswad",
-  "did": "pays people who once took chicks to guard the nests.",
+  "did": "pays people who once took hornbill chicks to guard the nests.",
   "whoSrc": "National Wildlife",
   "whoUrl": "https://www.nwf.org/Magazines/National-Wildlife/2009/Hornbills"
  },
  {
   "id": "fairywren",
   "name": "the fairywren",
-  "ask": "she is teaching her eggs a password. tap when she sings.",
+  "ask": "this bird is teaching her eggs a password. tap when she sings.",
   "wait": "listen for her.",
   "steps": [
    "one egg heard it.",
@@ -1307,18 +1416,18 @@ const ODD=[
    "they all know the password."
   ],
   "cared": "care is a song before you are born.",
-  "fact": "The chicks sing it back when they beg for food.",
+  "fact": "When they hatch, fairywren chicks sing the password back to beg for food.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/fairy-wrens-teach-secret-passwords-to-their-unborn-chicks-to-tell-them-apart-from-cuckoo-impostors",
   "who": "Diane Colombelli-Négrel",
-  "did": "recorded 15 nests around the clock.",
+  "did": "recorded 15 fairywren nests around the clock.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/fairy-wrens-teach-secret-passwords-to-their-unborn-chicks-to-tell-them-apart-from-cuckoo-impostors"
  },
  {
   "id": "dungbeetle",
   "name": "the dung beetle",
-  "ask": "it is lost without the stars. tap when they come out.",
+  "ask": "the dung beetle is lost without the stars. tap when the stars come out.",
   "wait": "too dark. wait for the stars.",
   "steps": [
    "rolling.",
@@ -1326,18 +1435,18 @@ const ODD=[
    "home, by starlight."
   ],
   "cared": "care is looking up to find the way.",
-  "fact": "Dung beetles steer by the Milky Way.",
+  "fact": "Dung beetles use the Milky Way to roll their dung in a straight line.",
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/dung-beetles-steer-milky-way",
   "who": "Marie Dacke",
-  "did": "put beetles in a planetarium.",
+  "did": "put dung beetles in a planetarium.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/dung-beetles-steer-milky-way"
  },
  {
   "id": "buryingbeetle",
   "name": "the burying beetle",
-  "ask": "these babies live in a dead mouse. tap when they beg.",
+  "ask": "baby burying beetles live in a dead mouse. tap when the babies beg.",
   "wait": "they are not begging yet.",
   "steps": [
    "one is fed.",
@@ -1345,18 +1454,18 @@ const ODD=[
    "all three are fed."
   ],
   "cared": "care can happen anywhere.",
-  "fact": "Mother and father both feed them.",
+  "fact": "Burying beetle mothers and fathers both feed their babies.",
   "src": "University of Cambridge",
   "url": "https://www.cam.ac.uk/research/news/burying-beetles-could-being-a-good-father-send-you-to-an-early-grave",
   "who": "Rebecca Kilner",
-  "did": "studies these beetle families.",
+  "did": "studies burying beetle families.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/burying-beetles-could-being-a-good-father-send-you-to-an-early-grave"
  },
  {
   "id": "poisonfrog",
   "name": "the poison frog",
-  "ask": "her tadpole lives in a leaf. tap when it wiggles.",
+  "ask": "this frog’s tadpole lives in a leaf. tap when the tadpole wiggles.",
   "wait": "it is not wiggling yet.",
   "steps": [
    "one egg to eat.",
@@ -1364,18 +1473,18 @@ const ODD=[
    "the tadpole is growing."
   ],
   "cared": "care is answering when someone asks.",
-  "fact": "She feeds it eggs that will never hatch.",
+  "fact": "A mother poison frog feeds her tadpole eggs that will never hatch.",
   "src": "Stanford",
   "url": "https://news.stanford.edu/stories/2019/11/motherly-poison-frogs-shed-light-maternal-brain",
   "who": "Lauren O’Connell",
-  "did": "leads the lab that studies these mothers’ brains.",
+  "did": "leads the lab that studies the brains of poison frog mothers.",
   "whoSrc": "Stanford",
   "whoUrl": "https://news.stanford.edu/stories/2019/11/motherly-poison-frogs-shed-light-maternal-brain"
  },
  {
   "id": "cockroach",
   "name": "the cockroach",
-  "ask": "she is pregnant, and she makes milk. tap when it comes.",
+  "ask": "this cockroach is pregnant, and she makes milk. tap when the milk comes.",
   "wait": "the milk is not ready.",
   "steps": [
    "the babies drink.",
@@ -1383,18 +1492,18 @@ const ODD=[
    "ready to be born."
   ],
   "cared": "care is where you least expect it.",
-  "fact": "Her babies drink it before they are born.",
+  "fact": "This cockroach’s babies drink her milk before they are born.",
   "src": "Entomological Society of America",
   "url": "https://entsoc.org/fellows/stay",
   "who": "Barbara Stay",
-  "did": "worked out how, with her team.",
+  "did": "worked out how cockroaches make milk, with her team.",
   "whoSrc": "Entomological Society of America",
   "whoUrl": "https://entsoc.org/fellows/stay"
  },
  {
   "id": "starmole",
   "name": "the star-nosed mole",
-  "ask": "it finds its way by touch. tap when the star wiggles.",
+  "ask": "this mole finds its way by touch. tap when its star-shaped nose wiggles.",
   "wait": "it is feeling around.",
   "steps": [
    "a worm!",
@@ -1402,18 +1511,18 @@ const ODD=[
    "dinner for the mole."
   ],
   "cared": "care is paying close attention.",
-  "fact": "Its star has over 100,000 nerve fibers, in a patch about as wide as a fingertip.",
+  "fact": "The mole’s star-shaped nose has over 100,000 nerve fibers, in a patch about as wide as a fingertip.",
   "src": "Phys.org",
   "url": "https://phys.org/news/2013-01-nose-star-nosed-mole-reveals-mammals.html",
   "who": "Diana Bautista",
-  "did": "led the study of how the star feels touch.",
+  "did": "led the study of how the star-shaped nose feels touch.",
   "whoSrc": "Phys.org",
   "whoUrl": "https://phys.org/news/2013-01-nose-star-nosed-mole-reveals-mammals.html"
  },
  {
   "id": "saiga",
   "name": "the saiga antelope",
-  "ask": "the dust is blowing. lead the herd through. tap when the wind picks up.",
+  "ask": "dust is blowing. lead the saiga herd through. tap when the wind picks up.",
   "wait": "wait for the wind.",
   "steps": [
    "the nose keeps the dust out.",
@@ -1421,7 +1530,7 @@ const ODD=[
    "two calves. the herd is together."
   ],
   "cared": "care is making it easier to breathe.",
-  "fact": "Its big, soft nose filters out the dust of the dry plains.",
+  "fact": "A saiga’s big, soft nose filters out the dust of the dry plains.",
   "src": "National Wildlife",
   "url": "https://www.nwf.org/Magazines/National-Wildlife/2004/Saga-of-the-Saiga",
   "who": "E.J. Milner-Gulland",
@@ -1432,7 +1541,7 @@ const ODD=[
  {
   "id": "proboscis",
   "name": "the proboscis monkey",
-  "ask": "he is calling through his big nose. tap when he honks.",
+  "ask": "this monkey is calling through his big nose. tap when he honks.",
   "wait": "he is taking a breath.",
   "steps": [
    "someone heard him.",
@@ -1440,18 +1549,18 @@ const ODD=[
    "everyone is here."
   ],
   "cared": "care is letting others know where you are.",
-  "fact": "His big nose helps make his calls louder and deeper.",
+  "fact": "A male proboscis monkey’s big nose helps make his calls louder and deeper.",
   "src": "Australian National University",
   "url": "https://reporter.anu.edu.au/all-stories/bigger-is-better-male-proboscis-monkeys-enhanced-noses-evolved-to-attract-mates",
   "who": "Katharine Balolia",
-  "did": "led the study, using 3D scans of museum skulls.",
+  "did": "led this study, using 3D scans of monkey skulls in museums.",
   "whoSrc": "Australian National University",
   "whoUrl": "https://reporter.anu.edu.au/all-stories/bigger-is-better-male-proboscis-monkeys-enhanced-noses-evolved-to-attract-mates"
  },
  {
   "id": "tarsier",
   "name": "the Philippine tarsier",
-  "ask": "its eyes cannot move, so its whole head turns. tap when the leaf shakes.",
+  "ask": "a tarsier’s eyes cannot move, so its whole head turns. tap when the leaf shakes.",
   "wait": "nothing is moving yet.",
   "steps": [
    "it looks right.",
@@ -1470,7 +1579,7 @@ const ODD=[
  {
   "id": "hairyfrog",
   "name": "the hairy frog",
-  "ask": "he is guarding the eggs under water. tap when his hairs wave.",
+  "ask": "this father frog is guarding his eggs under water. tap when his hairs wave.",
   "wait": "the water is still.",
   "steps": [
    "more air.",
@@ -1478,18 +1587,18 @@ const ODD=[
    "the eggs are safe."
   ],
   "cared": "care is staying, even when it is hard to breathe.",
-  "fact": "His hairs are skin. They probably help him breathe while he guards the eggs.",
+  "fact": "A hairy frog’s hairs are made of skin. They probably help him breathe while he guards the eggs.",
   "src": "EDGE of Existence",
   "url": "https://www.edgeofexistence.org/blog/x-frogs/",
   "who": "Monique Hölting",
-  "did": "helped record the first ones in Angola.",
+  "did": "helped record the first hairy frogs found in Angola.",
   "whoSrc": "Zootaxa, 2014",
   "whoUrl": "https://www.mapress.com/zootaxa/2014/f/z03779p300f.pdf"
  },
  {
   "id": "glassfrog",
   "name": "the glass frog",
-  "ask": "the eggs are drying out. help him keep them wet. tap when the drops fall.",
+  "ask": "the glass frog’s eggs are drying out. help him wet them. tap when the drops fall.",
   "wait": "no drops yet.",
   "steps": [
    "a little wetter.",
@@ -1497,18 +1606,18 @@ const ODD=[
    "the eggs are ready."
   ],
   "cared": "care is showing up every night.",
-  "fact": "The fathers guard the eggs and keep them wet for weeks.",
+  "fact": "Glass frog fathers guard their eggs and keep them wet for weeks.",
   "src": "Valencia-Aguilar and others, 2021",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809452",
   "who": "Anyelet Valencia-Aguilar",
-  "did": "found that some fathers care for other eggs too.",
+  "did": "found that some glass frog fathers care for other frogs’ eggs too.",
   "whoSrc": "the study",
   "whoUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809452"
  },
  {
   "id": "molerat",
   "name": "the naked mole-rat",
-  "ask": "the pup is new here. teach it the colony’s chirp. tap when the big one chirps.",
+  "ask": "this mole-rat pup is new. teach it the group’s chirp. tap when the big one chirps.",
   "wait": "listen first.",
   "steps": [
    "it tries a chirp.",
@@ -1516,18 +1625,18 @@ const ODD=[
    "now it sounds like family."
   ],
   "cared": "care is learning each other’s language.",
-  "fact": "Each colony has its own dialect. Pups learn it.",
+  "fact": "Each mole-rat colony has its own way of chirping. The pups learn it.",
   "src": "NPR",
   "url": "https://www.npr.org/sections/health-shots/2021/01/28/960497406/friend-or-foe-naked-mole-rats-can-tell-by-a-unique-squeak",
   "who": "Alison Barker",
-  "did": "recorded their chirps in Berlin.",
+  "did": "recorded mole-rat chirps in Berlin.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/sections/health-shots/2021/01/28/960497406/friend-or-foe-naked-mole-rats-can-tell-by-a-unique-squeak"
  },
  {
   "id": "yeticrab",
   "name": "the yeti crab",
-  "ask": "she grows food on her own hair. tap when the warm water rises.",
+  "ask": "the yeti crab grows food on her own hair. tap when the warm water rises.",
   "wait": "wait for the warm water.",
   "steps": [
    "the garden grows.",
@@ -1535,18 +1644,18 @@ const ODD=[
    "she carries her eggs to cooler water."
   ],
   "cared": "care is knowing when to move.",
-  "fact": "It eats bacteria that grow on its hairy chest.",
+  "fact": "Yeti crabs eat bacteria that grow on their hairy chests.",
   "src": "University of Southampton",
   "url": "https://www.southampton.ac.uk/news/2015/03/hoff-crabs.page",
   "who": "Leigh Marsh",
-  "did": "led the study of these crabs in Antarctica.",
+  "did": "led the study of yeti crabs in Antarctica.",
   "whoSrc": "University of Southampton",
   "whoUrl": "https://www.southampton.ac.uk/news/2015/03/hoff-crabs.page"
  },
  {
   "id": "algaeoctopus",
   "name": "the algae octopus",
-  "ask": "it is pretending to be algae. help it tiptoe away. tap when the fish looks away.",
+  "ask": "this octopus is pretending to be algae. help it tiptoe away. tap when the fish looks away.",
   "wait": "the fish is looking.",
   "steps": [
    "tiptoe.",
@@ -1554,18 +1663,18 @@ const ODD=[
    "safe."
   ],
   "cared": "care is a quiet way out.",
-  "fact": "It can walk on two arms and still look like algae.",
+  "fact": "This octopus can walk on two arms and still look like algae.",
   "src": "UC Berkeley",
   "url": "https://newsarchive.berkeley.edu/news/media/releases/2005/03/24_octopus.shtml",
   "who": "Christine Huffard",
-  "did": "filmed them doing it as a graduate student.",
+  "did": "filmed octopuses walking like this as a graduate student.",
   "whoSrc": "UC Berkeley",
   "whoUrl": "https://newsarchive.berkeley.edu/news/media/releases/2005/03/24_octopus.shtml"
  },
  {
   "id": "slimemold",
   "name": "the slime mold",
-  "ask": "one blob knows the salt is safe. help it tell the other. tap when it reaches out.",
+  "ask": "one slime mold knows the salt is safe. help it tell the other. tap when it reaches out.",
   "wait": "it is thinking, without a brain.",
   "steps": [
    "they join.",
@@ -1573,7 +1682,7 @@ const ODD=[
    "across the salt, to the food."
   ],
   "cared": "care is passing on what you know.",
-  "fact": "It has no brain, but it can pass on what it learned by joining with another.",
+  "fact": "A slime mold has no brain. It can pass on what it learned by joining with another slime mold.",
   "src": "CNRS",
   "url": "https://www.cnrs.fr/en/press/blob-can-learn-and-teach",
   "who": "Audrey Dussutour",
@@ -1584,7 +1693,7 @@ const ODD=[
  {
   "id": "fungus",
   "name": "the root fungus",
-  "ask": "one side has plenty. one side has little. tap when the threads glow.",
+  "ask": "this fungus joins two plants. one has plenty, one has little. tap when the threads glow.",
   "wait": "the threads are resting.",
   "steps": [
    "some moves over.",
@@ -1592,18 +1701,18 @@ const ODD=[
    "the small plant grows."
   ],
   "cared": "care is sharing what you have.",
-  "fact": "This fungus moves phosphorus from rich patches to poor ones, and trades it with plants.",
+  "fact": "This fungus moves phosphorus, a plant food, from rich patches to poor ones, and trades it with plants.",
   "src": "Current Biology, 2019",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331/",
   "who": "Toby Kiers",
-  "did": "was the lead contact for the study, in Amsterdam.",
+  "did": "was the lead contact for this study, in Amsterdam.",
   "whoSrc": "Current Biology, 2019",
   "whoUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331/"
  },
  {
   "id": "jumpspider",
   "name": "the jumping spider",
-  "ask": "it is asleep. watch over it. tap when its legs twitch.",
+  "ask": "the jumping spider is asleep. watch over it. tap when its legs twitch.",
   "wait": "shh. it is sleeping.",
   "steps": [
    "a dream?",
@@ -1611,18 +1720,18 @@ const ODD=[
    "sweet dreams."
   ],
   "cared": "care is watching over someone’s sleep.",
-  "fact": "Asleep, its eyes move and its legs twitch. It may be dreaming.",
+  "fact": "When a jumping spider sleeps, its eyes move and its legs twitch. It may be dreaming.",
   "src": "NPR",
   "url": "https://www.npr.org/2022/08/23/1118495210/jumping-spiders-rem-sleep-dreams",
   "who": "Daniela Rößler",
-  "did": "led the team that filmed them all night.",
+  "did": "led the team that filmed sleeping spiders all night.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2022/08/23/1118495210/jumping-spiders-rem-sleep-dreams"
  },
  {
   "id": "tardigrade",
   "name": "the tardigrade",
-  "ask": "it dried up to survive. bring it water. tap when a drop falls.",
+  "ask": "this tiny tardigrade dried up to survive. bring it water. tap when a drop falls.",
   "wait": "no drop yet.",
   "steps": [
    "it swells a little.",
@@ -1630,18 +1739,18 @@ const ODD=[
    "it swims."
   ],
   "cared": "care is water, when it is needed.",
-  "fact": "It can lose 97 percent of its water, then swim again 30 minutes after getting wet.",
+  "fact": "A tardigrade can lose 97 percent of its water, then swim again 30 minutes after getting wet.",
   "src": "Science News Explores",
   "url": "https://www.snexplores.org/article/why-tardigrades-tough-space-dehydration",
   "who": "Lorena Rebecchi",
-  "did": "showed that drying out breaks some of its DNA.",
+  "did": "showed that drying out breaks some of a tardigrade’s DNA.",
   "whoSrc": "Science News Explores",
   "whoUrl": "https://www.snexplores.org/article/why-tardigrades-tough-space-dehydration"
  },
  {
   "id": "axolotl",
   "name": "the axolotl",
-  "ask": "it lost a leg. stay while it grows back. tap when its gills wave.",
+  "ask": "the axolotl lost a leg. stay while the leg grows back. tap when its gills wave.",
   "wait": "give it time.",
   "steps": [
    "a small bump.",
@@ -1653,14 +1762,14 @@ const ODD=[
   "src": "IMBA, Vienna",
   "url": "https://www.oeaw.ac.at/imba/research-highlights/news/hand2-positional-code-that-allows-axolotls-to-regrow-limbs-found",
   "who": "Elly Tanaka",
-  "did": "leads the lab that found how the leg knows what to grow.",
+  "did": "leads the lab that found how an axolotl’s new leg knows what to grow.",
   "whoSrc": "IMBA, Vienna",
   "whoUrl": "https://www.oeaw.ac.at/imba/research-highlights/news/hand2-positional-code-that-allows-axolotls-to-regrow-limbs-found"
  },
  {
   "id": "jellyfish",
   "name": "the immortal jellyfish",
-  "ask": "it is hurt. help it start over. tap when it pulses.",
+  "ask": "this jellyfish is hurt. help it start over. tap when it pulses.",
   "wait": "it is resting.",
   "steps": [
    "it folds up.",
@@ -1668,18 +1777,18 @@ const ODD=[
    "young again."
   ],
   "cared": "care is a second chance.",
-  "fact": "When it is hurt or old, it can turn young again.",
+  "fact": "When this jellyfish is hurt or old, it can turn young again.",
   "src": "Texas A&M University",
   "url": "https://stories.tamu.edu/news/2026/02/19/a-tiny-jellyfish-may-be-hiding-the-blueprint-for-eternal-life/",
   "who": "Maria Pia Miglietta",
-  "did": "is one of the few who can find it in the wild.",
+  "did": "is one of the few people who can find this jellyfish in the wild.",
   "whoSrc": "Texas A&M University",
   "whoUrl": "https://stories.tamu.edu/news/2026/02/19/a-tiny-jellyfish-may-be-hiding-the-blueprint-for-eternal-life/"
  },
  {
   "id": "cuttlefish",
   "name": "the cuttlefish",
-  "ask": "there is a snack now. a better one is coming. tap when the shrimp swims in.",
+  "ask": "the cuttlefish can eat now, or wait for better food. tap when the shrimp swims in.",
   "wait": "wait for it.",
   "steps": [
    "good things take time.",
@@ -1691,14 +1800,14 @@ const ODD=[
   "src": "NPR",
   "url": "https://www.npr.org/2021/03/07/974465853/why-cuttlefish-are-smarter-than-we-thought",
   "who": "Alexandra Schnell",
-  "did": "led the study that tested their patience.",
+  "did": "led the study that tested how long cuttlefish can wait.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/cuttlefish-show-their-intelligence-by-snubbing-sub-standard-snacks"
  },
  {
   "id": "primrose",
   "name": "the evening primrose",
-  "ask": "the flower is listening. tap when the bee buzzes.",
+  "ask": "this flower is listening for a bee. tap when the bee buzzes.",
   "wait": "no buzz yet.",
   "steps": [
    "it heard that.",
@@ -1706,18 +1815,18 @@ const ODD=[
    "dinner for the bee."
   ],
   "cared": "care is getting ready for a guest.",
-  "fact": "It senses a buzz and makes sweeter nectar within three minutes.",
+  "fact": "When an evening primrose senses a bee’s buzz, it makes sweeter nectar within three minutes.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/flowers-can-hear-bees-and-make-their-nectar-sweeter",
   "who": "Lilach Hadany",
-  "did": "played bee sounds to flowers.",
+  "did": "played bee sounds to evening primroses.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/flowers-can-hear-bees-and-make-their-nectar-sweeter"
  },
  {
   "id": "dodder",
   "name": "the dodder vine",
-  "ask": "this vine cannot live alone. it finds a plant by smell. tap when the scent drifts by.",
+  "ask": "the dodder vine cannot live alone. it finds a plant by smell. tap when the scent drifts by.",
   "wait": "sniff again.",
   "steps": [
    "it leans.",
@@ -1729,14 +1838,14 @@ const ODD=[
   "src": "NPR",
   "url": "https://www.npr.org/2006/09/28/6160709/devious-dodder-vine-sniffs-out-its-victims",
   "who": "Consuelo De Moraes",
-  "did": "was on the Penn State team that found out.",
+  "did": "was on the Penn State team that found out how dodder finds a plant.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2006/09/28/6160709/devious-dodder-vine-sniffs-out-its-victims"
  },
  {
   "id": "albatross",
   "name": "the Laysan albatross",
-  "ask": "two mothers, one egg. tap when they bow.",
+  "ask": "two albatross mothers share one egg. tap when they bow.",
   "wait": "they are looking at each other.",
   "steps": [
    "they take turns.",
@@ -1744,18 +1853,18 @@ const ODD=[
    "a chick."
   ],
   "cared": "family is whoever stays.",
-  "fact": "On Oahu, 31 percent of the pairs were two females.",
+  "fact": "On the island of Oahu, 31 percent of the albatross pairs were two females.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/same-sex-mothers-letting-albatrosses-be-albatrosses",
   "who": "Lindsay Young",
-  "did": "studied these birds for ten years.",
+  "did": "studied these albatrosses for ten years.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/same-sex-mothers-letting-albatrosses-be-albatrosses"
  },
  {
   "id": "honeyguide",
   "name": "the honeyguide",
-  "ask": "this bird knows where the honey is. follow it. tap when it calls.",
+  "ask": "the honeyguide knows where the honey is. follow the bird. tap when it calls.",
   "wait": "wait for the call.",
   "steps": [
    "this way.",
@@ -1763,18 +1872,18 @@ const ODD=[
    "honey for you, wax for the bird."
   ],
   "cared": "care is helping each other find it.",
-  "fact": "It leads people to bees’ nests. They take the honey, and the bird eats the wax.",
+  "fact": "Honeyguides lead people to bees’ nests. The people take the honey, and the bird eats the wax.",
   "src": "University of Cambridge",
   "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax",
   "who": "Claire Spottiswoode",
-  "did": "tested the call honey hunters use in Mozambique.",
+  "did": "tested the call that honey hunters in Mozambique use to talk to the bird.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"
  },
  {
   "id": "bobtailsquid",
   "name": "the bobtail squid",
-  "ask": "its shadow gives it away. tap when its bacteria glow.",
+  "ask": "the squid’s shadow gives it away. tap when the bacteria inside it glow.",
   "wait": "too dark.",
   "steps": [
    "a little light.",
@@ -1782,18 +1891,18 @@ const ODD=[
    "no shadow at all."
   ],
   "cared": "care is good company.",
-  "fact": "Glowing bacteria live inside it. Their light may hide its shadow in the moonlight.",
+  "fact": "Glowing bacteria live inside the bobtail squid. Their light may hide the squid’s shadow in the moonlight.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/the-squid-whisperer",
   "who": "Margaret McFall-Ngai",
-  "did": "studies the squid and its bacteria.",
+  "did": "studies the bobtail squid and its bacteria.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/the-squid-whisperer"
  },
  {
   "id": "barnowl",
   "name": "the barn owl",
-  "ask": "the oldest has food. the youngest is hungry. tap when the youngest calls.",
+  "ask": "the oldest owlet has food. the youngest is hungry. tap when the youngest calls.",
   "wait": "it is not calling yet.",
   "steps": [
    "here.",
@@ -1801,18 +1910,18 @@ const ODD=[
    "full."
   ],
   "cared": "care is sharing with the smallest.",
-  "fact": "Older owlets may give food to younger ones, often the ones who groom them.",
+  "fact": "Older barn owl chicks may give food to younger ones, often the ones who groom them.",
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/barn-owlets-share-food-younger-siblings-exchange-grooming",
   "who": "Pauline Ducouret",
-  "did": "led the study, in Switzerland.",
+  "did": "led the study of how owlets share, in Switzerland.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/barn-owlets-share-food-younger-siblings-exchange-grooming"
  },
  {
   "id": "elephantseal",
   "name": "the elephant seal",
-  "ask": "it sleeps while it sinks. watch over it. tap when it breathes out.",
+  "ask": "the elephant seal sleeps while it sinks. watch over it. tap when it breathes out.",
   "wait": "it is drifting.",
   "steps": [
    "deeper.",
@@ -1820,18 +1929,18 @@ const ODD=[
    "a good nap."
   ],
   "cared": "care is letting someone rest.",
-  "fact": "At sea it sleeps about two hours a day, in short naps as it drifts down.",
+  "fact": "At sea, an elephant seal sleeps about two hours a day, in short naps as it drifts down.",
   "src": "UC San Diego",
   "url": "https://today.ucsd.edu/story/elephant-seals-drift-off-to-sleep-while-diving-far-below-the-ocean-surface",
   "who": "Jessica Kendall-Bar",
-  "did": "led the study, as a graduate student.",
+  "did": "led the study of how elephant seals sleep, as a graduate student.",
   "whoSrc": "UC San Diego",
   "whoUrl": "https://today.ucsd.edu/story/elephant-seals-drift-off-to-sleep-while-diving-far-below-the-ocean-surface"
  },
  {
   "id": "anole",
   "name": "the water anole",
-  "ask": "it is hiding under water. tap when its bubble grows.",
+  "ask": "this lizard is hiding under water. tap when its air bubble grows.",
   "wait": "wait for the bubble.",
   "steps": [
    "one breath.",
@@ -1839,18 +1948,18 @@ const ODD=[
    "safe to come up."
   ],
   "cared": "care is saving some air.",
-  "fact": "This lizard breathes from a bubble on its nose. It can stay under for about 20 minutes.",
+  "fact": "The water anole breathes from a bubble on its nose. It can stay under water for about 20 minutes.",
   "src": "Binghamton University",
   "url": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators",
   "who": "Lindsey Swierk",
-  "did": "studies how the bubble helps it.",
+  "did": "studies how the bubble helps the water anole.",
   "whoSrc": "Binghamton University",
   "whoUrl": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators"
  },
  {
   "id": "echidna",
   "name": "the echidna",
-  "ask": "it is hot out. help it cool down. tap when it blows a bubble.",
+  "ask": "the echidna is hot. help it cool down. tap when it blows a bubble.",
   "wait": "no bubble yet.",
   "steps": [
    "pop.",
@@ -1858,18 +1967,18 @@ const ODD=[
    "much better."
   ],
   "cared": "care is keeping cool.",
-  "fact": "It blows bubbles from its nose. They burst, wet the tip and cool its blood.",
+  "fact": "An echidna blows bubbles from its nose. The bubbles burst, wet the tip of the nose and cool the blood.",
   "src": "Curtin University",
   "url": "https://www.curtin.edu.au/news/media-release/study-finds-blowing-bubbles-among-echidnas-tricks-to-beat-the-heat/",
   "who": "Christine Cooper",
-  "did": "led the study, in Australia.",
+  "did": "led the study of how echidnas stay cool, in Australia.",
   "whoSrc": "Curtin University",
   "whoUrl": "https://www.curtin.edu.au/news/media-release/study-finds-blowing-bubbles-among-echidnas-tricks-to-beat-the-heat/"
  },
  {
   "id": "hummingbird",
   "name": "the hummingbird",
-  "ask": "it is a cold night. help it save energy. tap when its heart beats.",
+  "ask": "it is a cold night. help the hummingbird save energy. tap when its heart beats.",
   "wait": "quiet. it is slowing down.",
   "steps": [
    "cooler.",
@@ -1881,14 +1990,14 @@ const ODD=[
   "src": "Cornell University",
   "url": "https://cals.cornell.edu/news/2022/02/hummingbirds-exert-fine-control-over-body-heat",
   "who": "Anusha Shankar",
-  "did": "led the study.",
+  "did": "led the study of how hummingbirds save energy at night.",
   "whoSrc": "Cornell University",
   "whoUrl": "https://cals.cornell.edu/news/2022/02/hummingbirds-exert-fine-control-over-body-heat"
  },
  {
   "id": "bowerbird",
   "name": "the satin bowerbird",
-  "ask": "his dance can scare her. tap when she crouches.",
+  "ask": "the male bowerbird’s dance can scare the female. tap when she crouches.",
   "wait": "too fast. she is startled.",
   "steps": [
    "he slows down.",
@@ -1896,18 +2005,18 @@ const ODD=[
    "she stays."
   ],
   "cared": "care is noticing when it is too much.",
-  "fact": "The best dancers tone it down when she looks uneasy.",
+  "fact": "The best bowerbird dancers calm down when the female looks uneasy.",
   "src": "University of Maryland",
   "url": "https://me.umd.edu/news/story/robotic-female-lures-male-bowerbirds-into-experiment",
   "who": "Gail Patricelli",
-  "did": "tested it with a robot female.",
+  "did": "tested this with a robot female bowerbird.",
   "whoSrc": "University of Maryland",
   "whoUrl": "https://me.umd.edu/news/story/robotic-female-lures-male-bowerbirds-into-experiment"
  },
  {
   "id": "goose",
   "name": "the bar-headed goose",
-  "ask": "the mountains are high. help the flock over. tap when the wind lifts.",
+  "ask": "the mountains are high. help the geese fly over. tap when the wind lifts.",
   "wait": "wait for the wind.",
   "steps": [
    "up.",
@@ -1919,14 +2028,14 @@ const ODD=[
   "src": "University of Exeter",
   "url": "https://news-archive.exeter.ac.uk/2015/january/title_430059_en.html",
   "who": "Lucy Hawkes",
-  "did": "tracked the geese on their way.",
+  "did": "tracked the geese as they crossed the mountains.",
   "whoSrc": "University of Exeter",
   "whoUrl": "https://news-archive.exeter.ac.uk/2015/january/title_430059_en.html"
  },
  {
   "id": "sponge",
   "name": "the sea sponge",
-  "ask": "it is full of dirt. help it sneeze. tap when it puffs up.",
+  "ask": "the sea sponge is full of dirt. help it sneeze. tap when it puffs up.",
   "wait": "it is slow. give it a minute.",
   "steps": [
    "achoo.",
@@ -1938,14 +2047,14 @@ const ODD=[
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/sea-sponge-snot-rocket-mucus-pore",
   "who": "Sally Leys",
-  "did": "was on the team that studied it.",
+  "did": "was on the team that studied how sponges sneeze.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/sea-sponge-snot-rocket-mucus-pore"
  },
  {
   "id": "mimosa",
   "name": "the mimosa",
-  "ask": "it closes when it is scared. show it that you are safe. tap when the pot lifts.",
+  "ask": "the mimosa plant closes when it is scared. show it that you are safe. tap when the pot lifts.",
   "wait": "wait for the pot.",
   "steps": [
    "it closes up.",
@@ -1953,11 +2062,11 @@ const ODD=[
    "it trusts you."
   ],
   "cared": "care is earning trust.",
-  "fact": "Dropped gently again and again, this plant learned to stop closing its leaves.",
+  "fact": "Dropped gently again and again, a mimosa plant learned to stop closing its leaves.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/can-a-plant-remember-this-one-seems-to-heres-the-evidence",
   "who": "Monica Gagliano",
-  "did": "dropped the plants to see if they could learn.",
+  "did": "dropped mimosa plants to see if they could learn.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/can-a-plant-remember-this-one-seems-to-heres-the-evidence"
  }
@@ -2429,7 +2538,7 @@ function openness(s){ const p=phase(s)-(PERIOD-READY); return p<0?Math.max(0,1-p
 function loop(){ raf=requestAnimationFrame(loop); const s=secs(); q+=(n-q)*0.06; if(Math.abs(n-q)<0.004) q=n;
   svg.innerHTML=ART[A.id](q, n<3?openness(s):0, s); stage.classList.toggle('ready',n<3&&ready(s)); }
 function open(a,cb){ A=a; n=0; q=0; early=0; onClose=cb||null; t0=performance.now();
-  $('oddTag').textContent=A.name+' · still here in 2026'; $('oddAsk').textContent=A.ask; stage.setAttribute('aria-label',A.ask); stage.disabled=false;
+  $('oddTag').innerHTML='<b>'+A.name+'</b><small>still here in 2026</small>'; $('oddAsk').textContent=A.ask; stage.setAttribute('aria-label',A.ask); stage.disabled=false;
   msg.textContent='wait for the gold ring, then tap.'; dots.forEach(d=>d.classList.remove('on')); $('oddEnd').classList.remove('on'); box.classList.remove('fin');
   box.classList.add('on'); box.scrollTop=0; cancelAnimationFrame(raf); loop(); setTimeout(()=>stage.focus({preventScroll:true}),50); }
 function close(){ cancelAnimationFrame(raf); box.classList.remove('on'); if(onClose) onClose(); }
@@ -2466,7 +2575,7 @@ window.STRANGE_CARE={list:ODD,open,mine};
   <div class="wantTag">before you go</div>
   <h2 id="wantQ"></h2>
   <div class="wantRow" id="wantRow"></div>
-  <div id="wantMore"><label for="wantText" id="wantAsk"></label><textarea id="wantText" rows="3" maxlength="280"></textarea><small>if you want to. no names.</small><button class="bgBtn" id="wantSend">send it</button></div>
+  <div id="wantMore"><label for="wantText" id="wantAsk"></label><textarea id="wantText" rows="3" maxlength="280"></textarea><small>answer only if you want to. no names, please.</small><button class="bgBtn" id="wantSend">send it</button></div>
 </div></div>
 <script>
 /* THE CARE QUESTION: the last thing in every game, after the drawing is sent. The same question every time,
@@ -2530,7 +2639,7 @@ if(again) again.addEventListener('click',()=>{ asked=false; });
     <svg id="alFly" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
   <h2 id="alLine"><span></span><span></span></h2>
   <div id="alMany"></div>
-  <div id="alBtns"><a href="botgames-collage.html" target="_blank" rel="noopener">see it on the wall</a><button class="bgBtn" id="alGo" type="button">go on</button></div>
+  <div id="alBtns"><a href="botgames-collage.html" target="_blank" rel="noopener">see your drawing on the wall</a><button class="bgBtn" id="alGo" type="button">go on</button></div>
 </div></div>
 <script>
 /* THE DRAWING COMES ALIVE: the last moment of every game, after the care question.
@@ -2632,22 +2741,22 @@ if(again) again.addEventListener('click',()=>{ box.classList.remove('on'); cance
    Every time it thinks it has understood, it optimizes play by mistake, and play stops. A person's hand starts it again.
    All of the bot's words are in PLAY_LINES. {toy} is the toy's name. */
 const PLAY_TOYS=[
-{id:'kitten',name:'the kitten',who:'Mary M. Buckler',title:'Toy Effigy',year:1913,num:'US1064051',what:'a kitten made of two hollow rubber balls',bounce:.86,
- art:`<path d="M108 128 Q150 132 154 100" fill="none" stroke-width="10"/><circle cx="78" cy="104" r="46" fill="#f3a9c4"/><path d="M52 34 L50 6 L74 20 M104 34 L108 6 L84 20" fill="#f3a9c4"/><circle cx="78" cy="44" r="32" fill="#f3a9c4"/><circle cx="67" cy="42" r="3.6" fill="#0d2606"/><circle cx="90" cy="42" r="3.6" fill="#0d2606"/><path d="M72 55 Q78 61 84 55 M50 48 H34 M51 54 L36 60 M106 48 H122 M105 54 L120 60" fill="none" stroke-width="3"/><path d="M78 78 L58 68 V88Z M78 78 L98 68 V88Z" fill="#c93f74"/>`},
-{id:'clown',name:'the clown',who:'Bessie M. Weatherly',title:'Doll',year:1921,num:'US1388677',what:'a clown whose hands and feet hang loose, so it dances when you shake it',bounce:.6,
- art:`<g class="limb" style="transform-origin:62px 112px"><path d="M62 108 V140" fill="none" stroke-width="5"/><ellipse cx="58" cy="146" rx="13" ry="8" fill="#c05839"/></g><g class="limb b" style="transform-origin:98px 112px"><path d="M98 108 V140" fill="none" stroke-width="5"/><ellipse cx="102" cy="146" rx="13" ry="8" fill="#c05839"/></g><g class="limb" style="transform-origin:52px 78px"><path d="M54 78 L26 96" fill="none" stroke-width="5"/><circle cx="21" cy="99" r="8" fill="#fff8f3"/></g><g class="limb b" style="transform-origin:108px 78px"><path d="M106 78 L134 96" fill="none" stroke-width="5"/><circle cx="139" cy="99" r="8" fill="#fff8f3"/></g><path d="M54 70 H106 L114 116 H46Z" fill="#e8a317"/><circle cx="80" cy="84" r="7" fill="#fff8f3"/><circle cx="80" cy="103" r="7" fill="#fff8f3"/><path d="M64 26 L82 2 L96 26Z" fill="#c93f74"/><circle cx="80" cy="44" r="24" fill="#fff8f3"/><circle cx="71" cy="41" r="4" fill="#0d2606"/><circle cx="90" cy="41" r="4" fill="#0d2606"/><path d="M69 53 Q80 63 91 53" fill="none" stroke-width="3"/>`},
-{id:'seesaw',name:'the board',who:'Ida L. M. Shackle',title:'Amusement Apparatus',year:1922,num:'US1406765',what:'one board that is a teeter-totter, a merry-go-round or a slide',bounce:.5,
- art:`<path d="M80 92 V136 M50 146 L80 130 L110 146" fill="none" stroke-width="9"/><g class="limb see" style="transform-origin:80px 88px"><path d="M4 76 H156 V90 H4Z" fill="#67a554"/><circle cx="24" cy="48" r="13" fill="#f3a9c4"/><path d="M16 60 H32 V76 H16Z" fill="#c93f74"/><circle cx="136" cy="48" r="13" fill="#e8a317"/><path d="M128 60 H144 V76 H128Z" fill="#2f5aa8"/></g><circle cx="80" cy="92" r="8" fill="#e8a317"/>`},
-{id:'chairdoll',name:'the paper doll',who:'Anna F. Fisher',title:'Toy',year:1921,num:'US1369093',what:'a cardboard doll whose own arms hold her in her chair',bounce:.42,
- art:`<path d="M40 40 Q40 18 80 18 Q120 18 120 40 V140 H40Z" fill="#8fb0e0"/><path d="M58 70 H102 L106 104 H54Z" fill="#f3a9c4"/><path d="M34 88 H52 V144 H34Z M108 88 H126 V144 H108Z" fill="#5a83c4"/><path d="M52 104 H108 V122 H52Z" fill="#c93f74"/><g class="limb" style="transform-origin:70px 122px"><path d="M70 122 V150 h-9" fill="none" stroke-width="6"/></g><g class="limb b" style="transform-origin:90px 122px"><path d="M90 122 V150 h9" fill="none" stroke-width="6"/></g><path d="M58 74 Q38 84 42 104 M102 74 Q122 84 118 104" fill="none" stroke-width="6"/><circle cx="80" cy="48" r="20" fill="#fff8f3"/><path d="M60 46 Q62 24 80 26 Q98 24 100 46 Q90 34 80 36 Q70 34 60 46Z" fill="#8a4a1a"/><circle cx="73" cy="49" r="3" fill="#0d2606"/><circle cx="88" cy="49" r="3" fill="#0d2606"/><path d="M75 58 Q80 62 86 58" fill="none" stroke-width="3"/>`},
-{id:'rattle',name:'the rattle doll',who:'Amelia Morse',title:'Doll',year:1917,num:'US1212093',what:'a round doll with a loose pebble in her head, so she rattles',bounce:.72,
- art:`<g class="limb" style="transform-origin:70px 104px"><path d="M70 104 V146 h-14" fill="none" stroke-width="7"/></g><g class="limb b" style="transform-origin:92px 104px"><path d="M92 104 V146 h14" fill="none" stroke-width="7"/></g><circle cx="80" cy="92" r="32" fill="#2f5aa8"/><path d="M49 96 H111" fill="none" stroke-width="5"/><circle cx="48" cy="86" r="8" fill="#fff8f3"/><circle cx="112" cy="86" r="8" fill="#fff8f3"/><circle cx="80" cy="34" r="29" fill="#fff8f3"/><circle cx="70" cy="30" r="4" fill="#0d2606"/><circle cx="91" cy="30" r="4" fill="#0d2606"/><path d="M70 43 Q80 54 91 43" fill="none" stroke-width="3"/><path class="limb" style="transform-origin:80px 34px" d="M80 6 q7 -6 12 1" fill="none"/><path d="M80 64 L62 56 V72Z M80 64 L98 56 V72Z" fill="#c93f74"/>`},
-{id:'pillow',name:'the pillow doll',who:'Pauline Henriette Van Laar',title:'Doll',year:1925,num:'US1549035',what:'a soft doll that folds up into a pillow',bounce:.35,
- art:`<g class="limb" style="transform-origin:66px 106px"><path d="M56 104 H78 V148 H60Z" fill="#5a6b7a"/></g><g class="limb b" style="transform-origin:94px 106px"><path d="M82 104 H104 L100 148 H82Z" fill="#5a6b7a"/></g><path d="M52 66 Q28 80 52 98 M108 66 Q132 80 108 98" fill="none" stroke-width="11"/><path d="M50 58 H110 V108 H50Z" fill="#c05839"/><circle cx="80" cy="78" r="3.6" fill="#fff8f3"/><circle cx="80" cy="94" r="3.6" fill="#fff8f3"/><circle cx="80" cy="42" r="21" fill="#fff8f3"/><path d="M52 26 H108 M62 26 V3 H98 V26Z" fill="#14284b"/><circle cx="72" cy="40" r="3.4" fill="#0d2606"/><circle cx="89" cy="40" r="3.4" fill="#0d2606"/><path d="M74 51 Q80 55 87 51" fill="none" stroke-width="3"/><path d="M80 62 L64 56 V70Z M80 62 L96 56 V70Z" fill="#e8a317"/>`}
+{id:'kitten',name:'the kitten',who:'Mary M. Buckler',title:'Toy Effigy',year:1913,num:'US1064051',what:'a kitten made of two hollow rubber balls',bounce:0.86,
+ art:`<g transform="translate(-22 6) scale(0.93)"><g class="limb" style="transform-origin:138px 139px"><path d="M134 134 Q166 126 186 138 Q166 148 132 144Z" fill="#e4efdc" /></g><circle cx="100" cy="104" r="46" fill="#e4efdc" /><path d="M78 150 Q100 160 122 150 L120 157 H80Z" fill="#d9b07a" /><path d="M72 24 L68 -2 L90 12 M110 12 L130 -2 L128 26" fill="#e4efdc" /><circle cx="100" cy="36" r="30" fill="#e4efdc" /><path d="M100 66 Q92 104 98 150 M78 62 Q64 104 80 146" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="90" cy="34" r="4" fill="#fff8f3" /><circle cx="110" cy="34" r="4" fill="#fff8f3" /><circle cx="90" cy="34" r="2" fill="#0d2606" stroke="none"/><circle cx="110" cy="34" r="2" fill="#0d2606" stroke="none"/><path d="M97 43 h6 l-3 4Z" fill="#e0578a" stroke-width="1.4"/><path d="M100 47 v4 M92 53 Q96 56 100 51 Q104 56 108 53" fill="none" /><path d="M82 44 L56 38 M82 48 L54 50 M82 52 L58 61 M118 44 L144 38 M118 48 L146 50 M118 52 L142 61" fill="none" stroke-width="1.4"/><path d="M120 66 L106 56 Q100 66 108 76Z M120 66 L138 58 Q142 70 132 78Z M118 68 L110 92 L118 88 L122 70Z M122 69 L136 90 L128 90Z" fill="#e0578a" /><circle cx="120" cy="67" r="4.5" fill="#e0578a" /></g>`},
+{id:'clown',name:'the clown',who:'Bessie M. Weatherly',title:'Doll',year:1921,num:'US1388677',what:'a clown whose hands and feet hang loose, so it dances when you shake it',bounce:0.6,
+ art:`<g transform="translate(-13 7) scale(0.93)"><g class="limb" style="transform-origin:72px 140px"><path d="M64 138 l1 14 q8 6 15 0 l1 -14Z" fill="#c05839" /></g><g class="limb" style="transform-origin:44px 73px"><path d="M46 67 l-20 -4 l-2 10 l2 9 l20 -3Z" fill="#fff8f3" /><path d="M35 65 v14 M30 64 v16" fill="none" stroke-width="1.4"/></g><g class="limb b" style="transform-origin:128px 140px"><path d="M136 138 l-1 14 q-8 6 -15 0 l-1 -14Z" fill="#c05839" /></g><g class="limb b" style="transform-origin:156px 73px"><path d="M154 67 l20 -4 l2 10 l-2 9 l-20 -3Z" fill="#fff8f3" /><path d="M165 65 v14 M170 64 v16" fill="none" stroke-width="1.4"/></g><path d="M78 58 L40 64 L42 82 L74 86 Q66 110 62 138 L88 142 L100 116 L112 142 L138 138 Q134 110 126 86 L158 82 L160 64 L122 58Z" fill="#e4efdc" /><path d="M62 137 l-2 8 l7 -2 l5 4 l6 -4 l7 1 l1 -5Z" fill="#fff8f3" /><path d="M138 137 l2 8 l-7 -2 l-5 4 l-6 -4 l-7 1 l-1 -5Z" fill="#fff8f3" /><circle cx="115" cy="76" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="112.99038105676658" cy="82.375" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="107.5" cy="87.0418238982516" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="88.75" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="92.5" cy="87.0418238982516" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="87.00961894323342" cy="82.375" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="85" cy="76" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="87.00961894323342" cy="69.625" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="92.5" cy="64.9581761017484" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="63.25" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="107.5" cy="64.9581761017484" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="112.99038105676658" cy="69.625" r="3.6" fill="#fff8f3" stroke-width="1.4"/><ellipse cx="100" cy="76" rx="13.5" ry="11.475" fill="#e0578a" /><circle cx="113" cy="104" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="111.2583302491977" cy="109.525" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="106.5" cy="113.56958071181805" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="115.05" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="93.5" cy="113.56958071181805" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="88.7416697508023" cy="109.525" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="87" cy="104" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="88.74166975080229" cy="98.47500000000001" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="93.5" cy="94.43041928818195" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="100" cy="92.95" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="106.5" cy="94.43041928818195" r="3.6" fill="#fff8f3" stroke-width="1.4"/><circle cx="111.2583302491977" cy="98.475" r="3.6" fill="#fff8f3" stroke-width="1.4"/><ellipse cx="100" cy="104" rx="11.5" ry="9.775" fill="#e0578a" /><path d="M94 24 L108 2 Q118 -4 122 6" fill="none" /><path d="M80 32 L106 1 L118 30Z" fill="#e8a317" /><path d="M104 6 L92 30 M106 5 L108 30" fill="none" stroke-width="1.4"/><circle cx="100" cy="41" r="17" fill="#fbe6ec" /><path d="M80 32 Q100 22 119 30" fill="none" /><ellipse cx="93" cy="41" rx="5" ry="6" fill="#fff8f3" /><ellipse cx="109" cy="41" rx="5" ry="6" fill="#fff8f3" /><circle cx="95.5" cy="42.5" r="3" fill="#0d2606" stroke="none"/><circle cx="111.5" cy="42.5" r="3" fill="#0d2606" stroke="none"/><path d="M92 51 Q101 57 110 50" fill="none" /><path d="M82 58 l5 -4 l5 5 l5 -4 l5 5 l5 -5 l5 4 l5 -4 l2 5 l-6 5 l-6 -3 l-5 4 l-6 -4 l-6 4 l-5 -4Z" fill="#e0578a" /></g>`},
+{id:'seesaw',name:'the board',who:'Ida L. M. Shackle',title:'Amusement Apparatus',year:1922,num:'US1406765',what:'one board that is a teeter-totter, a merry-go-round or a slide',bounce:0.5,
+ art:`<path d="M80 98 V126 M80 126 L46 146 M80 126 L114 146 M80 126 V148" fill="none" stroke-width="8"/><path d="M36 149 h20 M104 149 h20 M70 151 h20" fill="none" /><g class="limb see" style="transform-origin:80px 94px"><path d="M12 94 q-6 20 6 22 q10 -2 8 -22Z M134 94 q-2 20 8 22 q12 -2 6 -22Z" fill="#d9b07a" /><path d="M24 84 V68 Q24 60 34 60 H64 Q72 60 76 68 L84 84" fill="none" stroke-width="4"/><circle cx="40" cy="35" r="13" fill="#fbe6ec" /><path d="M27 34 Q28 20 41 20 Q54 21 53 34 Q42 26 27 34Z" fill="#8a4a1a" /><circle cx="45" cy="36" r="1.8" fill="#0d2606" stroke="none"/><circle cx="36" cy="36" r="1.8" fill="#0d2606" stroke="none"/><path d="M36 41 q4 3 8 0" fill="none" stroke-width="1.4"/><path d="M32 50 H49 L54 76 H28Z" fill="#e0578a" /><path d="M34 58 L26 70 M48 58 L58 66" fill="none" stroke-width="4"/><circle cx="122" cy="35" r="13" fill="#fbe6ec" /><path d="M109 38 Q105 19 122 20 Q139 19 135 38 L130 28 H114Z" fill="#e8a317" /><circle cx="118" cy="36" r="1.8" fill="#0d2606" stroke="none"/><circle cx="127" cy="36" r="1.8" fill="#0d2606" stroke="none"/><path d="M118 41 q4 3 8 0" fill="none" stroke-width="1.4"/><path d="M113 50 H131 L136 76 H108Z" fill="#2f5aa8" /><path d="M114 58 L104 48 M130 58 L140 48" fill="none" stroke-width="4"/><path d="M4 78 H156 L150 98 H10Z" fill="#67a554" /><path d="M8 88 H152" fill="none" stroke-width="1.4"/><path d="M36 78 V96 M122 78 V96" fill="none" stroke-width="1.4"/></g><circle cx="80" cy="95" r="6" fill="#e8a317" />`},
+{id:'chairdoll',name:'the paper doll',who:'Anna F. Fisher',title:'Toy',year:1921,num:'US1369093',what:'a cardboard doll whose own arms hold her in her chair',bounce:0.42,
+ art:`<path d="M42 88 V34 Q42 4 80 4 Q118 4 118 34 V88Z" fill="#c9dbf2" /><path d="M50 86 V36 Q50 12 80 12 Q110 12 110 36 V86" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M36 82 H124 V146 H36Z" fill="#5a83c4" /><path d="M46 92 V146 M114 92 V146" fill="none" stroke-width="1.4"/><g class="limb" style="transform-origin:70px 112px"><path d="M65 108 h10 v38 h-10Z" fill="#fbe6ec" /><path d="M65 134 h10 v12 h-15 q-1 -6 5 -7Z" fill="#fff8f3" /></g><g class="limb b" style="transform-origin:90px 112px"><path d="M85 108 h10 v38 h-10Z" fill="#fbe6ec" /><path d="M85 134 h10 v5 q6 1 5 7 h-15Z" fill="#fff8f3" /></g><path d="M62 52 H98 L102 86 H58Z" fill="#f3a9c4" /><rect x="68" y="57" width="24" height="15" rx="0" fill="#fff8f3" stroke-width="1.4"/><path d="M68 62 l6 5 l6 -5 l6 5 l6 -5" fill="none" stroke-width="1.4"/><path d="M58 84 H102 L112 112 Q80 122 48 112Z" fill="#f3a9c4" /><path d="M66 88 L60 114 M74 88 L71 116 M86 88 L89 116 M94 88 L100 114" fill="none" stroke-width="1.4"/><path d="M63 52 Q49 54 48 70 L56 73 L63 66Z" fill="#fff8f3" /><path d="M55 72 L48 70 L42 100 q-2 8 4 9 q5 0 5 -8Z" fill="#fbe6ec" /><path d="M97 52 Q111 54 112 70 L104 73 L97 66Z" fill="#fff8f3" /><path d="M105 72 L112 70 L118 100 q2 8 -4 9 q-5 0 -5 -8Z" fill="#fbe6ec" /><path d="M75 44 H85 V54 H75Z" fill="#fbe6ec" /><ellipse cx="80" cy="32" rx="14" ry="16" fill="#fbe6ec" /><path d="M66 40 Q56 40 58 28 Q62 12 80 12 Q98 12 102 28 Q104 40 94 40 Q97 28 92 24 Q80 20 68 24 Q63 28 66 40Z" fill="#8a4a1a" /><circle cx="75" cy="33" r="2" fill="#0d2606" stroke="none"/><circle cx="86" cy="33" r="2" fill="#0d2606" stroke="none"/><path d="M76 41 q4 3 8 0 M80 34 l-1 4 h3" fill="none" stroke-width="1.4"/>`},
+{id:'rattle',name:'the rattle doll',who:'Amelia Morse',title:'Doll',year:1917,num:'US1212093',what:'a round doll with a loose pebble in her head, so she rattles',bounce:0.72,
+ art:`<g transform="translate(-13 7) scale(0.93)"><g class="limb" style="transform-origin:88px 104px"><path d="M83 108 L79 150 H88 L93 108Z" fill="#d9b07a" /><path d="M60 157 L68 147 H97 L91 157Z" fill="#9aa0a8" /></g><g class="limb b" style="transform-origin:112px 104px"><path d="M107 108 L114 150 H123 L116 108Z" fill="#d9b07a" /><path d="M105 157 L112 147 H142 L135 157Z" fill="#9aa0a8" /></g><circle cx="100" cy="84" r="35" fill="#2f5aa8" /><path d="M66 88 Q100 102 134 88 M66 95 Q100 109 134 95" fill="none" /><rect x="96" y="92" width="14" height="12" rx="2" fill="#e8a317" /><ellipse cx="68" cy="76" rx="8" ry="11" fill="#fbe6ec" /><path d="M68 70 v6 M71 71 v5" fill="none" stroke-width="1.4"/><ellipse cx="132" cy="76" rx="8" ry="11" fill="#fbe6ec" /><path d="M132 70 v6 M129 71 v5" fill="none" stroke-width="1.4"/><circle cx="100" cy="28" r="26" fill="#fbe6ec" /><path d="M76 20 Q80 2 100 2 Q92 6 90 14 Q84 22 76 20Z" fill="#8a4a1a" /><circle cx="94" cy="25" r="5" fill="#fff8f3" /><circle cx="113" cy="24" r="5" fill="#fff8f3" /><circle cx="95.5" cy="26" r="2.6" fill="#0d2606" stroke="none"/><circle cx="114.5" cy="25" r="2.6" fill="#0d2606" stroke="none"/><path d="M96 38 Q106 46 115 36 Q108 41 96 38Z" fill="#8c1b4c" stroke-width="1.4"/><path d="M100 54 L80 46 Q74 55 82 62Z M100 54 L120 46 Q126 55 118 62Z" fill="#e0578a" /><circle cx="100" cy="54" r="5" fill="#e0578a" /><path d="M131 12 l8 -6 M135 22 l10 -2" fill="none" /></g>`},
+{id:'pillow',name:'the pillow doll',who:'Pauline Henriette Van Laar',title:'Doll',year:1925,num:'US1549035',what:'a soft doll that folds up into a pillow',bounce:0.35,
+ art:`<g transform="translate(-13 7) scale(0.93)"><g class="limb" style="transform-origin:89px 94px"><path d="M79 90 L77 148 H95 L100 92Z" fill="#8d99a6" /><path d="M88 102 L86 146" fill="none" stroke-width="1.4"/><path d="M94 148 H78 Q74 157 86 157 Q95 156 94 148Z" fill="#0d2606" /></g><g class="limb b" style="transform-origin:111px 94px"><path d="M121 90 L123 148 H105 L100 92Z" fill="#8d99a6" /><path d="M112 102 L114 146" fill="none" stroke-width="1.4"/><path d="M106 148 H122 Q126 157 114 157 Q105 156 106 148Z" fill="#0d2606" /></g><path d="M80 52 Q46 62 50 78 Q56 88 80 90 L80 80 Q68 78 67 73 Q70 68 80 68Z" fill="#c05839" /><path d="M120 52 Q154 62 150 78 Q144 88 120 90 L120 80 Q132 78 133 73 Q130 68 120 68Z" fill="#c05839" /><path d="M78 52 Q100 46 122 52 L124 96 H76Z" fill="#c05839" /><circle cx="103" cy="72" r="2.8" fill="#fff8f3" stroke-width="1.4"/><circle cx="103" cy="81" r="2.8" fill="#fff8f3" stroke-width="1.4"/><circle cx="103" cy="90" r="2.8" fill="#fff8f3" stroke-width="1.4"/><ellipse cx="100" cy="34" rx="15" ry="18" fill="#fbe6ec" /><path d="M85 28 Q82 44 90 48 L93 36Z M115 28 Q118 44 110 48 L107 36Z" fill="#6a3a1a" /><circle cx="95" cy="31" r="2" fill="#0d2606" stroke="none"/><circle cx="105" cy="31" r="2" fill="#0d2606" stroke="none"/><path d="M90 27 q4 -3 7 0 M103 27 q4 -3 7 0 M100 33 l-2 6 h4 M96 44 h8" fill="none" stroke-width="1.4"/><path d="M74 20 Q100 30 126 20 Q124 26 100 27 Q76 26 74 20Z M83 22 L80 1 Q100 -3 120 1 L117 22 Q100 26 83 22Z" fill="#14284b" /><path d="M82 16 Q100 20 118 16" fill="none" stroke="#e8a317" stroke-width="2"/><path d="M84 51 Q100 60 116 51 L104 60 L110 72 L100 66 L92 73 L96 60Z" fill="#e8a317" /></g>`}
 ];
 const PLAY_LINES={
   open:['bot is trying to understand everything about humans.','humans play, so bot will copy play. 4 minutes.'],
-  wait:'you can throw them. bot does not know why you would.',
+  wait:'you can throw the toys. bot does not know why you would.',
   first:'bot is looking for the goal.',
   score:'bot is keeping score.',
   fell:'the score fell off. is it a toy now?',

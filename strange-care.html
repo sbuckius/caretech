@@ -21,8 +21,10 @@ h1{font-weight:900;font-size:clamp(32px,6vw,54px);letter-spacing:-.03em;line-hei
 #bgOdd.on{display:flex}
 @media (max-width:560px){#bgOdd{padding-top:104px}}
 #bgOdd .oddCard{margin:auto;width:100%;max-width:560px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:18px 20px 20px;text-align:center}
-#bgOdd .oddTag{display:inline-block;font-weight:900;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:8px}
-#bgOdd h2{font-weight:900;font-size:clamp(20px,3.4vw,27px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+#bgOdd .oddTag{margin-bottom:8px;color:var(--ink)}
+#bgOdd .oddTag b{display:block;font-weight:900;font-size:clamp(30px,6vw,44px);line-height:1.02;letter-spacing:-.03em}
+#bgOdd .oddTag small{display:block;font-weight:700;font-size:13px;margin-top:4px;color:var(--ink2,var(--ink))}
+#bgOdd h2{font-weight:800;font-size:clamp(17px,2.6vw,21px);line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
 #oddStage{display:block;width:100%;padding:0;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;cursor:pointer;background:none;touch-action:manipulation}
 #oddStage:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
 #oddStage.ready{box-shadow:0 0 0 5px var(--marigold)}
@@ -61,15 +63,105 @@ h1{font-weight:900;font-size:clamp(32px,6vw,54px);letter-spacing:-.03em;line-hei
    games not listed there take turns through ODD in order. */
 (()=>{
 const ODD=[
- {"id": "cockatoo", "name": "the Goffin’s cockatoo", "ask": "he wants the nut on the other side. tap when he looks at it.", "wait": "let him think.", "steps": ["he bites a splinter off the beam.", "it reaches.", "he made his own tool."], "cared": "care is giving someone time to invent.", "fact": "Figaro, a cockatoo in a lab near Vienna, bit a splinter from a beam and raked in a nut.", "src": "University of Oxford", "url": "https://www.ox.ac.uk/node/10968", "who": "Alice Auersperg", "did": "led the study. She did not expect him to make a tool by himself.", "whoSrc": "University of Oxford", "whoUrl": "https://www.ox.ac.uk/node/10968"},
- {"id": "honeybee", "name": "the honeybee", "ask": "she found flowers. she dances the way there. tap when she waggles.", "wait": "wait for the waggle.", "steps": ["this direction.", "this far.", "now the others know the way."], "cared": "care is telling the others.", "fact": "Her dance gives the direction and the distance.", "src": "Virginia Tech", "url": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html", "who": "Margaret Couvillon", "did": "films the dances to learn how bees tell each other where to go.", "whoSrc": "Virginia Tech", "whoUrl": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html"},
- {"id": "lyrebird", "name": "the superb lyrebird", "ask": "it sings with sounds it has heard. tap when it listens.", "wait": "wait. it is listening.", "steps": ["one bird’s call.", "then another’s.", "a whole flock, in one voice."], "cared": "care is listening first.", "fact": "One male lyrebird can copy the alarm calls of a whole mixed flock.", "src": "University of Wollongong", "url": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php", "who": "Anastasia Dalziell", "did": "recorded what lyrebirds copy, and when they do it.", "whoSrc": "University of Wollongong", "whoUrl": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php"},
- {"id": "larvacean", "name": "the giant larvacean", "ask": "it builds its own house out of mucus. tap when it beats its tail.", "wait": "wait for the tail.", "steps": ["the inner rooms.", "the outer walls.", "home. tomorrow it will build another."], "cared": "care is building it again.", "fact": "The house filters its food. When it clogs, about once a day, the larvacean leaves it.", "src": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/smart-news/scientists-tour-snot-palaces-deep-180975057/", "who": "Kakani Katija", "did": "scanned the houses with lasers, with her team in Monterey Bay.", "whoSrc": "Science News", "whoUrl": "https://www.sciencenews.org/article/larvaceans-underwater-snot-palaces-boast-elaborate-plumbing"},
- {"id": "chimpdoll", "name": "the young chimpanzee", "ask": "she found a stick, and she carries it like a doll. tap when she holds it close.", "wait": "wait until she holds it.", "steps": ["held close.", "carried home.", "a small nest, just for the stick."], "cared": "care is something we practice.", "fact": "In Uganda, young chimps carry sticks to bed. One made a separate nest for its stick.", "src": "Harvard University", "url": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls", "who": "Sonya Kahlenberg", "did": "found this with Richard Wrangham, in 14 years of notes.", "whoSrc": "Harvard University", "whoUrl": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls"},
+ {
+  "id": "cockatoo",
+  "name": "the Goffin’s cockatoo",
+  "ask": "the cockatoo wants a nut he can’t reach. tap when he looks at it.",
+  "wait": "let him think.",
+  "steps": [
+   "he bites a splinter off the beam.",
+   "it reaches.",
+   "he made his own tool."
+  ],
+  "cared": "care is giving someone time to invent.",
+  "fact": "Figaro, a cockatoo in a lab near Vienna, bit a splinter from a beam and raked in a nut.",
+  "src": "University of Oxford",
+  "url": "https://www.ox.ac.uk/node/10968",
+  "who": "Alice Auersperg",
+  "did": "led this study. She did not expect the bird to make a tool by himself.",
+  "whoSrc": "University of Oxford",
+  "whoUrl": "https://www.ox.ac.uk/node/10968"
+ },
+ {
+  "id": "honeybee",
+  "name": "the honeybee",
+  "ask": "this bee found flowers. she dances to tell the others where. tap when she waggles.",
+  "wait": "wait for the waggle.",
+  "steps": [
+   "this direction.",
+   "this far.",
+   "now the others know the way."
+  ],
+  "cared": "care is telling the others.",
+  "fact": "A honeybee’s dance tells the others which way to fly, and how far.",
+  "src": "Virginia Tech",
+  "url": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html",
+  "who": "Margaret Couvillon",
+  "did": "films the dances to learn how bees tell each other where to go.",
+  "whoSrc": "Virginia Tech",
+  "whoUrl": "https://news.vt.edu/articles/2025/02/cals-honeybee-waggle-dance.html"
+ },
+ {
+  "id": "lyrebird",
+  "name": "the superb lyrebird",
+  "ask": "the lyrebird sings with sounds it has heard. tap when it listens.",
+  "wait": "wait. it is listening.",
+  "steps": [
+   "one bird’s call.",
+   "then another’s.",
+   "a whole flock, in one voice."
+  ],
+  "cared": "care is listening first.",
+  "fact": "One male lyrebird can copy the alarm calls of a whole mixed flock.",
+  "src": "University of Wollongong",
+  "url": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php",
+  "who": "Anastasia Dalziell",
+  "did": "recorded which sounds lyrebirds copy, and when.",
+  "whoSrc": "University of Wollongong",
+  "whoUrl": "https://uow.edu.au/media/2021/masters-of-mimicry-male-lyrebirds-use-their-skill-to-deceive-potential-mates.php"
+ },
+ {
+  "id": "larvacean",
+  "name": "the giant larvacean",
+  "ask": "this small sea animal builds a house out of mucus. tap when it beats its tail.",
+  "wait": "wait for the tail.",
+  "steps": [
+   "the inner rooms.",
+   "the outer walls.",
+   "home. tomorrow it will build another."
+  ],
+  "cared": "care is building it again.",
+  "fact": "The larvacean’s house filters its food. When the house clogs, about once a day, the larvacean leaves it.",
+  "src": "Smithsonian Magazine",
+  "url": "https://www.smithsonianmag.com/smart-news/scientists-tour-snot-palaces-deep-180975057/",
+  "who": "Kakani Katija",
+  "did": "scanned larvacean houses with lasers, with her team in Monterey Bay.",
+  "whoSrc": "Science News",
+  "whoUrl": "https://www.sciencenews.org/article/larvaceans-underwater-snot-palaces-boast-elaborate-plumbing"
+ },
+ {
+  "id": "chimpdoll",
+  "name": "the young chimpanzee",
+  "ask": "this young chimp carries a stick like a doll. tap when she holds the stick close.",
+  "wait": "wait until she holds it.",
+  "steps": [
+   "held close.",
+   "carried home.",
+   "a small nest, just for the stick."
+  ],
+  "cared": "care is something we practice.",
+  "fact": "In Uganda, young chimps carry sticks to bed. One made a separate nest for its stick.",
+  "src": "Harvard University",
+  "url": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls",
+  "who": "Sonya Kahlenberg",
+  "did": "found this with Richard Wrangham, in 14 years of notes.",
+  "whoSrc": "Harvard University",
+  "whoUrl": "https://news.harvard.edu/gazette/story/2010/12/female-chimps-treat-sticks-as-dolls"
+ },
  {
   "id": "pearlfish",
   "name": "the pearlfish",
-  "ask": "it needs a place to hide. tap when the sea cucumber opens.",
+  "ask": "the pearlfish needs a place to hide. tap when the sea cucumber opens.",
   "wait": "wait for it to breathe.",
   "steps": [
    "tail first.",
@@ -77,18 +169,18 @@ const ODD=[
    "the pearlfish is home."
   ],
   "cared": "care is making room for someone.",
-  "fact": "Pearlfish slip in through a sea cucumber’s bottom.",
+  "fact": "A pearlfish hides inside a sea cucumber. It slips in through the sea cucumber’s bottom.",
   "src": "Live Science",
   "url": "https://www.livescience.com/animals/fish/pearlfish-the-eel-like-fish-that-lives-up-a-sea-cucumber-s-butt",
   "who": "Mercedes González-Wangüemert",
-  "did": "studied sea cucumbers and the pearlfish inside.",
+  "did": "studied sea cucumbers and the pearlfish that live inside them.",
   "whoSrc": "CCMAR, Portugal",
   "whoUrl": "https://ccmar.ualg.pt/en/news/note-condolence-death-mercedes-gonzalez-wanguemert"
  },
  {
   "id": "seaslug",
   "name": "the sea slug",
-  "ask": "it needs to let go of its body. tap when it wiggles.",
+  "ask": "this sea slug needs to let go of its body. tap when the slug wiggles.",
   "wait": "it is not ready to let go.",
   "steps": [
    "the neck loosens.",
@@ -96,18 +188,18 @@ const ODD=[
    "the head crawls off and grows a new body."
   ],
   "cared": "care is letting go, and starting again.",
-  "fact": "Its head crawls off and grows a new body in about three weeks.",
+  "fact": "This sea slug’s head can crawl off and grow a new body in about three weeks.",
   "src": "EurekAlert",
   "url": "https://www.eurekalert.org/news-releases/504815",
   "who": "Sayaka Mitoh",
-  "did": "saw it happen in the Yusa Lab in Japan.",
+  "did": "saw a slug’s head do this in the Yusa Lab in Japan.",
   "whoSrc": "CBC",
   "whoUrl": "https://www.cbc.ca/news/technology/sea-slug-regeneration-1.5942055"
  },
  {
   "id": "mola",
   "name": "the mola mola",
-  "ask": "help this baby get very, very big. tap when a snack drifts by.",
+  "ask": "help this baby fish get very, very big. tap when a snack drifts by.",
   "wait": "no snack yet.",
   "steps": [
    "a little bigger.",
@@ -115,18 +207,18 @@ const ODD=[
    "a giant."
   ],
   "cared": "care is many small meals, for a long time.",
-  "fact": "A grown mola can weigh 60 million times what it did when it hatched.",
+  "fact": "A grown mola, or ocean sunfish, can weigh 60 million times what it did when it hatched.",
   "src": "National Geographic",
   "url": "https://education.nationalgeographic.org/resource/funky-fish/",
   "who": "Tierney Thys",
-  "did": "followed molas around the world.",
+  "did": "followed molas around the world to study them.",
   "whoSrc": "Mongabay",
   "whoUrl": "https://news.mongabay.com/2026/05/tierney-thys-marine-biologist-and-interpreter-of-the-sunfish/"
  },
  {
   "id": "shrew",
   "name": "the shrew",
-  "ask": "winter is coming. shrink its brain. tap when the drops move.",
+  "ask": "winter is coming. help the shrew shrink its brain. tap when the drops move.",
   "wait": "slow down. it is saving energy.",
   "steps": [
    "a little smaller.",
@@ -134,18 +226,18 @@ const ODD=[
    "spring! it grows back."
   ],
   "cared": "care is needing less for a while, and growing back.",
-  "fact": "Its brain shrinks for winter and grows back in spring.",
+  "fact": "A shrew’s brain shrinks for winter and grows back in spring.",
   "src": "Max Planck Society",
   "url": "https://www.mpg.de/25258209/rare-seasonal-brain-shrinkage-in-shrews-is-driven-by-water-loss",
   "who": "Cecilia Baldoni",
-  "did": "scanned the same shrews in summer and winter.",
+  "did": "scanned the brains of the same shrews in summer and winter.",
   "whoSrc": "EurekAlert",
   "whoUrl": "https://www.eurekalert.org/news-releases/1096129"
  },
  {
   "id": "toadlet",
   "name": "the pumpkin toadlet",
-  "ask": "toadlets can’t hear this song. tap when the throat fills up.",
+  "ask": "these toadlets can’t hear their own song. tap when the throat fills up.",
   "wait": "nothing to see yet.",
   "steps": [
    "someone looks up.",
@@ -153,18 +245,18 @@ const ODD=[
    "they found each other."
   ],
   "cared": "care is finding another way to reach someone.",
-  "fact": "They may watch the bright throat instead.",
+  "fact": "Pumpkin toadlets can’t hear each other sing. They may watch the bright throat instead.",
   "src": "Science News Explores",
   "url": "https://www.snexplores.org/article/pumpkin-toadlets-cant-hear-themselves-talk",
   "who": "Sandra Goutte",
-  "did": "tested what toadlets hear and feel.",
+  "did": "tested what pumpkin toadlets hear and feel.",
   "whoSrc": "Science News Explores",
   "whoUrl": "https://www.snexplores.org/article/pumpkin-toadlets-cant-hear-themselves-talk"
  },
  {
   "id": "wrasse",
   "name": "the cleaner fish",
-  "ask": "the big fish is jumpy. dance for it. tap when the mouth opens.",
+  "ask": "the cleaner fish needs to calm a big, jumpy fish. tap when the big fish opens its mouth.",
   "wait": "wait for the mouth.",
   "steps": [
    "a tickle.",
@@ -172,18 +264,18 @@ const ODD=[
    "calm. nobody gets eaten."
   ],
   "cared": "care is a gentle touch.",
-  "fact": "Cleaner fish dance more for a hungry fish.",
+  "fact": "Cleaner fish eat pests off bigger fish. They dance more for a hungry fish.",
   "src": "University of Queensland",
   "url": "https://news.uq.edu.au/2004-07-27-dancing-their-way-out-fishy-situation",
   "who": "Lexa Grutter",
-  "did": "watched them on the Great Barrier Reef.",
+  "did": "watched cleaner fish on the Great Barrier Reef.",
   "whoSrc": "University of Queensland",
   "whoUrl": "https://news.uq.edu.au/2004-07-27-dancing-their-way-out-fishy-situation"
  },
  {
   "id": "wombat",
   "name": "the wombat",
-  "ask": "it is leaving a message. tap when it squeezes.",
+  "ask": "the wombat is leaving a message in poop. tap when the wombat squeezes.",
   "wait": "do not rush a wombat.",
   "steps": [
    "one cube.",
@@ -191,18 +283,18 @@ const ODD=[
    "message sent."
   ],
   "cared": "care is leaving a sign that you were here.",
-  "fact": "Wombat poop is cubes. It says: i was here.",
+  "fact": "Wombat poop is shaped like cubes. It tells other wombats: i was here.",
   "src": "PBS NOVA",
   "url": "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes",
   "who": "Patricia Yang",
-  "did": "helped lead the team that found out how.",
+  "did": "helped lead the team that found out how wombats make cubes.",
   "whoSrc": "PBS NOVA",
   "whoUrl": "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
  },
  {
   "id": "caecilian",
   "name": "the caecilian",
-  "ask": "these babies eat their mother’s skin. tap when they are hungry.",
+  "ask": "baby caecilians eat their mother’s skin. tap when the babies are hungry.",
   "wait": "they are resting.",
   "steps": [
    "the first bite.",
@@ -210,18 +302,18 @@ const ODD=[
    "full and sleepy."
   ],
   "cared": "care is giving of yourself, and having time to grow back.",
-  "fact": "Her skin keeps being replaced as they eat it.",
+  "fact": "A mother caecilian keeps growing new skin as her babies eat it.",
   "src": "Pesquisa FAPESP",
   "url": "https://revistapesquisa.fapesp.br/en/skin-as-food/",
   "who": "Marta Antoniazzi",
-  "did": "studies them in Brazil.",
+  "did": "studies caecilians in Brazil.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2024/03/07/1236408925/researchers-have-found-an-amphibian-that-makes-milk-for-its-babies"
  },
  {
   "id": "hornbill",
   "name": "the hornbill",
-  "ask": "she is sealed in the tree with her eggs. tap when her beak opens.",
+  "ask": "this hornbill is sealed inside a tree with her eggs. tap when her beak opens.",
   "wait": "her beak is closed.",
   "steps": [
    "one fruit.",
@@ -229,18 +321,18 @@ const ODD=[
    "a chick! everyone eats."
   ],
   "cared": "care is coming back, again and again.",
-  "fact": "He feeds her through a slit for up to four months.",
+  "fact": "The father hornbill feeds the mother through a slit in the tree for up to four months.",
   "src": "National Wildlife",
   "url": "https://www.nwf.org/Magazines/National-Wildlife/2009/Hornbills",
   "who": "Pilai Poonswad",
-  "did": "pays people who once took chicks to guard the nests.",
+  "did": "pays people who once took hornbill chicks to guard the nests.",
   "whoSrc": "National Wildlife",
   "whoUrl": "https://www.nwf.org/Magazines/National-Wildlife/2009/Hornbills"
  },
  {
   "id": "fairywren",
   "name": "the fairywren",
-  "ask": "she is teaching her eggs a password. tap when she sings.",
+  "ask": "this bird is teaching her eggs a password. tap when she sings.",
   "wait": "listen for her.",
   "steps": [
    "one egg heard it.",
@@ -248,18 +340,18 @@ const ODD=[
    "they all know the password."
   ],
   "cared": "care is a song before you are born.",
-  "fact": "The chicks sing it back when they beg for food.",
+  "fact": "When they hatch, fairywren chicks sing the password back to beg for food.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/fairy-wrens-teach-secret-passwords-to-their-unborn-chicks-to-tell-them-apart-from-cuckoo-impostors",
   "who": "Diane Colombelli-Négrel",
-  "did": "recorded 15 nests around the clock.",
+  "did": "recorded 15 fairywren nests around the clock.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/fairy-wrens-teach-secret-passwords-to-their-unborn-chicks-to-tell-them-apart-from-cuckoo-impostors"
  },
  {
   "id": "dungbeetle",
   "name": "the dung beetle",
-  "ask": "it is lost without the stars. tap when they come out.",
+  "ask": "the dung beetle is lost without the stars. tap when the stars come out.",
   "wait": "too dark. wait for the stars.",
   "steps": [
    "rolling.",
@@ -267,18 +359,18 @@ const ODD=[
    "home, by starlight."
   ],
   "cared": "care is looking up to find the way.",
-  "fact": "Dung beetles steer by the Milky Way.",
+  "fact": "Dung beetles use the Milky Way to roll their dung in a straight line.",
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/dung-beetles-steer-milky-way",
   "who": "Marie Dacke",
-  "did": "put beetles in a planetarium.",
+  "did": "put dung beetles in a planetarium.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/dung-beetles-steer-milky-way"
  },
  {
   "id": "buryingbeetle",
   "name": "the burying beetle",
-  "ask": "these babies live in a dead mouse. tap when they beg.",
+  "ask": "baby burying beetles live in a dead mouse. tap when the babies beg.",
   "wait": "they are not begging yet.",
   "steps": [
    "one is fed.",
@@ -286,18 +378,18 @@ const ODD=[
    "all three are fed."
   ],
   "cared": "care can happen anywhere.",
-  "fact": "Mother and father both feed them.",
+  "fact": "Burying beetle mothers and fathers both feed their babies.",
   "src": "University of Cambridge",
   "url": "https://www.cam.ac.uk/research/news/burying-beetles-could-being-a-good-father-send-you-to-an-early-grave",
   "who": "Rebecca Kilner",
-  "did": "studies these beetle families.",
+  "did": "studies burying beetle families.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/burying-beetles-could-being-a-good-father-send-you-to-an-early-grave"
  },
  {
   "id": "poisonfrog",
   "name": "the poison frog",
-  "ask": "her tadpole lives in a leaf. tap when it wiggles.",
+  "ask": "this frog’s tadpole lives in a leaf. tap when the tadpole wiggles.",
   "wait": "it is not wiggling yet.",
   "steps": [
    "one egg to eat.",
@@ -305,18 +397,18 @@ const ODD=[
    "the tadpole is growing."
   ],
   "cared": "care is answering when someone asks.",
-  "fact": "She feeds it eggs that will never hatch.",
+  "fact": "A mother poison frog feeds her tadpole eggs that will never hatch.",
   "src": "Stanford",
   "url": "https://news.stanford.edu/stories/2019/11/motherly-poison-frogs-shed-light-maternal-brain",
   "who": "Lauren O’Connell",
-  "did": "leads the lab that studies these mothers’ brains.",
+  "did": "leads the lab that studies the brains of poison frog mothers.",
   "whoSrc": "Stanford",
   "whoUrl": "https://news.stanford.edu/stories/2019/11/motherly-poison-frogs-shed-light-maternal-brain"
  },
  {
   "id": "cockroach",
   "name": "the cockroach",
-  "ask": "she is pregnant, and she makes milk. tap when it comes.",
+  "ask": "this cockroach is pregnant, and she makes milk. tap when the milk comes.",
   "wait": "the milk is not ready.",
   "steps": [
    "the babies drink.",
@@ -324,18 +416,18 @@ const ODD=[
    "ready to be born."
   ],
   "cared": "care is where you least expect it.",
-  "fact": "Her babies drink it before they are born.",
+  "fact": "This cockroach’s babies drink her milk before they are born.",
   "src": "Entomological Society of America",
   "url": "https://entsoc.org/fellows/stay",
   "who": "Barbara Stay",
-  "did": "worked out how, with her team.",
+  "did": "worked out how cockroaches make milk, with her team.",
   "whoSrc": "Entomological Society of America",
   "whoUrl": "https://entsoc.org/fellows/stay"
  },
  {
   "id": "starmole",
   "name": "the star-nosed mole",
-  "ask": "it finds its way by touch. tap when the star wiggles.",
+  "ask": "this mole finds its way by touch. tap when its star-shaped nose wiggles.",
   "wait": "it is feeling around.",
   "steps": [
    "a worm!",
@@ -343,18 +435,18 @@ const ODD=[
    "dinner for the mole."
   ],
   "cared": "care is paying close attention.",
-  "fact": "Its star has over 100,000 nerve fibers, in a patch about as wide as a fingertip.",
+  "fact": "The mole’s star-shaped nose has over 100,000 nerve fibers, in a patch about as wide as a fingertip.",
   "src": "Phys.org",
   "url": "https://phys.org/news/2013-01-nose-star-nosed-mole-reveals-mammals.html",
   "who": "Diana Bautista",
-  "did": "led the study of how the star feels touch.",
+  "did": "led the study of how the star-shaped nose feels touch.",
   "whoSrc": "Phys.org",
   "whoUrl": "https://phys.org/news/2013-01-nose-star-nosed-mole-reveals-mammals.html"
  },
  {
   "id": "saiga",
   "name": "the saiga antelope",
-  "ask": "the dust is blowing. lead the herd through. tap when the wind picks up.",
+  "ask": "dust is blowing. lead the saiga herd through. tap when the wind picks up.",
   "wait": "wait for the wind.",
   "steps": [
    "the nose keeps the dust out.",
@@ -362,7 +454,7 @@ const ODD=[
    "two calves. the herd is together."
   ],
   "cared": "care is making it easier to breathe.",
-  "fact": "Its big, soft nose filters out the dust of the dry plains.",
+  "fact": "A saiga’s big, soft nose filters out the dust of the dry plains.",
   "src": "National Wildlife",
   "url": "https://www.nwf.org/Magazines/National-Wildlife/2004/Saga-of-the-Saiga",
   "who": "E.J. Milner-Gulland",
@@ -373,7 +465,7 @@ const ODD=[
  {
   "id": "proboscis",
   "name": "the proboscis monkey",
-  "ask": "he is calling through his big nose. tap when he honks.",
+  "ask": "this monkey is calling through his big nose. tap when he honks.",
   "wait": "he is taking a breath.",
   "steps": [
    "someone heard him.",
@@ -381,18 +473,18 @@ const ODD=[
    "everyone is here."
   ],
   "cared": "care is letting others know where you are.",
-  "fact": "His big nose helps make his calls louder and deeper.",
+  "fact": "A male proboscis monkey’s big nose helps make his calls louder and deeper.",
   "src": "Australian National University",
   "url": "https://reporter.anu.edu.au/all-stories/bigger-is-better-male-proboscis-monkeys-enhanced-noses-evolved-to-attract-mates",
   "who": "Katharine Balolia",
-  "did": "led the study, using 3D scans of museum skulls.",
+  "did": "led this study, using 3D scans of monkey skulls in museums.",
   "whoSrc": "Australian National University",
   "whoUrl": "https://reporter.anu.edu.au/all-stories/bigger-is-better-male-proboscis-monkeys-enhanced-noses-evolved-to-attract-mates"
  },
  {
   "id": "tarsier",
   "name": "the Philippine tarsier",
-  "ask": "its eyes cannot move, so its whole head turns. tap when the leaf shakes.",
+  "ask": "a tarsier’s eyes cannot move, so its whole head turns. tap when the leaf shakes.",
   "wait": "nothing is moving yet.",
   "steps": [
    "it looks right.",
@@ -411,7 +503,7 @@ const ODD=[
  {
   "id": "hairyfrog",
   "name": "the hairy frog",
-  "ask": "he is guarding the eggs under water. tap when his hairs wave.",
+  "ask": "this father frog is guarding his eggs under water. tap when his hairs wave.",
   "wait": "the water is still.",
   "steps": [
    "more air.",
@@ -419,18 +511,18 @@ const ODD=[
    "the eggs are safe."
   ],
   "cared": "care is staying, even when it is hard to breathe.",
-  "fact": "His hairs are skin. They probably help him breathe while he guards the eggs.",
+  "fact": "A hairy frog’s hairs are made of skin. They probably help him breathe while he guards the eggs.",
   "src": "EDGE of Existence",
   "url": "https://www.edgeofexistence.org/blog/x-frogs/",
   "who": "Monique Hölting",
-  "did": "helped record the first ones in Angola.",
+  "did": "helped record the first hairy frogs found in Angola.",
   "whoSrc": "Zootaxa, 2014",
   "whoUrl": "https://www.mapress.com/zootaxa/2014/f/z03779p300f.pdf"
  },
  {
   "id": "glassfrog",
   "name": "the glass frog",
-  "ask": "the eggs are drying out. help him keep them wet. tap when the drops fall.",
+  "ask": "the glass frog’s eggs are drying out. help him wet them. tap when the drops fall.",
   "wait": "no drops yet.",
   "steps": [
    "a little wetter.",
@@ -438,18 +530,18 @@ const ODD=[
    "the eggs are ready."
   ],
   "cared": "care is showing up every night.",
-  "fact": "The fathers guard the eggs and keep them wet for weeks.",
+  "fact": "Glass frog fathers guard their eggs and keep them wet for weeks.",
   "src": "Valencia-Aguilar and others, 2021",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809452",
   "who": "Anyelet Valencia-Aguilar",
-  "did": "found that some fathers care for other eggs too.",
+  "did": "found that some glass frog fathers care for other frogs’ eggs too.",
   "whoSrc": "the study",
   "whoUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809452"
  },
  {
   "id": "molerat",
   "name": "the naked mole-rat",
-  "ask": "the pup is new here. teach it the colony’s chirp. tap when the big one chirps.",
+  "ask": "this mole-rat pup is new. teach it the group’s chirp. tap when the big one chirps.",
   "wait": "listen first.",
   "steps": [
    "it tries a chirp.",
@@ -457,18 +549,18 @@ const ODD=[
    "now it sounds like family."
   ],
   "cared": "care is learning each other’s language.",
-  "fact": "Each colony has its own dialect. Pups learn it.",
+  "fact": "Each mole-rat colony has its own way of chirping. The pups learn it.",
   "src": "NPR",
   "url": "https://www.npr.org/sections/health-shots/2021/01/28/960497406/friend-or-foe-naked-mole-rats-can-tell-by-a-unique-squeak",
   "who": "Alison Barker",
-  "did": "recorded their chirps in Berlin.",
+  "did": "recorded mole-rat chirps in Berlin.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/sections/health-shots/2021/01/28/960497406/friend-or-foe-naked-mole-rats-can-tell-by-a-unique-squeak"
  },
  {
   "id": "yeticrab",
   "name": "the yeti crab",
-  "ask": "she grows food on her own hair. tap when the warm water rises.",
+  "ask": "the yeti crab grows food on her own hair. tap when the warm water rises.",
   "wait": "wait for the warm water.",
   "steps": [
    "the garden grows.",
@@ -476,18 +568,18 @@ const ODD=[
    "she carries her eggs to cooler water."
   ],
   "cared": "care is knowing when to move.",
-  "fact": "It eats bacteria that grow on its hairy chest.",
+  "fact": "Yeti crabs eat bacteria that grow on their hairy chests.",
   "src": "University of Southampton",
   "url": "https://www.southampton.ac.uk/news/2015/03/hoff-crabs.page",
   "who": "Leigh Marsh",
-  "did": "led the study of these crabs in Antarctica.",
+  "did": "led the study of yeti crabs in Antarctica.",
   "whoSrc": "University of Southampton",
   "whoUrl": "https://www.southampton.ac.uk/news/2015/03/hoff-crabs.page"
  },
  {
   "id": "algaeoctopus",
   "name": "the algae octopus",
-  "ask": "it is pretending to be algae. help it tiptoe away. tap when the fish looks away.",
+  "ask": "this octopus is pretending to be algae. help it tiptoe away. tap when the fish looks away.",
   "wait": "the fish is looking.",
   "steps": [
    "tiptoe.",
@@ -495,18 +587,18 @@ const ODD=[
    "safe."
   ],
   "cared": "care is a quiet way out.",
-  "fact": "It can walk on two arms and still look like algae.",
+  "fact": "This octopus can walk on two arms and still look like algae.",
   "src": "UC Berkeley",
   "url": "https://newsarchive.berkeley.edu/news/media/releases/2005/03/24_octopus.shtml",
   "who": "Christine Huffard",
-  "did": "filmed them doing it as a graduate student.",
+  "did": "filmed octopuses walking like this as a graduate student.",
   "whoSrc": "UC Berkeley",
   "whoUrl": "https://newsarchive.berkeley.edu/news/media/releases/2005/03/24_octopus.shtml"
  },
  {
   "id": "slimemold",
   "name": "the slime mold",
-  "ask": "one blob knows the salt is safe. help it tell the other. tap when it reaches out.",
+  "ask": "one slime mold knows the salt is safe. help it tell the other. tap when it reaches out.",
   "wait": "it is thinking, without a brain.",
   "steps": [
    "they join.",
@@ -514,7 +606,7 @@ const ODD=[
    "across the salt, to the food."
   ],
   "cared": "care is passing on what you know.",
-  "fact": "It has no brain, but it can pass on what it learned by joining with another.",
+  "fact": "A slime mold has no brain. It can pass on what it learned by joining with another slime mold.",
   "src": "CNRS",
   "url": "https://www.cnrs.fr/en/press/blob-can-learn-and-teach",
   "who": "Audrey Dussutour",
@@ -525,7 +617,7 @@ const ODD=[
  {
   "id": "fungus",
   "name": "the root fungus",
-  "ask": "one side has plenty. one side has little. tap when the threads glow.",
+  "ask": "this fungus joins two plants. one has plenty, one has little. tap when the threads glow.",
   "wait": "the threads are resting.",
   "steps": [
    "some moves over.",
@@ -533,18 +625,18 @@ const ODD=[
    "the small plant grows."
   ],
   "cared": "care is sharing what you have.",
-  "fact": "This fungus moves phosphorus from rich patches to poor ones, and trades it with plants.",
+  "fact": "This fungus moves phosphorus, a plant food, from rich patches to poor ones, and trades it with plants.",
   "src": "Current Biology, 2019",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331/",
   "who": "Toby Kiers",
-  "did": "was the lead contact for the study, in Amsterdam.",
+  "did": "was the lead contact for this study, in Amsterdam.",
   "whoSrc": "Current Biology, 2019",
   "whoUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331/"
  },
  {
   "id": "jumpspider",
   "name": "the jumping spider",
-  "ask": "it is asleep. watch over it. tap when its legs twitch.",
+  "ask": "the jumping spider is asleep. watch over it. tap when its legs twitch.",
   "wait": "shh. it is sleeping.",
   "steps": [
    "a dream?",
@@ -552,18 +644,18 @@ const ODD=[
    "sweet dreams."
   ],
   "cared": "care is watching over someone’s sleep.",
-  "fact": "Asleep, its eyes move and its legs twitch. It may be dreaming.",
+  "fact": "When a jumping spider sleeps, its eyes move and its legs twitch. It may be dreaming.",
   "src": "NPR",
   "url": "https://www.npr.org/2022/08/23/1118495210/jumping-spiders-rem-sleep-dreams",
   "who": "Daniela Rößler",
-  "did": "led the team that filmed them all night.",
+  "did": "led the team that filmed sleeping spiders all night.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2022/08/23/1118495210/jumping-spiders-rem-sleep-dreams"
  },
  {
   "id": "tardigrade",
   "name": "the tardigrade",
-  "ask": "it dried up to survive. bring it water. tap when a drop falls.",
+  "ask": "this tiny tardigrade dried up to survive. bring it water. tap when a drop falls.",
   "wait": "no drop yet.",
   "steps": [
    "it swells a little.",
@@ -571,18 +663,18 @@ const ODD=[
    "it swims."
   ],
   "cared": "care is water, when it is needed.",
-  "fact": "It can lose 97 percent of its water, then swim again 30 minutes after getting wet.",
+  "fact": "A tardigrade can lose 97 percent of its water, then swim again 30 minutes after getting wet.",
   "src": "Science News Explores",
   "url": "https://www.snexplores.org/article/why-tardigrades-tough-space-dehydration",
   "who": "Lorena Rebecchi",
-  "did": "showed that drying out breaks some of its DNA.",
+  "did": "showed that drying out breaks some of a tardigrade’s DNA.",
   "whoSrc": "Science News Explores",
   "whoUrl": "https://www.snexplores.org/article/why-tardigrades-tough-space-dehydration"
  },
  {
   "id": "axolotl",
   "name": "the axolotl",
-  "ask": "it lost a leg. stay while it grows back. tap when its gills wave.",
+  "ask": "the axolotl lost a leg. stay while the leg grows back. tap when its gills wave.",
   "wait": "give it time.",
   "steps": [
    "a small bump.",
@@ -594,14 +686,14 @@ const ODD=[
   "src": "IMBA, Vienna",
   "url": "https://www.oeaw.ac.at/imba/research-highlights/news/hand2-positional-code-that-allows-axolotls-to-regrow-limbs-found",
   "who": "Elly Tanaka",
-  "did": "leads the lab that found how the leg knows what to grow.",
+  "did": "leads the lab that found how an axolotl’s new leg knows what to grow.",
   "whoSrc": "IMBA, Vienna",
   "whoUrl": "https://www.oeaw.ac.at/imba/research-highlights/news/hand2-positional-code-that-allows-axolotls-to-regrow-limbs-found"
  },
  {
   "id": "jellyfish",
   "name": "the immortal jellyfish",
-  "ask": "it is hurt. help it start over. tap when it pulses.",
+  "ask": "this jellyfish is hurt. help it start over. tap when it pulses.",
   "wait": "it is resting.",
   "steps": [
    "it folds up.",
@@ -609,18 +701,18 @@ const ODD=[
    "young again."
   ],
   "cared": "care is a second chance.",
-  "fact": "When it is hurt or old, it can turn young again.",
+  "fact": "When this jellyfish is hurt or old, it can turn young again.",
   "src": "Texas A&M University",
   "url": "https://stories.tamu.edu/news/2026/02/19/a-tiny-jellyfish-may-be-hiding-the-blueprint-for-eternal-life/",
   "who": "Maria Pia Miglietta",
-  "did": "is one of the few who can find it in the wild.",
+  "did": "is one of the few people who can find this jellyfish in the wild.",
   "whoSrc": "Texas A&M University",
   "whoUrl": "https://stories.tamu.edu/news/2026/02/19/a-tiny-jellyfish-may-be-hiding-the-blueprint-for-eternal-life/"
  },
  {
   "id": "cuttlefish",
   "name": "the cuttlefish",
-  "ask": "there is a snack now. a better one is coming. tap when the shrimp swims in.",
+  "ask": "the cuttlefish can eat now, or wait for better food. tap when the shrimp swims in.",
   "wait": "wait for it.",
   "steps": [
    "good things take time.",
@@ -632,14 +724,14 @@ const ODD=[
   "src": "NPR",
   "url": "https://www.npr.org/2021/03/07/974465853/why-cuttlefish-are-smarter-than-we-thought",
   "who": "Alexandra Schnell",
-  "did": "led the study that tested their patience.",
+  "did": "led the study that tested how long cuttlefish can wait.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/cuttlefish-show-their-intelligence-by-snubbing-sub-standard-snacks"
  },
  {
   "id": "primrose",
   "name": "the evening primrose",
-  "ask": "the flower is listening. tap when the bee buzzes.",
+  "ask": "this flower is listening for a bee. tap when the bee buzzes.",
   "wait": "no buzz yet.",
   "steps": [
    "it heard that.",
@@ -647,18 +739,18 @@ const ODD=[
    "dinner for the bee."
   ],
   "cared": "care is getting ready for a guest.",
-  "fact": "It senses a buzz and makes sweeter nectar within three minutes.",
+  "fact": "When an evening primrose senses a bee’s buzz, it makes sweeter nectar within three minutes.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/flowers-can-hear-bees-and-make-their-nectar-sweeter",
   "who": "Lilach Hadany",
-  "did": "played bee sounds to flowers.",
+  "did": "played bee sounds to evening primroses.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/flowers-can-hear-bees-and-make-their-nectar-sweeter"
  },
  {
   "id": "dodder",
   "name": "the dodder vine",
-  "ask": "this vine cannot live alone. it finds a plant by smell. tap when the scent drifts by.",
+  "ask": "the dodder vine cannot live alone. it finds a plant by smell. tap when the scent drifts by.",
   "wait": "sniff again.",
   "steps": [
    "it leans.",
@@ -670,14 +762,14 @@ const ODD=[
   "src": "NPR",
   "url": "https://www.npr.org/2006/09/28/6160709/devious-dodder-vine-sniffs-out-its-victims",
   "who": "Consuelo De Moraes",
-  "did": "was on the Penn State team that found out.",
+  "did": "was on the Penn State team that found out how dodder finds a plant.",
   "whoSrc": "NPR",
   "whoUrl": "https://www.npr.org/2006/09/28/6160709/devious-dodder-vine-sniffs-out-its-victims"
  },
  {
   "id": "albatross",
   "name": "the Laysan albatross",
-  "ask": "two mothers, one egg. tap when they bow.",
+  "ask": "two albatross mothers share one egg. tap when they bow.",
   "wait": "they are looking at each other.",
   "steps": [
    "they take turns.",
@@ -685,18 +777,18 @@ const ODD=[
    "a chick."
   ],
   "cared": "family is whoever stays.",
-  "fact": "On Oahu, 31 percent of the pairs were two females.",
+  "fact": "On the island of Oahu, 31 percent of the albatross pairs were two females.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/same-sex-mothers-letting-albatrosses-be-albatrosses",
   "who": "Lindsay Young",
-  "did": "studied these birds for ten years.",
+  "did": "studied these albatrosses for ten years.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/same-sex-mothers-letting-albatrosses-be-albatrosses"
  },
  {
   "id": "honeyguide",
   "name": "the honeyguide",
-  "ask": "this bird knows where the honey is. follow it. tap when it calls.",
+  "ask": "the honeyguide knows where the honey is. follow the bird. tap when it calls.",
   "wait": "wait for the call.",
   "steps": [
    "this way.",
@@ -704,18 +796,18 @@ const ODD=[
    "honey for you, wax for the bird."
   ],
   "cared": "care is helping each other find it.",
-  "fact": "It leads people to bees’ nests. They take the honey, and the bird eats the wax.",
+  "fact": "Honeyguides lead people to bees’ nests. The people take the honey, and the bird eats the wax.",
   "src": "University of Cambridge",
   "url": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax",
   "who": "Claire Spottiswoode",
-  "did": "tested the call honey hunters use in Mozambique.",
+  "did": "tested the call that honey hunters in Mozambique use to talk to the bird.",
   "whoSrc": "University of Cambridge",
   "whoUrl": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"
  },
  {
   "id": "bobtailsquid",
   "name": "the bobtail squid",
-  "ask": "its shadow gives it away. tap when its bacteria glow.",
+  "ask": "the squid’s shadow gives it away. tap when the bacteria inside it glow.",
   "wait": "too dark.",
   "steps": [
    "a little light.",
@@ -723,18 +815,18 @@ const ODD=[
    "no shadow at all."
   ],
   "cared": "care is good company.",
-  "fact": "Glowing bacteria live inside it. Their light may hide its shadow in the moonlight.",
+  "fact": "Glowing bacteria live inside the bobtail squid. Their light may hide the squid’s shadow in the moonlight.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/the-squid-whisperer",
   "who": "Margaret McFall-Ngai",
-  "did": "studies the squid and its bacteria.",
+  "did": "studies the bobtail squid and its bacteria.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/the-squid-whisperer"
  },
  {
   "id": "barnowl",
   "name": "the barn owl",
-  "ask": "the oldest has food. the youngest is hungry. tap when the youngest calls.",
+  "ask": "the oldest owlet has food. the youngest is hungry. tap when the youngest calls.",
   "wait": "it is not calling yet.",
   "steps": [
    "here.",
@@ -742,18 +834,18 @@ const ODD=[
    "full."
   ],
   "cared": "care is sharing with the smallest.",
-  "fact": "Older owlets may give food to younger ones, often the ones who groom them.",
+  "fact": "Older barn owl chicks may give food to younger ones, often the ones who groom them.",
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/barn-owlets-share-food-younger-siblings-exchange-grooming",
   "who": "Pauline Ducouret",
-  "did": "led the study, in Switzerland.",
+  "did": "led the study of how owlets share, in Switzerland.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/barn-owlets-share-food-younger-siblings-exchange-grooming"
  },
  {
   "id": "elephantseal",
   "name": "the elephant seal",
-  "ask": "it sleeps while it sinks. watch over it. tap when it breathes out.",
+  "ask": "the elephant seal sleeps while it sinks. watch over it. tap when it breathes out.",
   "wait": "it is drifting.",
   "steps": [
    "deeper.",
@@ -761,18 +853,18 @@ const ODD=[
    "a good nap."
   ],
   "cared": "care is letting someone rest.",
-  "fact": "At sea it sleeps about two hours a day, in short naps as it drifts down.",
+  "fact": "At sea, an elephant seal sleeps about two hours a day, in short naps as it drifts down.",
   "src": "UC San Diego",
   "url": "https://today.ucsd.edu/story/elephant-seals-drift-off-to-sleep-while-diving-far-below-the-ocean-surface",
   "who": "Jessica Kendall-Bar",
-  "did": "led the study, as a graduate student.",
+  "did": "led the study of how elephant seals sleep, as a graduate student.",
   "whoSrc": "UC San Diego",
   "whoUrl": "https://today.ucsd.edu/story/elephant-seals-drift-off-to-sleep-while-diving-far-below-the-ocean-surface"
  },
  {
   "id": "anole",
   "name": "the water anole",
-  "ask": "it is hiding under water. tap when its bubble grows.",
+  "ask": "this lizard is hiding under water. tap when its air bubble grows.",
   "wait": "wait for the bubble.",
   "steps": [
    "one breath.",
@@ -780,18 +872,18 @@ const ODD=[
    "safe to come up."
   ],
   "cared": "care is saving some air.",
-  "fact": "This lizard breathes from a bubble on its nose. It can stay under for about 20 minutes.",
+  "fact": "The water anole breathes from a bubble on its nose. It can stay under water for about 20 minutes.",
   "src": "Binghamton University",
   "url": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators",
   "who": "Lindsey Swierk",
-  "did": "studies how the bubble helps it.",
+  "did": "studies how the bubble helps the water anole.",
   "whoSrc": "Binghamton University",
   "whoUrl": "https://www.binghamton.edu/news/story/5131/scuba-diving-lizards-use-bubble-to-breathe-underwater-and-avoid-predators"
  },
  {
   "id": "echidna",
   "name": "the echidna",
-  "ask": "it is hot out. help it cool down. tap when it blows a bubble.",
+  "ask": "the echidna is hot. help it cool down. tap when it blows a bubble.",
   "wait": "no bubble yet.",
   "steps": [
    "pop.",
@@ -799,18 +891,18 @@ const ODD=[
    "much better."
   ],
   "cared": "care is keeping cool.",
-  "fact": "It blows bubbles from its nose. They burst, wet the tip and cool its blood.",
+  "fact": "An echidna blows bubbles from its nose. The bubbles burst, wet the tip of the nose and cool the blood.",
   "src": "Curtin University",
   "url": "https://www.curtin.edu.au/news/media-release/study-finds-blowing-bubbles-among-echidnas-tricks-to-beat-the-heat/",
   "who": "Christine Cooper",
-  "did": "led the study, in Australia.",
+  "did": "led the study of how echidnas stay cool, in Australia.",
   "whoSrc": "Curtin University",
   "whoUrl": "https://www.curtin.edu.au/news/media-release/study-finds-blowing-bubbles-among-echidnas-tricks-to-beat-the-heat/"
  },
  {
   "id": "hummingbird",
   "name": "the hummingbird",
-  "ask": "it is a cold night. help it save energy. tap when its heart beats.",
+  "ask": "it is a cold night. help the hummingbird save energy. tap when its heart beats.",
   "wait": "quiet. it is slowing down.",
   "steps": [
    "cooler.",
@@ -822,14 +914,14 @@ const ODD=[
   "src": "Cornell University",
   "url": "https://cals.cornell.edu/news/2022/02/hummingbirds-exert-fine-control-over-body-heat",
   "who": "Anusha Shankar",
-  "did": "led the study.",
+  "did": "led the study of how hummingbirds save energy at night.",
   "whoSrc": "Cornell University",
   "whoUrl": "https://cals.cornell.edu/news/2022/02/hummingbirds-exert-fine-control-over-body-heat"
  },
  {
   "id": "bowerbird",
   "name": "the satin bowerbird",
-  "ask": "his dance can scare her. tap when she crouches.",
+  "ask": "the male bowerbird’s dance can scare the female. tap when she crouches.",
   "wait": "too fast. she is startled.",
   "steps": [
    "he slows down.",
@@ -837,18 +929,18 @@ const ODD=[
    "she stays."
   ],
   "cared": "care is noticing when it is too much.",
-  "fact": "The best dancers tone it down when she looks uneasy.",
+  "fact": "The best bowerbird dancers calm down when the female looks uneasy.",
   "src": "University of Maryland",
   "url": "https://me.umd.edu/news/story/robotic-female-lures-male-bowerbirds-into-experiment",
   "who": "Gail Patricelli",
-  "did": "tested it with a robot female.",
+  "did": "tested this with a robot female bowerbird.",
   "whoSrc": "University of Maryland",
   "whoUrl": "https://me.umd.edu/news/story/robotic-female-lures-male-bowerbirds-into-experiment"
  },
  {
   "id": "goose",
   "name": "the bar-headed goose",
-  "ask": "the mountains are high. help the flock over. tap when the wind lifts.",
+  "ask": "the mountains are high. help the geese fly over. tap when the wind lifts.",
   "wait": "wait for the wind.",
   "steps": [
    "up.",
@@ -860,14 +952,14 @@ const ODD=[
   "src": "University of Exeter",
   "url": "https://news-archive.exeter.ac.uk/2015/january/title_430059_en.html",
   "who": "Lucy Hawkes",
-  "did": "tracked the geese on their way.",
+  "did": "tracked the geese as they crossed the mountains.",
   "whoSrc": "University of Exeter",
   "whoUrl": "https://news-archive.exeter.ac.uk/2015/january/title_430059_en.html"
  },
  {
   "id": "sponge",
   "name": "the sea sponge",
-  "ask": "it is full of dirt. help it sneeze. tap when it puffs up.",
+  "ask": "the sea sponge is full of dirt. help it sneeze. tap when it puffs up.",
   "wait": "it is slow. give it a minute.",
   "steps": [
    "achoo.",
@@ -879,14 +971,14 @@ const ODD=[
   "src": "Science News",
   "url": "https://www.sciencenews.org/article/sea-sponge-snot-rocket-mucus-pore",
   "who": "Sally Leys",
-  "did": "was on the team that studied it.",
+  "did": "was on the team that studied how sponges sneeze.",
   "whoSrc": "Science News",
   "whoUrl": "https://www.sciencenews.org/article/sea-sponge-snot-rocket-mucus-pore"
  },
  {
   "id": "mimosa",
   "name": "the mimosa",
-  "ask": "it closes when it is scared. show it that you are safe. tap when the pot lifts.",
+  "ask": "the mimosa plant closes when it is scared. show it that you are safe. tap when the pot lifts.",
   "wait": "wait for the pot.",
   "steps": [
    "it closes up.",
@@ -894,11 +986,11 @@ const ODD=[
    "it trusts you."
   ],
   "cared": "care is earning trust.",
-  "fact": "Dropped gently again and again, this plant learned to stop closing its leaves.",
+  "fact": "Dropped gently again and again, a mimosa plant learned to stop closing its leaves.",
   "src": "National Geographic",
   "url": "https://www.nationalgeographic.com/science/article/can-a-plant-remember-this-one-seems-to-heres-the-evidence",
   "who": "Monica Gagliano",
-  "did": "dropped the plants to see if they could learn.",
+  "did": "dropped mimosa plants to see if they could learn.",
   "whoSrc": "National Geographic",
   "whoUrl": "https://www.nationalgeographic.com/science/article/can-a-plant-remember-this-one-seems-to-heres-the-evidence"
  }
@@ -1370,7 +1462,7 @@ function openness(s){ const p=phase(s)-(PERIOD-READY); return p<0?Math.max(0,1-p
 function loop(){ raf=requestAnimationFrame(loop); const s=secs(); q+=(n-q)*0.06; if(Math.abs(n-q)<0.004) q=n;
   svg.innerHTML=ART[A.id](q, n<3?openness(s):0, s); stage.classList.toggle('ready',n<3&&ready(s)); }
 function open(a,cb){ A=a; n=0; q=0; early=0; onClose=cb||null; t0=performance.now();
-  $('oddTag').textContent=A.name+' · still here in 2026'; $('oddAsk').textContent=A.ask; stage.setAttribute('aria-label',A.ask); stage.disabled=false;
+  $('oddTag').innerHTML='<b>'+A.name+'</b><small>still here in 2026</small>'; $('oddAsk').textContent=A.ask; stage.setAttribute('aria-label',A.ask); stage.disabled=false;
   msg.textContent='wait for the gold ring, then tap.'; dots.forEach(d=>d.classList.remove('on')); $('oddEnd').classList.remove('on'); box.classList.remove('fin');
   box.classList.add('on'); box.scrollTop=0; cancelAnimationFrame(raf); loop(); setTimeout(()=>stage.focus({preventScroll:true}),50); }
 function close(){ cancelAnimationFrame(raf); box.classList.remove('on'); if(onClose) onClose(); }
