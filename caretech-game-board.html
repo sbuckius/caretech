@@ -1888,6 +1888,12 @@ function shelterSVG(st,opt){
   o+=`<rect x="${wx}" y="${wy}" width="124" height="84" rx="8" fill="none" stroke="${INK}" stroke-width="3.5"/><line x1="${wx+62}" y1="${wy}" x2="${wx+62}" y2="${wy+84}" stroke="${INK}" stroke-width="2.5"/>`;
   /* small side windows */
   [hx+26,hx+hw-66].forEach((x,i)=>{if(has('coat')||(has('game')&&!i))return;o+=`<rect class="win" x="${x}" y="${hy+30}" width="40" height="40" rx="5" fill="#fff0f4" stroke="${INK}" stroke-width="3"/><line x1="${x+20}" y1="${hy+30}" x2="${x+20}" y2="${hy+70}" stroke="${INK}" stroke-width="2"/>`;});
+  /* self-cleaning house, US4428085: sprayers under the ceiling (Fig. 2), a slanted baseboard that blows warm air (Fig. 4), a drain in the floor */
+  if(has('wash')){const sp=(x,y)=>{let q='';for(let i=-3;i<=3;i++)for(let j=0;j<3;j++)q+=`M${x+i*8+i*j*3.4} ${y+20+j*15+Math.abs(i)*-1.5} l${i*1.7} 9 `;return `<g class="mist">`+p(q,'none','style="stroke:#fff;stroke-width:5"')+p(q,'none','style="stroke:#2f5aa8;stroke-width:2.6"')+'</g>'+p(`M${x} ${y-4} V${y+8}`,'none','style="stroke-width:7"')+p(`M${x-24} ${y+8} H${x+24} L${x+30} ${y+17} L${x+17} ${y+16} H${x-17} L${x-30} ${y+17}Z`,'#e0578a');};
+    if(!has('game'))o+=sp(hx+46,hy+3);o+=sp(right-46,hy+3);
+    if(!has('game')&&!has('glass')){const b=hx+(has('coat')?74:8),e=right-86;o+=p(`M${b} ${ground} V${ground-7} L${b+7} ${ground-17} H${e-7} L${e} ${ground-7} V${ground}Z`,'#e8a317')+p(Array.from({length:Math.floor((e-b-20)/14)},(_,i)=>`M${b+14+i*14} ${ground-12} v7`).join(' '),'none',thin);
+      for(let i=0;i<4;i++){const x=b+22+i*(e-b-44)/3;o+=`<path d="M${x} ${ground-22} q-6 -5 0 -10 t0 -10" fill="none" stroke="#c05839" stroke-width="3"/>`;}}
+    if(!has('boat')&&!has('glass')){const m=hx+hw/2-30;o+=p(`M${m} ${ground+3} V${ground+26} H${m+76}`,'none','style="stroke-width:13"')+p(`M${m} ${ground+3} V${ground+26} H${m+76}`,'none','style="stroke:#8fb0e0;stroke-width:7"')+`<ellipse cx="${m+100}" cy="${ground+36}" rx="34" ry="9" fill="#8fb0e0" stroke="${INK}" stroke-width="3"/>`;}}
   /* door + rule */
   const dx=hx+hw-78,dh=has('game')?52:62;o+=`<rect x="${dx}" y="${ground-dh-(has('game')?34:0)}" width="48" height="${dh}" rx="6" fill="#e8a317" stroke="${INK}" stroke-width="3"/><circle cx="${dx+38}" cy="${ground-dh/2-(has('game')?34:0)}" r="3.5" fill="${INK}"/>`;
   /* bath: a dog in a shallow tray, a spray pipe on two posts, a strap and a collar, a hose */
